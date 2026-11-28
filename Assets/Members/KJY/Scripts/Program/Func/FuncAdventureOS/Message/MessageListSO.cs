@@ -8,10 +8,5 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
     {
         [field: SerializeField] public ProgramRenderOrder renderOrder;
         [field:SerializeField] public MessageGroup[] MessageList { get; private set; }
-        
-        public void SetMessageList(MessageGroup[] msgList)
-        {
-            MessageList = msgList;
-        }
     }
 }

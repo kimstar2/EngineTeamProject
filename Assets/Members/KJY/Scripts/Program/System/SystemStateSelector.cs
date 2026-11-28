@@ -17,8 +17,7 @@ namespace Members.KJY.Scripts.Program.System
 
             if (buttonRoot != null)
             {
-                var systems = programData.Entry.GetSystems(programData.ProgramInfo);
-                buttonRoot.SetActive(systems.Exists(system => system.ProgramState == programState && !system.HideButton));
+                buttonRoot.SetActive(programData.Entry.IsSystemButtonVisible(programData.ProgramInfo, programState));
             }
         }
 

@@ -5,7 +5,6 @@ namespace Members.KJY.Scripts.Program.Entry
 {
     public class FilePasswordEntry : ProgramEntry
     {
-        public string Password { get; private set; }
         public event Action OnPasswordSuccess;
         public event Action OnClose;
         public event Action OnEnable;

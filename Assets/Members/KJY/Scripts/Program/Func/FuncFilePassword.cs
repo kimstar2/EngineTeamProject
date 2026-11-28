@@ -36,7 +36,7 @@ namespace Members.KJY.Scripts.Program.Func
 
         private void HandleCheckPassword(string password)
         {
-            if (password == _filePasswordEntry.Password)
+            if (_filePasswordEntry.CheckPassword(password))
             {
                 onSuccessEvent?.Invoke();
                 _filePasswordEntry.Open();

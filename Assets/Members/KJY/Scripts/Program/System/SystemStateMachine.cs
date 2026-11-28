@@ -32,6 +32,11 @@ namespace Members.KJY.Scripts.Program.System
             
             if (_controller == null || _controller.IsClosing) return;
             if (!_states.TryGetValue(state, out var systemState) && state != ProgramState.Opened) return;
+            if (state == ProgramState.Resize)
+            {
+                systemState?.ExecuteSystem();
+                return;
+            }
             LastInvoker = invoker;
             CurrentSystemState?.ExitSystem();
             CurrentSystemState = systemState;

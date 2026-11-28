@@ -9,10 +9,11 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
     {
         [SerializeField] private MessageListSO message;
         [SerializeField] private List<ProgramSystems> systems;
+        [SerializeField] private Vector2 pos;
         
         public void Raise()
         {
-            ServiceLocator.GetService<IMessageRaiser>().PlayerRaise(message,Vector2.zero,systems);
+            ServiceLocator.GetService<IMessageRaiser>().PlayerRaise(message,pos,systems);
         }
     }
 }

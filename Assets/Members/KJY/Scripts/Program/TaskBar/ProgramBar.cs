@@ -44,8 +44,6 @@ namespace Members.KJY.Scripts.Program.TaskBar
             ProgramController.SetLastPosition(programEntry.UseMyPos
                 ? programEntry.SpawnPos
                 : programData.StartPosition);
-            
-            ProgramController.SetLastSize(programEntry.GetStartSize(programData));
         }
 
         public void ClickToggle()

@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9785667075b24f84b36fed028cee26fe, type: 3}
   m_Name: Disable
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.System.SystemStateSO
-  <Program>k__BackingField: {fileID: 4676159738613607912, guid: afc3cf713ec3e6f46bcc581455c72bb8, type: 3}
+  programPrefab: {fileID: 6103766843126229943, guid: afc3cf713ec3e6f46bcc581455c72bb8, type: 3}

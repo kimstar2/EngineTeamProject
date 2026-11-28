@@ -44,5 +44,8 @@ MonoBehaviour:
   - <ProgramState>k__BackingField: 4
     <System>k__BackingField: {fileID: 11400000, guid: df947daa407ac7447900470e0420f2e8, type: 2}
     <HideButton>k__BackingField: 0
+  - <ProgramState>k__BackingField: 6
+    <System>k__BackingField: {fileID: 11400000, guid: 194988fa7d144ea4a6fa812a06884ba1, type: 2}
+    <HideButton>k__BackingField: 1
   <MinSize>k__BackingField: {x: 150, y: 175}
   <MaxSize>k__BackingField: {x: 1920, y: 1080}

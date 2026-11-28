@@ -23,6 +23,7 @@ namespace Members.KJY.Scripts.Program.Func.FuncFileExplorer
         public void Init(FileEntry fileData)
         {
             DataBinder.Init(fileData);
+            GetModule<EntryIconView>().Bind(fileData);
             Opener.Init(fileData);
             
             File = fileData;

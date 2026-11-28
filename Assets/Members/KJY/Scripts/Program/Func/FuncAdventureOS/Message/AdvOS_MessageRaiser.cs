@@ -17,22 +17,22 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
 
         public void Raise(AnimatorController data, MessageListSO message, Vector2 pos,SoundClipSO[] soundClips)
         {
-            eventChannel.Raise(new OnMessage(data, message, pos, _messageDict, soundClips));
+            eventChannel.Raise(new OnMessage(data, message, pos, _messageDict, soundClips,false));
         }
         
         public void Raise(AnimatorController data, MessageListSO message, Vector2 pos,List<ProgramSystems> systems,SoundClipSO[] soundClips)
         {
-            eventChannel.Raise(new OnMessage(data, message, pos, _messageDict,systems, soundClips));
+            eventChannel.Raise(new OnMessage(data, message, pos, _messageDict, systems, soundClips,false));
         }
 
 
         public void PlayerRaise(MessageListSO message, Vector2 pos)
         {
-            Raise(playerData, message, pos,playerSoundClips);
+            eventChannel.Raise(new OnMessage(playerData, message, pos,_messageDict,playerSoundClips,true));
         }  
         public void PlayerRaise(MessageListSO message, Vector2 pos, List<ProgramSystems> systems)
         {
-            Raise(playerData, message, pos,systems,playerSoundClips);
+            eventChannel.Raise(new OnMessage(playerData, message, pos,_messageDict,systems,playerSoundClips,true));
         }
 
         public void RegisterEvent(MessageEventSO eventID, Action<ProgramController> action)

@@ -25,7 +25,11 @@ namespace Members.JJW._01.Code
 
         private void FixedUpdate()
         {
-            if (_windowBounds.Owner.PC.SystemStateMachine.CurrentProgramState == ProgramState.Enabled)
+            FuncMapWindow owner = _windowBounds.Owner;
+            if (owner != null && owner.isActiveAndEnabled &&
+                (owner.PC.SystemStateMachine.CurrentProgramState == ProgramState.Enabled ||
+                 (owner.PC.SystemStateMachine.CurrentProgramState == ProgramState.Disabled &&
+                  owner.Snap != null && owner.Snap.HasFocusedNeighbor())))
                 PlayerMove();
             else
             {

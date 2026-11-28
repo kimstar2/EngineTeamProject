@@ -1,21 +1,17 @@
-﻿using System;
-using _TevLib.ModuleSystem;
-using _TevLib.ServiceLocatorSystem;
-using Cysharp.Threading.Tasks;
+﻿using _TevLib.ServiceLocatorSystem;
 using Members.KJY.Scripts.Core.Services;
 using Members.KJY.Scripts.Program.Entry;
-using NaughtyAttributes;
 using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.EventSystems;
 
 namespace Members.KJY.Scripts.Program.ApplicationSystem
 {
     public class ApplicationOpener : AbstractOpener
     {
+        [SerializeField] private ProgramInfoSO checkPassword;
         private ProgramInfoSO _programInfo;
         private ProgramEntry _programEntry;
         private IProgramManager _programManager;
+        private FilePasswordEntry _passwordPrompt;
         
         public void Init(ProgramInfoSO infoData, ProgramEntry entry)
         {
@@ -27,9 +23,47 @@ namespace Members.KJY.Scripts.Program.ApplicationSystem
         
         public override void OpenProgram()
         {
-            
             CanOpen = false;
-            _programManager.MakeChain(_programInfo , _programEntry);
+
+            if (_passwordPrompt != null)
+            {
+                _passwordPrompt.Enable();
+                return;
+            }
+
+            if (_programEntry.IsLocked)
+            {
+                _passwordPrompt = ScriptableObject.CreateInstance<FilePasswordEntry>();
+                _passwordPrompt.Init(_programEntry.Password, _programEntry.RenderOrder);
+                _passwordPrompt.OnPasswordSuccess += OpenVerifiedProgram;
+                _passwordPrompt.OnClose += ReleasePrompt;
+                if (_programManager.MakeChain(checkPassword, _passwordPrompt) == null)
+                    ReleasePrompt();
+                return;
+            }
+
+            _programManager.MakeChain(_programInfo, _programEntry);
+        }
+
+        private void OpenVerifiedProgram()
+        {
+            _passwordPrompt.OnPasswordSuccess -= OpenVerifiedProgram;
+            if (_programManager.MakeChain(_programInfo, _programEntry) != null && _programEntry is FileEntry file)
+                file.InFile?.Invoke();
+        }
+
+        private void ReleasePrompt()
+        {
+            _passwordPrompt.OnPasswordSuccess -= OpenVerifiedProgram;
+            _passwordPrompt.OnClose -= ReleasePrompt;
+            Destroy(_passwordPrompt);
+            _passwordPrompt = null;
+        }
+
+        private void OnDestroy()
+        {
+            if (_passwordPrompt != null)
+                _passwordPrompt.OnPasswordSuccess -= OpenVerifiedProgram;
         }
     }
 }

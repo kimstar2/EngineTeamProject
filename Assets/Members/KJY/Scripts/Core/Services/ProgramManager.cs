@@ -58,6 +58,8 @@ namespace Members.KJY.Scripts.Core.Services
         {
             MessageEntry messageEntry = ScriptableObject.CreateInstance<MessageEntry>();
             messageEntry.SetAudio(msgEvt.SoundClips);
+            if (msgEvt.IsPlayer)
+                messageEntry.IsPlayer();
             if (msgEvt.Systems.Count > 0)
                 messageEntry.SetMessageData(msgEvt.AnimCon,msgEvt.MessageGroup,msgEvt.EventDict,msgEvt.Systems);
             else

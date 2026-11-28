@@ -1,110 +1,247 @@
 ﻿using System.Collections.Generic;
+using System;
+using System.Globalization;
+using System.Linq;
 using _TevLib.ServiceLocatorSystem;
 using Members.KJY.Scripts.Check;
 using Members.KJY.Scripts.Core.Services;
 using Members.KJY.Scripts.Program.Entry;
 using UnityEngine;
-using UnityEngine.Android;
+using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
+using UnityEngine.UI;
 using Application = Members.KJY.Scripts.Program.ApplicationSystem.Application;
-using NotImplementedException = System.NotImplementedException;
 
 namespace Members.KJY.Scripts.Program.Func.FuncFileExplorer
 {
-    public class FuncFileExplorer : ProgramFunc , IRequiredPooling
+    public class FuncFileExplorer : ProgramFunc, IRequiredPooling
     {
-        [field:SerializeField] public FileEntry FileData { get; private set; }
+        [field: SerializeField] public FileEntry FileData { get; private set; }
         [SerializeField] private FileCell fileCellPrefab;
         [SerializeField] private Application applicationPrefab;
         [SerializeField] private FileGroup fileGroup;
-        private readonly List<FileCell> _fileList = new();
-        private readonly List<FileEntry> _fileDataList = new();
+        [SerializeField] private Button hiddenButton;
+        [FormerlySerializedAs("moreButton"), SerializeField] private Button viewButton;
+        [SerializeField] private RectTransform viewMenu;
+        [SerializeField] private Button sortByNameButton;
+        [SerializeField] private Button sortByTypeButton;
+        [SerializeField] private GameObject hiddenCheckmark;
 
+        private readonly List<FileEntry> _path = new();
+        private readonly Dictionary<AbstractOpener, ProgramEntry> _entries = new();
+        private readonly List<AbstractOpener> _hiddenCells = new();
         private IApplicationManager _appManager;
+        private AbstractOpener _selected;
+        private bool _showHidden;
+        private bool _hiddenCellsCreated;
+        private enum SortOrder { Original, Name, Type }
+        private SortOrder _sortOrder;
+        private bool _sortPending;
+        private static readonly StringComparer NameComparer =
+            StringComparer.Create(CultureInfo.GetCultureInfo("ko-KR"), true);
+        private FileEntry CurrentFolder => _path.Count == 0 ? null : _path[^1];
 
-        public void SetFileData(FileEntry fileData)
-        {
-            FileData = fileData;
-        }
-        
+        public void SetFileData(FileEntry fileData) => FileData = fileData;
+
         public override void Init()
         {
             _appManager = ServiceLocator.GetService<IApplicationManager>();
-            
-            fileGroup.MakeNew(FileData.ProgramName);
-            _fileDataList.Add(FileData);
-
-            foreach (ProgramEntry programData in FileData.ProgramList)
-            {
-                if (programData.BaseProgram == ProgramType.File)
-                    MakeFile((FileEntry)programData);
-                else
-                    MakeApp(programData);
-            }
+            viewButton.onClick.AddListener(ToggleMenu);
+            sortByNameButton.onClick.AddListener(() => SetSortOrder(SortOrder.Name));
+            sortByTypeButton.onClick.AddListener(() => SetSortOrder(SortOrder.Type));
+            hiddenButton.onClick.AddListener(ToggleHidden);
+            HandleInFile(FileData);
         }
 
         private void OnEnable()
         {
             fileGroup.PathBar.OnRemake += Remake;
         }
+
         private void OnDisable()
         {
             fileGroup.PathBar.OnRemake -= Remake;
+            viewMenu.gameObject.SetActive(false);
         }
 
-        public void MakeApp(ProgramEntry programData)
+        private void HandleInFile(FileEntry folder)
         {
-            if (!_appManager.ProgramDict.TryGetValue(programData.BaseProgram, out ProgramInfoSO info))
-                return;
-            Application app = Instantiate(applicationPrefab, fileGroup.transform);
-            app.Init(info,programData);
-            fileGroup.AddCell(app);
+            ClearSelectionAndBindings();
+            _path.Add(folder);
+            fileGroup.MakeNew(folder.ProgramName);
+            ShowFolder();
+        }
+
+        private void Remake(int depth)
+        {
+            ClearSelectionAndBindings();
+            _path.RemoveRange(depth, _path.Count - depth);
+            fileGroup.ClearCurrent();
+            ShowFolder();
+        }
+
+        private void ShowFolder()
+        {
+            foreach (var entry in CurrentFolder.ProgramList)
+                if (entry != null && !CurrentFolder.HideProgramEntryList.Contains(entry))
+                    AddCell(entry);
+
+            ApplyHiddenVisibility();
         }
 
         public void MakeFile(FileEntry fileData)
         {
-            FileCell file = Instantiate(fileCellPrefab, fileGroup.transform);
-            file.Init(fileData);
-            
-            fileGroup.AddCell(file);
-            _fileList.Add(file);
-            
-            file.Opener.OnInFile += HandleInFile;
-        }
-        
-        private void HandleInFile(FileEntry newFile)
-        {
-            _fileDataList.Add(newFile);
-            fileGroup.MakeNew(newFile.ProgramName);
-            
-            foreach (ProgramEntry programData in newFile.ProgramList)
-                if (programData.BaseProgram == ProgramType.File)
-                    MakeFile((FileEntry)programData);
-                else
-                    MakeApp(programData);
+            MakeApp(fileData);
         }
 
-        private void Remake(int num)
+        public void MakeApp(ProgramEntry programData)
         {
-            int cnt = _fileDataList.Count - num;
-            for (int i = 0; i < cnt; i++)
-                _fileDataList.RemoveAt(_fileDataList.Count-1);
-            
-            fileGroup.ClearCurrent();
-            
-            foreach (ProgramEntry programData in _fileDataList[^1].ProgramList)
+            if (CurrentFolder != null && CurrentFolder.HideProgramEntryList.Contains(programData)) return;
+            AddCell(programData);
+        }
+
+        private AbstractOpener AddCell(ProgramEntry entry, bool allowAwakeOpen = true)
+        {
+            AbstractOpener opener;
+            if (entry is FileEntry folder)
             {
-                if (programData.BaseProgram == ProgramType.File)
-                    MakeFile((FileEntry)programData);
-                else
-                    MakeApp(programData);
+                FileCell file = Instantiate(fileCellPrefab, fileGroup.transform);
+                file.Init(folder);
+                fileGroup.AddCell(file);
+                file.Opener.OnInFile += HandleInFile;
+                opener = file.Opener;
             }
+            else
+            {
+                if (entry == null || !_appManager.ProgramDict.TryGetValue(entry.BaseProgram, out var info)) return null;
+                Application app = Instantiate(applicationPrefab, fileGroup.transform);
+                app.Init(info, entry, allowAwakeOpen);
+                fileGroup.AddCell(app);
+                opener = app.Opener;
+            }
+
+            _entries.Add(opener, entry);
+            _sortPending = _sortOrder != SortOrder.Original;
+            opener.OnClicked += Select;
+            return opener;
         }
-        
-        private void OnDestroy()
+
+        private void Select(AbstractOpener opener)
         {
-            foreach (FileCell cell in _fileList)
-                cell.Opener.OnInFile -= HandleInFile;
+            if (_selected != null && _selected != opener)
+                _selected.ExitClick();
+            _selected = opener;
         }
-        
+
+        private string DisplayName(ProgramEntry entry)
+        {
+            if (entry is FileEntry) return entry.ProgramName;
+            return _appManager.ProgramDict.TryGetValue(entry.BaseProgram, out var info)
+                ? entry.GetProgramName(info) : entry.ProgramName;
+        }
+
+        private void SetSortOrder(SortOrder order)
+        {
+            _sortOrder = order;
+            _sortPending = true;
+            viewMenu.gameObject.SetActive(false);
+        }
+
+        private void SortCells()
+        {
+            var ordered = _sortOrder == SortOrder.Type
+                ? _entries.OrderBy(cell => cell.Value is FileEntry ? ProgramType.File : cell.Value.BaseProgram)
+                    .ThenBy(cell => DisplayName(cell.Value), NameComparer)
+                : _entries.OrderBy(cell => DisplayName(cell.Value), NameComparer);
+
+            int index = 0;
+            foreach (var cell in ordered)
+                cell.Key.Owner.transform.SetSiblingIndex(index++);
+            _sortPending = false;
+        }
+
+        private void ToggleMenu()
+        {
+            viewMenu.gameObject.SetActive(!viewMenu.gameObject.activeSelf);
+            if (viewMenu.gameObject.activeSelf) PositionMenu();
+        }
+
+        private void PositionMenu()
+        {
+            var trigger = (RectTransform)viewButton.transform;
+            var parent = (RectTransform)viewMenu.parent;
+            Vector3 corner = trigger.TransformPoint(trigger.rect.xMin, trigger.rect.yMin, 0f);
+            Vector3 position = parent.InverseTransformPoint(corner);
+            float rightLimit = Mathf.Max(parent.rect.xMin, parent.rect.xMax - viewMenu.rect.width);
+            position.x = Mathf.Clamp(position.x, parent.rect.xMin, rightLimit);
+            viewMenu.localPosition = position;
+        }
+
+        private void LateUpdate()
+        {
+            if (_sortPending) SortCells();
+            if (!viewMenu.gameObject.activeSelf) return;
+            PositionMenu();
+            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            {
+                viewMenu.gameObject.SetActive(false);
+                return;
+            }
+
+            var pointer = Pointer.current;
+            if (pointer == null || !pointer.press.wasPressedThisFrame) return;
+            Canvas canvas = viewButton.targetGraphic.canvas.rootCanvas;
+            Camera camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            Vector2 point = pointer.position.ReadValue();
+            if (!RectTransformUtility.RectangleContainsScreenPoint(viewMenu, point, camera)
+                && !RectTransformUtility.RectangleContainsScreenPoint((RectTransform)viewButton.transform, point, camera))
+                viewMenu.gameObject.SetActive(false);
+        }
+
+        private void ToggleHidden()
+        {
+            _showHidden = !_showHidden;
+            viewMenu.gameObject.SetActive(false);
+            ApplyHiddenVisibility();
+        }
+
+        private void ApplyHiddenVisibility()
+        {
+            if (_showHidden && !_hiddenCellsCreated)
+            {
+                foreach (var entry in CurrentFolder.HideProgramEntryList.Distinct())
+                {
+                    var opener = AddCell(entry, allowAwakeOpen: false);
+                    if (opener == null) continue;
+                    opener.Owner.GetModule<EntryIconView>().SetHidden(true);
+                    _hiddenCells.Add(opener);
+                }
+                _hiddenCellsCreated = true;
+            }
+
+            if (!_showHidden && _selected != null && _hiddenCells.Contains(_selected))
+            {
+                _selected.ExitClick();
+                _selected = null;
+            }
+            foreach (var opener in _hiddenCells)
+                opener.Owner.gameObject.SetActive(_showHidden);
+            hiddenCheckmark.SetActive(_showHidden);
+        }
+
+        private void ClearSelectionAndBindings()
+        {
+            foreach (var opener in _entries.Keys)
+            {
+                opener.OnClicked -= Select;
+                if (opener is FileOpener file) file.OnInFile -= HandleInFile;
+            }
+            _entries.Clear();
+            _hiddenCells.Clear();
+            _hiddenCellsCreated = false;
+            _selected = null;
+        }
+
+        private void OnDestroy() => ClearSelectionAndBindings();
     }
 }

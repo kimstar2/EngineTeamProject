@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using _TevLib.Editor.PropertyAttribute;
 using _TevLib.ModuleSystem;
-using Assets.Members.KJY.Scripts.Program;
 using DG.Tweening;
 using Members.KJY.Scripts.Check;
 using Members.KJY.Scripts.Program.Entry;
@@ -32,6 +31,7 @@ namespace Members.KJY.Scripts.Program
         [field:SerializeField] public Transform ProgramParent { get; private set; }
         [field:SerializeField] public Transform FuncParent { get; private set; }
         [field:SerializeField] public MonoRect ProgramRect { get; private set; }
+        [field:SerializeField] public MonoRect BottomBar { get; private set; }
         
         [field:Header("Event Setting")]
         [field:HorizontalLine(color:EColor.Gray)]
@@ -82,6 +82,7 @@ namespace Members.KJY.Scripts.Program
 
         public void Init(MonoRect parentRect,ProgramInfoSO programInfo,ProgramBar programBar, ProgramEntry entry)
         {
+            SetLastSize(entry.GetStartSize(programInfo));
             ProgramData programData = new ProgramData(parentRect,ProgramRect, gameObject, programInfo, entry);
             
             foreach (ProgramSystems system in entry.GetSystems(programInfo))

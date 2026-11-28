@@ -1,6 +1,6 @@
-using Assets.Members.KJY.Scripts.Program.Entry;
 using System;
 using System.Collections.Generic;
+using Members.KJY.Scripts.Program.Entry;
 using TMPro;
 using UnityEngine;
 

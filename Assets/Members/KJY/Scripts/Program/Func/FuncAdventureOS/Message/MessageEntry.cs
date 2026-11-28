@@ -22,6 +22,12 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
             SoundClips = soundClips;
         }
 
+        public void IsPlayer()
+        {
+            overrideInstanceLimit = true;
+            onlyOneProgram = true;
+        }
+
 
         public void SetMessageData(AnimatorController pcData, MessageListSO msgList,  Dictionary<MessageEventSO,List<Action<ProgramController>>> eventDict)
         {
