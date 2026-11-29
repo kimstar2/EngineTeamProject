@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7f61bf4919204053ba67b9ded13de142, type: 3}
-  m_Name: S3_Dungeon
+  m_Name: F_Inventory
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Func.FuncFileExplorer.FileSO
   <BaseProgram>k__BackingField: 0
-  <ProgramName>k__BackingField: Adventure_Dungeon
+  <ProgramName>k__BackingField: Inventory
   <AwakeOpen>k__BackingField: 0
   <IsLocked>k__BackingField: 0
-  <Password>k__BackingField: Dungeon
+  <Password>k__BackingField: Room1Key
   <UseMyPos>k__BackingField: 0
   <SpawnPos>k__BackingField: {x: 0, y: 0}
   <RenderOrder>k__BackingField: 0
@@ -41,7 +41,8 @@ MonoBehaviour:
   overrideInstanceLimit: 0
   onlyOneProgram: 0
   <UseProgramEvent>k__BackingField: 1
-  <Event>k__BackingField: []
+  <Event>k__BackingField:
+  - {fileID: 11400000, guid: 1380596c666d5f042bea660e7fc80b44, type: 2}
   <ProgramList>k__BackingField: []
   <HideProgramEntryList>k__BackingField: []
   <InFile>k__BackingField:

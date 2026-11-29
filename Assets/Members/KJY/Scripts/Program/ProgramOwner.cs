@@ -39,6 +39,7 @@ namespace Members.KJY.Scripts.Program
                 realInfo.SetName(fileEntry.ProgramName);
                 realInfo.AddFunc(explorer);
                 MyProgram = _programManager.MakeChain(realInfo, fileEntry);
+                Destroy(explorer.gameObject);
             }
             else
                 MyProgram = _programManager.MakeChain(programInfo, programEntry);

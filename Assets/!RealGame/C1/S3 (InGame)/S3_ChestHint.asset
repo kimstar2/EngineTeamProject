@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 24261602f5d24897a0d20e9952ba5b9b, type: 3}
-  m_Name: Tst
+  m_Name: S3_ChestHint
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Entry.NotepadEntry
-  <BaseProgram>k__BackingField: 0
-  <ProgramName>k__BackingField: wd
+  <BaseProgram>k__BackingField: 3
+  <ProgramName>k__BackingField: 37 126
   <AwakeOpen>k__BackingField: 0
   <IsLocked>k__BackingField: 0
   <Password>k__BackingField: 
@@ -30,5 +30,15 @@ MonoBehaviour:
   onlyOneProgram: 0
   <UseProgramEvent>k__BackingField: 0
   <Event>k__BackingField: []
-  <TextWrapMode>k__BackingField: 0
-  <DefaultContent>k__BackingField: 
+  <MakeDate>k__BackingField: "2026\uB144 09\uC6D4 29\uC77C \uD654\uC694\uC77C, \uC624\uC804
+    9:45"
+  <FileSize>k__BackingField: 1
+  <SizeType>k__BackingField: 0
+  <TextWrapMode>k__BackingField: 1
+  <DefaultContent>k__BackingField: "\uC774 \uACF3\uC744 \uB098\uAC00\uB294 \uBC29\uBC95\uC744
+    \uB3C4\uC800\uD788 \uBAA8\uB974\uACA0\uC5B4..\n\uD63C\uC790\uC11C \uC5B4\uB5BB\uAC8C\uB4E0
+    \uD574\uBCF4\uB824\uD588\uC9C0\uB9CC \uB354 \uC774\uC0C1\uC740 \uBB34\uB9AC\uC778
+    \uAC83 \uAC19\uC544.\n\n\uB0B4\uAC00 \uCC98\uC74C \uC774 \uACF3\uC5D0 \uB4E4\uC5B4\uC654\uC744
+    \uB54C \uC788\uB358 \uAC83\uB4E4\uC744 \uC0C1\uC790 \uC548\uC5D0 \uB123\uC5B4\uB1A8\uC5B4\n\uC0C1\uC790\uC758
+    \uBE44\uBC00\uBC88\uD638\uB294 <color=#FF0000>\uB0B4\uAC00 \uC774 \uAE00\uC744
+    \uC4F4 \uC6D4,\uC77C\uC774\uC57C</color>\uC57C."

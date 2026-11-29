@@ -7,11 +7,6 @@ namespace Members.KJY.Scripts.Program.FuncDelegate
 {
     public class FileExplorerDelegator : FileExplorerCaster
     {
-        public void AddEntry(FileEntry entry)
-        {
-            FileExplorer.MakeFile(entry);
-        }  
-        
         public void AddEntry(ProgramEntry entry)
         {
             FileExplorer.MakeApp(entry);

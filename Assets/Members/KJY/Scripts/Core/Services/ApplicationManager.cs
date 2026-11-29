@@ -68,7 +68,7 @@ namespace Members.KJY.Scripts.Core.Services
         
         public void MakeFile(FileEntry fileEntry)
         {
-            FuncFileExplorer explorer = Instantiate(fileExplorerBase);
+            FuncFileExplorer explorer = Instantiate(fileExplorerBase,transform);
             explorer.SetFileData(fileEntry);
 
             ProgramInfoSO realInfo = Instantiate(fileInfoBase);
@@ -76,6 +76,8 @@ namespace Members.KJY.Scripts.Core.Services
             realInfo.AddFunc(explorer);
                 
             Make(realInfo , fileEntry);
+            
+            // Destroy(explorer.gameObject);
         }
         
         #region Handle

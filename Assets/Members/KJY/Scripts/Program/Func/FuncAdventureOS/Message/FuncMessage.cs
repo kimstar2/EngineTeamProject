@@ -144,7 +144,6 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
 
         private async UniTask MessageAsync(MessageEntry msgEntry)
         {
-            // ProgramManager starts the opening tween after initializing the message.
             await UniTask.NextFrame(cancellationToken: destroyCancellationToken);
             var opening = _pc.ProgramTween;
             if (opening.IsActive())

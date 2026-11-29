@@ -15,5 +15,23 @@ MonoBehaviour:
   <BaseProgram>k__BackingField: 8
   <ProgramName>k__BackingField: WorldMap2
   <AwakeOpen>k__BackingField: 0
+  <IsLocked>k__BackingField: 0
+  <Password>k__BackingField: 
+  <UseMyPos>k__BackingField: 0
+  <SpawnPos>k__BackingField: {x: 0, y: 0}
+  <RenderOrder>k__BackingField: 0
+  overrideSize: 0
+  startSize: {x: 400, y: 300}
+  minSize: {x: 400, y: 300}
+  maxSize: {x: 800, y: 500}
+  <IsSystemOverride>k__BackingField: 0
+  programSystems: []
+  overrideInstanceLimit: 0
+  onlyOneProgram: 0
+  <UseProgramEvent>k__BackingField: 0
+  <Event>k__BackingField: []
+  <MakeDate>k__BackingField: 
+  <FileSize>k__BackingField: 126
+  <SizeType>k__BackingField: 0
   <WorldMap>k__BackingField: {fileID: 8787171250651386493, guid: 053a664a5a2d9024796d16dd099775d6, type: 3}
   <Position>k__BackingField: {x: 0, y: 0}

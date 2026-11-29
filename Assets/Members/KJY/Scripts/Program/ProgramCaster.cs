@@ -3,6 +3,7 @@ using Members.KJY.Scripts.Program.Entry;
 using Members.KJY.Scripts.Program.Func;
 using Members.KJY.Scripts.Program.Func.FuncAdventureOS;
 using Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message;
+using Members.KJY.Scripts.Program.Func.FuncFileExplorer;
 using Members.KJY.Scripts.Program.Func.FuncInternet;
 
 namespace Members.KJY.Scripts.Program
@@ -59,6 +60,12 @@ namespace Members.KJY.Scripts.Program
                     var t = Get<FuncMessage,MessageEntry>(func,entry);
                     pc.ProgramReadonlyDict.TryGetValue(ProgramState.Closed, out var closeToken);
                     t.func.SetData(t.entry,pc,closeToken);
+                    break;
+                }
+                case ProgramType.FileProp:
+                {
+                    var t = Get<FuncFileProperty,FilePropEntry>(func,entry);
+                    t.func.SetPropertyData(t.entry);
                     break;
                 }
                 // 필요한 애들은 추가해서 쓰기

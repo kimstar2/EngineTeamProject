@@ -11,6 +11,6 @@
         Error,
         Message,
         WorldMap,
-        FileExplorer
+        FileProp
     }
 }
