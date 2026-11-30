@@ -17,7 +17,16 @@ namespace Members.JJW._01.Code
         private ProgramDragger _dragger;
         private Canvas _canvas;
         private bool _dragStarted;
-        private readonly List<(int road, int direction, MapWindowSnapJJW other, int otherRoad)> _links = new();
+        private static readonly Vector2Int[] Directions = { Vector2Int.left, Vector2Int.right, Vector2Int.down, Vector2Int.up };
+        private readonly List<(int road, Vector2Int direction, MapWindowSnapJJW other, int otherRoad)> _links = new();
+
+        internal bool HasFocusedNeighbor()
+        {
+            foreach (var link in _links)
+                if (link.other != null && link.other._controller.SystemStateMachine.CurrentProgramState == ProgramState.Enabled)
+                    return true;
+            return false;
+        }
 
         private void OnEnable()
         {
@@ -89,7 +98,8 @@ namespace Members.JJW._01.Code
             float bestDistance = float.PositiveInfinity;
             Vector2 bestOffset = Vector2.zero;
             MapWindowSnapJJW partner = null;
-            int myRoad = -1, theirRoad = -1, myDirection = 0;
+            int myRoad = -1, theirRoad = -1;
+            Vector2Int myDirection = default;
 
             foreach (MapWindowSnapJJW other in windows)
             {
@@ -98,6 +108,7 @@ namespace Members.JJW._01.Code
                     || other._canvas != _canvas
                     || other._funcMapWindow == null
                     || other._dragger == null
+                    || other._dragger.ProgramData == null
                     || other._dragger.IsDragging)
                 {
                     continue;
@@ -107,7 +118,7 @@ namespace Members.JJW._01.Code
                 float fallback = Mathf.Max(roadOverlap, other.roadOverlap);
                 for (int i = 0; i < _funcMapWindow.RoadCount; i++)
                 {
-                    for (int direction = -1; direction <= 1; direction += 2)
+                    foreach (Vector2Int direction in Directions)
                     {
                         if (!_funcMapWindow.TryGetRoadEnd(i, direction, out MapRoadEnd source))
                             continue;
@@ -130,21 +141,21 @@ namespace Members.JJW._01.Code
                 }
             }
 
-            if (partner != null && ApplySnap(bestOffset))
+            if (partner != null && ApplySnap(bestOffset, partner))
             {
                 _links.Add((myRoad, myDirection, partner, theirRoad));
                 partner._links.Add((theirRoad, -myDirection, this, myRoad));
             }
         }
 
-        private bool IsEndInUse(int road, int direction)
+        private bool IsEndInUse(int road, Vector2Int direction)
         {
             foreach (var link in _links)
                 if (link.road == road && link.direction == direction) return true;
             return false;
         }
 
-        private bool TryGetConnectedEnds((int road, int direction, MapWindowSnapJJW other, int otherRoad) link,
+        private bool TryGetConnectedEnds((int road, Vector2Int direction, MapWindowSnapJJW other, int otherRoad) link,
             out MapRoadEnd source, out MapRoadEnd target, out Vector2 margin)
         {
             source = target = default;
@@ -158,7 +169,7 @@ namespace Members.JJW._01.Code
             return source.TryGetOffset(target, margin, fallback, 1f, out Vector2 offset) && offset.sqrMagnitude <= 1f;
         }
 
-        private bool ApplySnap(Vector2 offset)
+        private bool ApplySnap(Vector2 offset, MapWindowSnapJJW partner)
         {
             RectTransform panel = _controller.ProgramRect.Rect;
             Vector2 previousPosition = panel.anchoredPosition;
@@ -167,11 +178,25 @@ namespace Members.JJW._01.Code
                 return false;
 
             Vector2 snappedPosition = panel.anchoredPosition;
+            Camera uiCamera = _canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : _canvas.worldCamera;
+            Vector2 snappedScreen = RectTransformUtility.WorldToScreenPoint(uiCamera, panel.position);
 
             UIUtils.AdjustmentUI(_dragger.ProgramData.ParentRect.Rect, panel);
 
             if ((panel.anchoredPosition - snappedPosition).sqrMagnitude > 0.001f)
             {
+                // At the desktop edge, move the pair together if the other window has room.
+                RectTransform otherPanel = partner._controller.ProgramRect.Rect;
+                Vector2 correction = RectTransformUtility.WorldToScreenPoint(uiCamera, panel.position) - snappedScreen;
+                Vector2 previousOther = otherPanel.anchoredPosition;
+                if (partner._links.Count == 0 && partner._funcMapWindow.TryMoveByScreenOffset(correction))
+                {
+                    Vector2 target = otherPanel.anchoredPosition;
+                    UIUtils.AdjustmentUI(partner._dragger.ProgramData.ParentRect.Rect, otherPanel);
+                    if ((otherPanel.anchoredPosition - target).sqrMagnitude <= 0.001f)
+                        return true;
+                    otherPanel.anchoredPosition = previousOther;
+                }
                 panel.anchoredPosition = previousPosition;
                 return false;
             }
@@ -187,7 +212,7 @@ namespace Members.JJW._01.Code
             foreach (var link in _links)
             {
                 if (!TryGetConnectedEnds(link, out MapRoadEnd source, out MapRoadEnd exit, out Vector2 margin)
-                    || (next[source.Axis] - screen[source.Axis]) * link.direction <= 0f
+                    || (next[source.Axis] - screen[source.Axis]) * link.direction[source.Axis] <= 0f
                     || !MapPassageMath.TryCross(source.Area, exit.Area, margin, source.Axis == 0, screen, next, out float fraction))
                     continue;
 
@@ -229,10 +254,8 @@ namespace Members.JJW._01.Code
 
             Vector2 delta = other._point - _point;
             float gap = delta[Axis] * _direction;
-            if (gap < -depth - 1f) return false;
-
             int cross = 1 - Axis;
-            float separation = Mathf.Max(0f, gap);
+            float separation = Mathf.Max(0f, Mathf.Max(gap, -gap - depth));
             if (separation * separation + delta[cross] * delta[cross] > snapDistance * snapDistance)
                 return false;
 

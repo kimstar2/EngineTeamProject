@@ -7,6 +7,7 @@
         Closed,
         Minimized,
         Opened,
-        None
+        None,
+        Resize
     }
 }

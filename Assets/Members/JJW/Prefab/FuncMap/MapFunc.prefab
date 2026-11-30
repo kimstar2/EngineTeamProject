@@ -53,7 +53,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.JJW._01.Code.MapWindowFunc
   mapView: {fileID: 6440092381569227734}
-  uiUnitsPerWorldUnit: 100
+  uiUnitsPerWorldUnit: 75
 --- !u!114 &-4102131302059560098
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -21,6 +21,7 @@ namespace Members.JJW._01.Code
             
         private static int _nextMapIndex;
         private WorldMap _worldMap;
+        private Bounds _mapBounds;
         private RenderTexture _renderTexture;
         private PlayerWindowBoundsJJW _playerBounds;
         private RectTransform _panel;
@@ -96,6 +97,25 @@ namespace Members.JJW._01.Code
             }
             else
                 mapView.texture = _worldMap.CameraTexture;
+
+            FitWindowToMap();
+        }
+
+        private void FitWindowToMap()
+        {
+            if (_panel == null || !_worldMap.TryGetBackgroundBounds(out Bounds bounds)) return;
+
+            _mapBounds = bounds;
+            Transform cameraTransform = _worldMap.MapCamera.transform;
+            cameraTransform.position = new Vector3(bounds.center.x, bounds.center.y, cameraTransform.position.z);
+            Vector2 mapViewSize = (Vector2)bounds.size * uiUnitsPerWorldUnit;
+
+            Vector2 initialSizeDelta = _panel.sizeDelta;
+            PC.ProgramRect.SetSizeDeltaWithCurrentAnchors(Vector2.Max(mapViewSize, PC.LastSize));
+            Canvas.ForceUpdateCanvases();
+            Vector2 frameSize = _panel.rect.size - mapView.rectTransform.rect.size;
+            _panel.sizeDelta = initialSizeDelta;
+            PC.SetLastSize(mapViewSize + frameSize);
         }
 
         private void LateUpdate()
@@ -288,19 +308,21 @@ namespace Members.JJW._01.Code
             return true;
         }
 
-        internal bool TryGetRoadEnd(int index, int direction, out MapRoadEnd end)
+        internal bool TryGetRoadEnd(int index, Vector2Int direction, out MapRoadEnd end)
         {
             end = default;
-            if (!TryGetRoadSnapData(index, out Rect road, out Vector2 center, out bool horizontal))
-                return false;
-
+            if (!TryGetVisibleRoadRect(index, out _)) return false;
             Rect view = GetVisibleArea(mapView.rectTransform.rect.size);
-            Bounds bounds = _roads[index].WorldBounds;
-            int axis = horizontal ? 0 : 1;
-            if (direction > 0 ? bounds.max[axis] < view.max[axis] : bounds.min[axis] > view.min[axis])
-                return false;
-
-            end = new MapRoadEnd(road, center, horizontal, direction);
+            if (_mapBounds.size.x > 0f)
+            {
+                view.min = Vector2.Max(view.min, _mapBounds.min);
+                view.max = Vector2.Min(view.max, _mapBounds.max);
+            }
+            if (!_roads[index].TryGetOpening(view, direction, out Rect opening)) return false;
+            Vector2 min = MapWorldToScreen(opening.min);
+            Vector2 max = MapWorldToScreen(opening.max);
+            Rect road = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+            end = new MapRoadEnd(road, road.center, direction.x != 0, direction.x + direction.y);
             return true;
         }
 

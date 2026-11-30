@@ -21,13 +21,17 @@ namespace Members.KJY.Scripts.Program.ApplicationSystem
         }
 
         public void Init(ProgramInfoSO info, ProgramEntry entry)
+            => Init(info, entry, true);
+
+        public void Init(ProgramInfoSO info, ProgramEntry entry, bool allowAwakeOpen)
         {
             ProgramInfo = Instantiate(info);
 
             DataBinder.Init(ProgramInfo, entry);
+            GetModule<EntryIconView>().Bind(entry);
             Opener.Init(ProgramInfo,entry);
             
-            if (entry.AwakeOpen)
+            if (allowAwakeOpen && entry.AwakeOpen)
                 Opener.OpenProgram();
         }
 

@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9785667075b24f84b36fed028cee26fe, type: 3}
   m_Name: OpenMessage
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.System.SystemStateSO
-  <Program>k__BackingField: {fileID: 1914412499925293552, guid: 2da23c3219280234093ef963dc995138, type: 3}
+  programPrefab: {fileID: 6103766843126229943, guid: 2da23c3219280234093ef963dc995138, type: 3}

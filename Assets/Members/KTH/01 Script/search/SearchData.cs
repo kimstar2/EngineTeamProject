@@ -1,5 +1,5 @@
-using Assets.Members.KJY.Scripts.Program.Func.FuncInternet;
 using System;
+using Members.KJY.Scripts.Program.Func.FuncInternet;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "SearchData", menuName = "KTH/SearchData")]
