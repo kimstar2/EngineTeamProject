@@ -15,6 +15,8 @@ MonoBehaviour:
   <BaseProgram>k__BackingField: 4
   <ProgramName>k__BackingField: Adventure OS
   <AwakeOpen>k__BackingField: 0
+  <IsLocked>k__BackingField: 0
+  <Password>k__BackingField: 
   <UseMyPos>k__BackingField: 0
   <SpawnPos>k__BackingField: {x: 0, y: 0}
   <RenderOrder>k__BackingField: 0
@@ -28,4 +30,7 @@ MonoBehaviour:
   onlyOneProgram: 0
   <UseProgramEvent>k__BackingField: 0
   <Event>k__BackingField: []
+  <MakeDate>k__BackingField: 
+  <FileSize>k__BackingField: 0
+  <SizeType>k__BackingField: 0
   <FirstMap>k__BackingField: {fileID: 11400000, guid: 3bdf57933d9819141990247199db2424, type: 2}
