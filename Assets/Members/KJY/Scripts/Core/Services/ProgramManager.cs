@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using _TevLib.CoreLib;
 using _TevLib.CoreLib.EventSystem;
 using Members.KJY.Scripts.Check;
@@ -24,7 +26,8 @@ namespace Members.KJY.Scripts.Core.Services
         [field:HorizontalLine(color:EColor.Gray)]
         [field:SerializeField] public ProgramController ProgramControllerPrefab {get; private set;}
         [field:SerializeField] public ProgramBar ProgramBarPrefab {get; private set;}
-        [SerializeField] private MonoRect programControllerParent;
+        [SerializeField] private MonoRect backProgramTask;
+        [SerializeField] private MonoRect frontProgramTask;
         [SerializeField] private Transform programBarParent;
         [SerializeField] private ProgramInfoSO testProgramData;
 
@@ -32,7 +35,7 @@ namespace Members.KJY.Scripts.Core.Services
         [HorizontalLine(color: EColor.Gray)]
         [SerializeField] private ProgramInfoSO errorMessage;
         
-        [Header("Meesage Setting")]
+        [Header("Message Setting")]
         [HorizontalLine(color: EColor.Gray)]
         [SerializeField] private ProgramInfoSO messageInfo;
         
@@ -40,6 +43,7 @@ namespace Members.KJY.Scripts.Core.Services
         private readonly Dictionary<ProgramController, ProgramBar> _programChain = new();
         
         private readonly List<ProgramController> _enterList = new();
+        private readonly HashSet<UnityEngine.Object> _onlyOneSet = new();
         
         private bool _dontSetNext;
 
@@ -53,18 +57,22 @@ namespace Members.KJY.Scripts.Core.Services
         private void HandleMessage(OnMessage msgEvt)
         {
             MessageEntry messageEntry = ScriptableObject.CreateInstance<MessageEntry>();
-            messageEntry.SetMessageData(msgEvt.PcData,msgEvt.Message);
+            messageEntry.SetAudio(msgEvt.SoundClips);
+            if (msgEvt.IsPlayer)
+                messageEntry.IsPlayer();
+            if (msgEvt.Systems.Count > 0)
+                messageEntry.SetMessageData(msgEvt.AnimCon,msgEvt.MessageGroup,msgEvt.EventDict,msgEvt.Systems);
+            else
+                messageEntry.SetMessageData(msgEvt.AnimCon,msgEvt.MessageGroup,msgEvt.EventDict);
             
-            ProgramInfoSO clonedMessage = Instantiate(messageInfo);
-            clonedMessage.SetStartPosition(msgEvt.Position);
-            
-            MakeChain(clonedMessage,messageEntry);
+            messageEntry.SetSpawnPos(msgEvt.Position);
+            MakeChain(messageInfo,messageEntry);
         }
 
         private void HandleError(OnError errorEvt)
         {
             ErrorEntry error = ScriptableObject.CreateInstance<ErrorEntry>();
-            error.SetErrorMessage(errorEvt.ErrorMessage);
+            error.SetErrorMessage(errorEvt.ErrorMessage,errorEvt.RenderOrder);
             MakeChain(errorMessage,error);
         }
 
@@ -89,23 +97,51 @@ namespace Members.KJY.Scripts.Core.Services
         }
 
 
-        public void MakeChain(ProgramInfoSO programData, ProgramEntry entry) // 프로그램 키는거
+        public ProgramController MakeChain(ProgramInfoSO programData, ProgramEntry entry) // 프로그램 키는거
         {
-            ProgramController program = Instantiate(ProgramControllerPrefab,programControllerParent.transform);
+            var limitKey = entry.GetInstanceLimitKey(programData);
+            if (limitKey != null && !_onlyOneSet.Add(limitKey))
+            {
+                ErrorEntry error = ScriptableObject.CreateInstance<ErrorEntry>();
+                error.SetErrorMessage($"{entry.GetProgramName(programData)} 창이 이미 열려 있습니다. 기존 창을 이용해 주세요.",entry.RenderOrder);
+                MakeChain(errorMessage,error);
+                return null;
+            }
+
+
+            MonoRect renderTask = entry.RenderOrder switch
+            {
+                ProgramRenderOrder.BackProgramTask => backProgramTask,
+                ProgramRenderOrder.FrontProgramTask => frontProgramTask,
+                _ => throw new ArgumentOutOfRangeException()
+            };
+            
+            ProgramController program = Instantiate(ProgramControllerPrefab,renderTask.transform);
             ProgramBar programBar = Instantiate(ProgramBarPrefab,programBarParent);
             
             _programChain.Add(program, programBar);
             
-            program.Init(programControllerParent,programData,programBar,entry);
-            programBar.Init(programData,program);
+            program.Init(renderTask,programData,programBar,entry);
+            programBar.Init(programData,program,entry);
 
             programBar.OnClick += HandleClicked;
-            GetSystem(program, ProgramState.Enabled).OnExecute += HandleProgramEnable;
-            GetSystem(program, ProgramState.Minimized).OnExecute += HandleProgramMinimized;
-            GetSystem(program, ProgramState.Closed).OnExecute += HandleProgramClose;
+            if (program.ProgramReadonlyDict.TryGetValue(ProgramState.Enabled, out var enabledSystem))
+                enabledSystem.OnExecute += HandleProgramEnable;
+            if (program.ProgramReadonlyDict.TryGetValue(ProgramState.Minimized, out var minimizedSystem))
+                minimizedSystem.OnExecute += HandleProgramMinimized;
+            if (program.ProgramReadonlyDict.TryGetValue(ProgramState.Closed, out var closedSystem))
+                closedSystem.OnExecute += HandleProgramClose;
             
             program.ChangeState(SystemInvoker.ProgramManager, ProgramState.Opened);
             ChangePCon(program);
+            
+            return program;
+        }
+
+        public bool GetEventProgram(ProgramEventSO eventSo , out ProgramController[] program)
+        { 
+            program = _programChain.Keys.Where(pc => pc.MyEntry.UseProgramEvent && pc.MyEntry.Event?.Contains(eventSo) == true).ToArray();
+            return program.Length > 0;
         }
 
         public void MakeChain(ProgramInfoSO programData)
@@ -142,12 +178,16 @@ namespace Members.KJY.Scripts.Core.Services
             if (_programChain.TryGetValue(obj.ProgramCon, out ProgramBar programBar))
                 programBar.OnClick -= HandleClicked;
             
-            GetSystem(obj.ProgramCon, ProgramState.Enabled).OnExecute -= HandleProgramEnable;
-            GetSystem(obj.ProgramCon, ProgramState.Minimized).OnExecute -= HandleProgramMinimized;
-            GetSystem(obj.ProgramCon, ProgramState.Closed).OnExecute -= HandleProgramClose;
+            if (obj.ProgramCon.ProgramReadonlyDict.TryGetValue(ProgramState.Enabled, out var enabledSystem))
+                enabledSystem.OnExecute -= HandleProgramEnable;
+            if (obj.ProgramCon.ProgramReadonlyDict.TryGetValue(ProgramState.Minimized, out var minimizedSystem))
+                minimizedSystem.OnExecute -= HandleProgramMinimized;
+            if (obj.ProgramCon.ProgramReadonlyDict.TryGetValue(ProgramState.Closed, out var closedSystem))
+                closedSystem.OnExecute -= HandleProgramClose;
+            
+            _onlyOneSet.Remove(obj.ProgramData.Entry.GetInstanceLimitKey(obj.ProgramData.ProgramInfo));
             
             _programChain.Remove(obj.ProgramCon);
-            
             _enterList.Remove(obj.ProgramCon);
             if (_enterList.Count == 0) return;
             var nextPCon = _enterList[^1];
@@ -166,12 +206,6 @@ namespace Members.KJY.Scripts.Core.Services
 
         #region Helper
 
-        private ProgramSystemBase GetSystem(ProgramController program ,ProgramState state)
-        {
-            program.ProgramReadonlyDict.TryGetValue(state, out var system);
-            return system;
-        }
-        
         private void PrevStateSet(ProgramController prev) // Exit
         {
             ProgramState getState = prev.SystemStateMachine.CurrentProgramState switch

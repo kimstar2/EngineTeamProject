@@ -10,5 +10,7 @@
         FilePassword,
         Error,
         Message,
+        WorldMap,
+        FileExplorer
     }
 }

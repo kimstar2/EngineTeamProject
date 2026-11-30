@@ -47,7 +47,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 10b39d2bb5284e599af8eb5fd6d1a461, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.System.ProgramNoting
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.System.ProgramEnable
   <AnchorUtil>k__BackingField:
     <MinAnchor>k__BackingField: {x: 0, y: 0}
     <MaxAnchor>k__BackingField: {x: 0, y: 0}

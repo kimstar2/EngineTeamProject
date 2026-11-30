@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using _TevLib.Editor.PropertyAttribute;
 using _TevLib.ModuleSystem;
-using Assets.Members.KJY.Scripts.Program;
 using DG.Tweening;
 using Members.KJY.Scripts.Check;
 using Members.KJY.Scripts.Program.Entry;
@@ -21,6 +20,7 @@ namespace Members.KJY.Scripts.Program
     {
         [field:SerializeField] public ProgramState ProgramState { get; private set; }
         [field:SerializeField] public SystemStateSO System { get; private set; }
+        [field:SerializeField] public bool HideButton { get; private set; }
     }
     public class ProgramController : ModuleOwner , IRequiredPooling
     {
@@ -31,6 +31,7 @@ namespace Members.KJY.Scripts.Program
         [field:SerializeField] public Transform ProgramParent { get; private set; }
         [field:SerializeField] public Transform FuncParent { get; private set; }
         [field:SerializeField] public MonoRect ProgramRect { get; private set; }
+        [field:SerializeField] public MonoRect BottomBar { get; private set; }
         
         [field:Header("Event Setting")]
         [field:HorizontalLine(color:EColor.Gray)]
@@ -40,11 +41,15 @@ namespace Members.KJY.Scripts.Program
         public IReadOnlyDictionary<ProgramState, ProgramSystemBase> ProgramReadonlyDict => _programDict;
         private readonly Dictionary<ProgramState, ProgramSystemBase> _programDict = new();
         
-        private IProgramInit[] _programInits;
+        public IReadOnlyList<ProgramFunc> FuncList => _funcList;
+        private readonly List<ProgramFunc> _funcList =  new();
         
+        private IProgramInit[] _programInits;
+
         public ProgramDragger ProgramDragger { get; private set; }
         public ProgramControllerBarDataBinder ProgramControllerBarDataBinder { get; private set; }
         public ProgramDataBinder ProgramDataBinder { get; private set; }
+        public ProgramEntry MyEntry { get; private set; }
         public IProgramBar ProgramBar { get; private set; }
         public Sequence ProgramTween { get; set; }
         public bool IsStateChanging => ProgramTween.IsActive();
@@ -77,11 +82,12 @@ namespace Members.KJY.Scripts.Program
 
         public void Init(MonoRect parentRect,ProgramInfoSO programInfo,ProgramBar programBar, ProgramEntry entry)
         {
-            ProgramData programData = new ProgramData(parentRect,ProgramRect, gameObject, programInfo);
+            SetLastSize(entry.GetStartSize(programInfo));
+            ProgramData programData = new ProgramData(parentRect,ProgramRect, gameObject, programInfo, entry);
             
-            foreach (ProgramSystems system in programInfo.ProgramSystems)
+            foreach (ProgramSystems system in entry.GetSystems(programInfo))
             {
-                var programSystemBase = Instantiate(system.System.Program, ProgramParent);
+                ProgramSystemBase programSystemBase = Instantiate(system.System.Program, ProgramParent);
                 programSystemBase.Initialize(this, programData);
                 SystemStateMachine.AddState(system.ProgramState, programSystemBase);
                 _programDict.Add(system.ProgramState,programSystemBase); 
@@ -89,18 +95,18 @@ namespace Members.KJY.Scripts.Program
             }
             foreach (ProgramFunc func in programInfo.FuncPrefabs)
                 MakeFunc(func,entry);
-            ProgramControllerBarDataBinder.SetData(programInfo);
+            ProgramControllerBarDataBinder.SetData(programInfo,entry);
             ProgramDataBinder.SetData(programInfo);
             
             IsClosing = false;
+            
             ProgramBar = programBar;
+            MyEntry = entry;
 
-            SystemStateMachine.Init(programData);
+            SystemStateMachine.Init(programData, this);
             
             foreach (IProgramInit programInit in _programInits) 
                 programInit.ProgramInit(programData);
-            
-            ChangeState(SystemInvoker.ProgramController,ProgramState.Opened);
         }
 
         #region Handle
@@ -112,6 +118,17 @@ namespace Members.KJY.Scripts.Program
         #region Helper
         
         public void ChangeState(SystemInvoker invoker, ProgramState state) => SystemStateMachine.ChangeState(invoker, state);
+        public void OpenWithoutAnimation()
+        {
+            ProgramTween?.Kill();
+            ProgramRect.SetSizeDelta(LastSize);
+            ProgramRect.SetAnchoredPos(LastPosition);
+            CanvasGroup.alpha = 1f;
+            ProgramParent.SetAsLastSibling();
+            ProgramBar.OnEnter?.Invoke();
+            OnEnter?.Invoke();
+        }
+
         public void SetLastPosition(Vector2 position) => LastPosition = position;
         public void SetLastSize(Vector2 size) => LastSize = size;
         public void OnClosing() => IsClosing = true;
@@ -121,6 +138,7 @@ namespace Members.KJY.Scripts.Program
             ProgramFunc f = Instantiate(func, FuncParent); // TODO : 풀링
             ProgramCaster.CastAndSetData(f, entry, this);
             f.Init();
+            _funcList.Add(f);
         }
         
         #endregion

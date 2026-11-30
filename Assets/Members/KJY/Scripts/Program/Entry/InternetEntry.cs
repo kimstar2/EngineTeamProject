@@ -1,10 +1,7 @@
-﻿using Members.KJY.Scripts.Program.Entry;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
-namespace Assets.Members.KJY.Scripts.Program.Entry
+namespace Members.KJY.Scripts.Program.Entry
 {
     [CreateAssetMenu(fileName = "Internet Entry", menuName = "KJY/Program/Program Entry/Internet Entry", order = 0)]
     public class InternetEntry : ProgramEntry

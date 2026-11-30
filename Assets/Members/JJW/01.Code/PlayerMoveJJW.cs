@@ -1,4 +1,5 @@
 using System;
+using Members.KJY.Scripts.Program;
 using UnityEngine;
 
 namespace Members.JJW._01.Code
@@ -24,7 +25,17 @@ namespace Members.JJW._01.Code
 
         private void FixedUpdate()
         {
-            PlayerMove();
+            FuncMapWindow owner = _windowBounds.Owner;
+            if (owner != null && owner.isActiveAndEnabled &&
+                (owner.PC.SystemStateMachine.CurrentProgramState == ProgramState.Enabled ||
+                 (owner.PC.SystemStateMachine.CurrentProgramState == ProgramState.Disabled &&
+                  owner.Snap != null && owner.Snap.HasFocusedNeighbor())))
+                PlayerMove();
+            else
+            {
+                _xyMove = Vector2.zero;
+                RbCompo.linearVelocity = Vector2.zero;
+            }
         }
 
         private void PlayerMove()

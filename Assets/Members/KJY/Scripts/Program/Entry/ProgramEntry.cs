@@ -1,11 +1,74 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using NaughtyAttributes;
+using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Members.KJY.Scripts.Program.Entry
 {
+    public enum ProgramRenderOrder
+    {
+        BackProgramTask,
+        FrontProgramTask
+    }
     public abstract class ProgramEntry : ScriptableObject
     {
         [field: SerializeField] public ProgramType BaseProgram { get; protected set; }
         [field: SerializeField] public string ProgramName { get; protected set; }
         [field: SerializeField] public bool AwakeOpen { get; protected set; }
+        [field: SerializeField] public bool IsLocked { get; private set; }
+        [field: SerializeField, ShowIf(nameof(IsLocked))] public string Password { get; protected set; }
+
+        [field: SerializeField] public bool UseMyPos { get; private set; }
+        [field: ShowIf("UseMyPos")]
+        [field: SerializeField] public Vector2 SpawnPos { get; private set; }
+
+        [field: SerializeField] public ProgramRenderOrder RenderOrder { get; protected set; } = ProgramRenderOrder.BackProgramTask;
+
+        [SerializeField] private bool overrideSize;
+        [ShowIf(nameof(overrideSize)), SerializeField] private Vector2 startSize = new(400f, 300f);
+        [ShowIf(nameof(overrideSize)), SerializeField] private Vector2 minSize = new(400f, 300f);
+        [ShowIf(nameof(overrideSize)), SerializeField] private Vector2 maxSize = new(800f, 500f);
+
+        [field:SerializeField] public bool IsSystemOverride { get; protected set; }
+        [ShowIf(nameof(IsSystemOverride)), SerializeField] protected List<ProgramSystems> programSystems = new();
+
+        [SerializeField] protected bool overrideInstanceLimit;
+        [ShowIf(nameof(overrideInstanceLimit)), SerializeField] protected bool onlyOneProgram;
+
+        [field: SerializeField] public bool UseProgramEvent { get; protected set; }
+        [field:ShowIf(nameof(UseProgramEvent))]
+        [field:SerializeField] public ProgramEventSO[] Event { get; protected set; }
+
+        public bool CheckPassword(string input) => Password == input;
+        public event global::System.Action Unlocked;
+
+        public void Unlock()
+        {
+            if (!IsLocked) return;
+            IsLocked = false;
+            Unlocked?.Invoke();
+        }
+
+        public string GetProgramName(ProgramInfoSO info) => string.IsNullOrEmpty(ProgramName) ? info.ProgramName : ProgramName;
+        public Vector2 GetStartSize(ProgramInfoSO info) => overrideSize ? startSize : info.StartSize;
+        public Vector2 GetMinSize(ProgramInfoSO info) => overrideSize ? minSize : info.MinSize;
+        public Vector2 GetMaxSize(ProgramInfoSO info) => overrideSize ? maxSize : info.MaxSize;
+        public List<ProgramSystems> GetSystems(ProgramInfoSO info) => IsSystemOverride ? programSystems : info.ProgramSystems;
+        public bool IsSystemButtonVisible(ProgramInfoSO info, ProgramState state) =>
+            GetSystems(info).Exists(system => system.ProgramState == state && !system.HideButton);
+
+        public Object GetInstanceLimitKey(ProgramInfoSO info)
+        {
+            if (overrideInstanceLimit)
+                return onlyOneProgram ? this : null;
+
+            return info.OnlyOneProgram ? info : null;
+        }
+
+        public void SetSpawnPos(Vector2 position)
+        {
+            UseMyPos = true;
+            SpawnPos = position;
+        }
     }
 }
