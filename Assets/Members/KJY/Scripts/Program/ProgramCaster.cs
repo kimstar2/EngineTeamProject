@@ -68,6 +68,12 @@ namespace Members.KJY.Scripts.Program
                     t.func.SetPropertyData(t.entry);
                     break;
                 }
+                case ProgramType.Image:
+                {
+                    var t = Get<FuncImage,ImageEntry>(func,entry);
+                    t.func.SetImage(pc,t.entry);
+                    break;
+                }
                 // 필요한 애들은 추가해서 쓰기
             }
         }
