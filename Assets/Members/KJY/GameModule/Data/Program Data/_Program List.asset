@@ -23,5 +23,13 @@ MonoBehaviour:
     program: {fileID: 11400000, guid: caa3b775725b823408ec205a184f5b53, type: 2}
   - programType: 4
     program: {fileID: 11400000, guid: 26210573a8a7ed24dbfac1f3554c5d0a, type: 2}
+  - programType: 5
+    program: {fileID: 11400000, guid: 539ff24c26fed3641b402e77f0fe98fd, type: 2}
+  - programType: 6
+    program: {fileID: 11400000, guid: dea4d8e54ffaca24aa27ce38fc6dc4fd, type: 2}
+  - programType: 7
+    program: {fileID: 11400000, guid: 73fb9562636d30b4096d32a3f1654ab5, type: 2}
   - programType: 8
     program: {fileID: 11400000, guid: 0819f260fb19d204489a9c40082bb79b, type: 2}
+  - programType: 9
+    program: {fileID: 11400000, guid: 1939fbdfb9007824bb293170730c927f, type: 2}

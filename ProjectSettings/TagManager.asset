@@ -41,6 +41,15 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Ground
+    uniqueID: 3641457439
+    locked: 0
+  - name: Prob
+    uniqueID: 2275402697
+    locked: 0
+  - name: Agent
+    uniqueID: 57924295
+    locked: 0
   - name: UI
     uniqueID: 4020941685
     locked: 0

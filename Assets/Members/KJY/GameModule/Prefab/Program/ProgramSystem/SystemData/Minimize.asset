@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Minimize
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.System.SystemStateSO
   <ProgramState>k__BackingField: {fileID: 11500000, guid: 2ce24d4f9d37491081ba63acc790af33, type: 3}
-  <Program>k__BackingField: {fileID: 731548996817810366, guid: fc4ea03851050324b991c52b3505742f, type: 3}
+  programPrefab: {fileID: 3592366616280095066, guid: fc4ea03851050324b991c52b3505742f, type: 3}

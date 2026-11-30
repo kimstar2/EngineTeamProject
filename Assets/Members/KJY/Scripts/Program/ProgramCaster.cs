@@ -1,21 +1,12 @@
-﻿using Assets.Members.KJY.Scripts.Program.Entry;
-using Members.KJY.Scripts.Program;
+﻿using Members.JJW._01.Code;
 using Members.KJY.Scripts.Program.Entry;
 using Members.KJY.Scripts.Program.Func;
-using Members.KJY.Scripts.Program.Func.FuncInternet;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using Members.JJW._01.Code;
 using Members.KJY.Scripts.Program.Func.FuncAdventureOS;
 using Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message;
 using Members.KJY.Scripts.Program.Func.FuncFileExplorer;
-using Members.KJY.Scripts.Program.System;
-using Members.KJY.Scripts.World;
-using Unity.VisualScripting.Antlr3.Runtime.Misc;
-using UnityEngine;
+using Members.KJY.Scripts.Program.Func.FuncInternet;
 
-namespace Assets.Members.KJY.Scripts.Program
+namespace Members.KJY.Scripts.Program
 {
 
     public static class ProgramCaster
@@ -53,8 +44,8 @@ namespace Assets.Members.KJY.Scripts.Program
                 case ProgramType.Error:
                 {
                     var t = Get<FuncError,ErrorEntry>(func,entry);
-                    if (pc.ProgramReadonlyDict.TryGetValue(ProgramState.Closed, out var closeToken))
-                        t.func.SetErrorEntry(t.entry, closeToken);
+                    pc.ProgramReadonlyDict.TryGetValue(ProgramState.Closed, out var closeToken);
+                    t.func.SetErrorEntry(t.entry, closeToken);
                     break;
                 }
                 case ProgramType.WorldMap:
@@ -67,8 +58,14 @@ namespace Assets.Members.KJY.Scripts.Program
                 case ProgramType.Message:
                 {
                     var t = Get<FuncMessage,MessageEntry>(func,entry);
-                    if (pc.ProgramReadonlyDict.TryGetValue(ProgramState.Closed, out var closeToken))
-                        t.func.SetData(t.entry,pc,closeToken);
+                    pc.ProgramReadonlyDict.TryGetValue(ProgramState.Closed, out var closeToken);
+                    t.func.SetData(t.entry,pc,closeToken);
+                    break;
+                }
+                case ProgramType.FileProp:
+                {
+                    var t = Get<FuncFileProperty,FilePropEntry>(func,entry);
+                    t.func.SetPropertyData(t.entry);
                     break;
                 }
                 // 필요한 애들은 추가해서 쓰기

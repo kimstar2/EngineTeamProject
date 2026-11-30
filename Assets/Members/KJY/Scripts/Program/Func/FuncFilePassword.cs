@@ -13,8 +13,10 @@ namespace Members.KJY.Scripts.Program.Func
 {
     public class FuncFilePassword : ProgramFunc
     {
+        [SerializeField] private ErrorSender errorSender;
         [SerializeField] private MonoInputField inputField;
         [SerializeField] private UnityEvent onFailEvent;
+        [SerializeField] private UnityEvent onSuccessEvent;
         private FilePasswordEntry _filePasswordEntry;
         private ProgramSystemBase _closeToken;
         private ProgramSystemBase _enableToken;
@@ -23,28 +25,28 @@ namespace Members.KJY.Scripts.Program.Func
         {
             _filePasswordEntry = entry;
 
-            if (!systemDict.TryGetValue(ProgramState.Closed, out _closeToken))
-                return;
-            
-            if (!systemDict.TryGetValue(ProgramState.Enabled, out _enableToken))
-                return;
-            
-            _filePasswordEntry.OnEnable += HandleEnable;
-            _closeToken.OnExecute += HandleClose;
+            if (systemDict.TryGetValue(ProgramState.Closed, out _closeToken))
+                _closeToken.OnExecute += HandleClose;
+
+            if (systemDict.TryGetValue(ProgramState.Enabled, out _enableToken))
+                _filePasswordEntry.OnEnable += HandleEnable;
+
             inputField.InputField.onSubmit.AddListener(HandleCheckPassword);
         }
 
         private void HandleCheckPassword(string password)
         {
-            if (password == _filePasswordEntry.Password)
+            if (_filePasswordEntry.CheckPassword(password))
             {
+                onSuccessEvent?.Invoke();
                 _filePasswordEntry.Open();
-                _closeToken.ExecuteSystem();
+                _closeToken?.ExecuteSystem();
             }
             else
             {
-                inputField.InputField.text = "";
                 onFailEvent?.Invoke();
+                inputField.InputField.text = "";
+                errorSender.Error("비밀번호가 틀렸습니다.",_filePasswordEntry.RenderOrder);
             }
         }
 

@@ -9,7 +9,7 @@ namespace Members.JJW._01.Code
         private const float Padding = 0.01f;
 
         private Rigidbody2D _rb;
-        private BoxCollider2D _rbColl;
+        private Collider2D _rbColl;
         private Collider2D[] _obstacles;
         internal Vector2 Margin => (Vector2)_rbColl.bounds.extents + Vector2.one * Padding;
         private Vector2 ColliderOffset => _rb.transform.TransformVector(_rbColl.offset);
@@ -18,13 +18,14 @@ namespace Members.JJW._01.Code
         private bool _canMove;
 
         private readonly List<Rect> _blockedAreas = new();
+        private readonly List<Collider2D> _landingHits = new();
         private readonly List<float> _candidateX = new();
         private readonly List<float> _candidateY = new();
 
         private void Awake()
         {
             _rb = GetComponent<Rigidbody2D>();
-            _rbColl = GetComponent<BoxCollider2D>();
+            _rbColl = GetComponent<Collider2D>();
         }
 
         internal void Initialize(FuncMapWindow owner, Collider2D[] obstacles)
@@ -53,9 +54,22 @@ namespace Members.JJW._01.Code
             if (!WindowBoundsMathJJW.TryGetCenterArea(visible, Margin, 0f, out Rect area)
                 || !WindowBoundsMathJJW.Contains(area, center)) return false;
 
-            CollectBlockedAreas(_rbColl.bounds.extents, obstacles);
-            
-            return WindowBoundsMathJJW.IsFree(center, _blockedAreas);
+            return IsClearAt(center, obstacles);
+        }
+
+        private bool IsClearAt(Vector2 center, Collider2D[] obstacles)
+        {
+            if (obstacles == null) return true;
+            var filter = new ContactFilter2D { useTriggers = false };
+            filter.SetLayerMask(Physics2D.GetLayerCollisionMask(gameObject.layer));
+            Physics2D.OverlapBox(center, Margin * 2f, 0f, filter, _landingHits);
+            foreach (Collider2D hit in _landingHits)
+            {
+                if (hit.attachedRigidbody != _rb && System.Array.IndexOf(obstacles, hit) >= 0 &&
+                    !Physics2D.GetIgnoreCollision(_rbColl, hit))
+                    return false;
+            }
+            return true;
         }
 
         public bool TrySetVisibleArea(Rect visibleArea)
@@ -74,17 +88,18 @@ namespace Members.JJW._01.Code
 
             if (!WindowBoundsMathJJW.Contains(area, center))
             {
-                CollectBlockedAreas(halfSize, _obstacles);
-
-                if (!WindowBoundsMathJJW.TryFindNearest(
+                Vector2 target = WindowBoundsMathJJW.Clamp(area, center);
+                if (!IsClearAt(target, _obstacles))
+                {
+                    CollectBlockedAreas(halfSize, _obstacles);
+                    if (!WindowBoundsMathJJW.TryFindNearest(
                         area,
                         center,
                         _blockedAreas,
                         _candidateX,
                         _candidateY,
-                        out Vector2 target))
-                {
-                    return false;
+                        out target))
+                        return false;
                 }
 
                 _rb.position = target - offset;

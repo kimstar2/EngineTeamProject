@@ -31,13 +31,21 @@ MonoBehaviour:
   <ProgramSystems>k__BackingField:
   - <ProgramState>k__BackingField: 0
     <System>k__BackingField: {fileID: 11400000, guid: 2460307c6cee2c648b8d47deeef6de5d, type: 2}
+    <HideButton>k__BackingField: 0
   - <ProgramState>k__BackingField: 1
     <System>k__BackingField: {fileID: 11400000, guid: e51925a5e5fe96945b59c8b235db0f14, type: 2}
+    <HideButton>k__BackingField: 0
   - <ProgramState>k__BackingField: 2
     <System>k__BackingField: {fileID: 11400000, guid: c389928f72a20f74b96ed545eff395c4, type: 2}
+    <HideButton>k__BackingField: 0
   - <ProgramState>k__BackingField: 3
     <System>k__BackingField: {fileID: 11400000, guid: 71a3792aafb23744585b95b7db412a56, type: 2}
+    <HideButton>k__BackingField: 0
   - <ProgramState>k__BackingField: 4
     <System>k__BackingField: {fileID: 11400000, guid: 8ab3441a4ceba9e418d872415888242d, type: 2}
+    <HideButton>k__BackingField: 0
+  - <ProgramState>k__BackingField: 6
+    <System>k__BackingField: {fileID: 11400000, guid: 194988fa7d144ea4a6fa812a06884ba1, type: 2}
+    <HideButton>k__BackingField: 1
   <MinSize>k__BackingField: {x: 400, y: 300}
   <MaxSize>k__BackingField: {x: 800, y: 500}
