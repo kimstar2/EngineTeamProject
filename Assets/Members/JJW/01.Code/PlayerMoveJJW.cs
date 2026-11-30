@@ -27,9 +27,9 @@ namespace Members.JJW._01.Code
         {
             FuncMapWindow owner = _windowBounds.Owner;
             if (owner != null && owner.isActiveAndEnabled &&
-                (owner.PC.SystemStateMachine.CurrentProgramState == ProgramState.Enabled ||
+                (owner.PC.SystemStateMachine.CurrentProgramState == ProgramState.Enabled /*||
                  (owner.PC.SystemStateMachine.CurrentProgramState == ProgramState.Disabled &&
-                  owner.Snap != null && owner.Snap.HasFocusedNeighbor())))
+                owner.Snap != null && owner.Snap.HasFocusedNeighbor()))*/))
                 PlayerMove();
             else
             {

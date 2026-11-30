@@ -1,7 +1,9 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.Serialization;
+using Object = UnityEngine.Object;
 
 namespace Members.KJY.Scripts.Program.Entry
 {
@@ -38,9 +40,14 @@ namespace Members.KJY.Scripts.Program.Entry
         [field: SerializeField] public bool UseProgramEvent { get; protected set; }
         [field:ShowIf(nameof(UseProgramEvent))]
         [field:SerializeField] public ProgramEventSO[] Event { get; protected set; }
+        
+        [field:Header("Data Setting")]
+        [field:SerializeField] public string MakeDate {get; private set;}
+        [field:SerializeField] public int FileSize {get; private set;}
+        [field:SerializeField] public SizeType SizeType {get; private set;}
 
         public bool CheckPassword(string input) => Password == input;
-        public event global::System.Action Unlocked;
+        public event Action Unlocked;
 
         public void Unlock()
         {
@@ -50,6 +57,7 @@ namespace Members.KJY.Scripts.Program.Entry
         }
 
         public string GetProgramName(ProgramInfoSO info) => string.IsNullOrEmpty(ProgramName) ? info.ProgramName : ProgramName;
+
         public Vector2 GetStartSize(ProgramInfoSO info) => overrideSize ? startSize : info.StartSize;
         public Vector2 GetMinSize(ProgramInfoSO info) => overrideSize ? minSize : info.MinSize;
         public Vector2 GetMaxSize(ProgramInfoSO info) => overrideSize ? maxSize : info.MaxSize;
@@ -70,5 +78,10 @@ namespace Members.KJY.Scripts.Program.Entry
             UseMyPos = true;
             SpawnPos = position;
         }
+    }
+
+    public enum SizeType
+    {
+        Kb,Mb,Gb
     }
 }

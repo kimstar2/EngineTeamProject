@@ -94,7 +94,7 @@ namespace Members.KJY.Scripts.Program
                 
             }
             foreach (ProgramFunc func in programInfo.FuncPrefabs)
-                MakeFunc(func,entry);
+                MakeFunc(func,entry,programInfo);
             ProgramControllerBarDataBinder.SetData(programInfo,entry);
             ProgramDataBinder.SetData(programInfo);
             
@@ -133,7 +133,7 @@ namespace Members.KJY.Scripts.Program
         public void SetLastSize(Vector2 size) => LastSize = size;
         public void OnClosing() => IsClosing = true;
         
-        public void MakeFunc(ProgramFunc func, ProgramEntry entry)
+        public void MakeFunc(ProgramFunc func, ProgramEntry entry,ProgramInfoSO info)
         {
             ProgramFunc f = Instantiate(func, FuncParent); // TODO : 풀링
             ProgramCaster.CastAndSetData(f, entry, this);

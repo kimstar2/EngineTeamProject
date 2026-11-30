@@ -66,7 +66,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uBCA4\uCCD0"
+  m_text: " \uBCA4\uCCD0"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b555d591961fc274693f2e03b00ffa6e, type: 2}
   m_sharedMaterial: {fileID: -5849316023807800792, guid: b555d591961fc274693f2e03b00ffa6e, type: 2}
@@ -515,6 +515,7 @@ MonoBehaviour:
   - <ProgramState>k__BackingField: 3
     <System>k__BackingField: {fileID: 11400000, guid: 71a3792aafb23744585b95b7db412a56, type: 2}
     <HideButton>k__BackingField: 0
+  pos: {x: 0, y: 0}
 --- !u!114 &6580908021395166383
 MonoBehaviour:
   m_ObjectHideFlags: 0

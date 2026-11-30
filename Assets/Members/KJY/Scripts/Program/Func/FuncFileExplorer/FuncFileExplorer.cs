@@ -2,10 +2,12 @@
 using System;
 using System.Globalization;
 using System.Linq;
+using _TevLib.CoreLib.EventSystem;
 using _TevLib.ServiceLocatorSystem;
 using Members.KJY.Scripts.Check;
 using Members.KJY.Scripts.Core.Services;
 using Members.KJY.Scripts.Program.Entry;
+using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
@@ -20,12 +22,20 @@ namespace Members.KJY.Scripts.Program.Func.FuncFileExplorer
         [SerializeField] private FileCell fileCellPrefab;
         [SerializeField] private Application applicationPrefab;
         [SerializeField] private FileGroup fileGroup;
+        
+        [Header("Tool Setting")]
+        [HorizontalLine(color:EColor.Gray)]
         [SerializeField] private Button hiddenButton;
-        [FormerlySerializedAs("moreButton"), SerializeField] private Button viewButton;
+        [SerializeField] private Button viewButton;
         [SerializeField] private RectTransform viewMenu;
         [SerializeField] private Button sortByNameButton;
         [SerializeField] private Button sortByTypeButton;
         [SerializeField] private GameObject hiddenCheckmark;
+
+        [Header("Property Setting")] 
+        [HorizontalLine(color: EColor.Gray)] 
+        [SerializeField] private EventChannelSO eventChannel;
+        [SerializeField] private Button propertyButton;
 
         private readonly List<FileEntry> _path = new();
         private readonly Dictionary<AbstractOpener, ProgramEntry> _entries = new();
@@ -52,6 +62,17 @@ namespace Members.KJY.Scripts.Program.Func.FuncFileExplorer
             hiddenButton.onClick.AddListener(ToggleHidden);
             HandleInFile(FileData);
         }
+
+        public void HandleClickProperty()
+        {
+            if (_selected == null) return;
+            if (!_entries.TryGetValue(_selected, out ProgramEntry entryData)) return;
+
+            eventChannel.Raise(entryData is FileEntry
+                ? new OnSelectedFileProperty(entryData, _entries.Values.ToArray(), _path)
+                : new OnSelectedFileProperty(entryData, _path));
+        }
+
 
         private void OnEnable()
         {
@@ -87,11 +108,6 @@ namespace Members.KJY.Scripts.Program.Func.FuncFileExplorer
                     AddCell(entry);
 
             ApplyHiddenVisibility();
-        }
-
-        public void MakeFile(FileEntry fileData)
-        {
-            MakeApp(fileData);
         }
 
         public void MakeApp(ProgramEntry programData)
@@ -182,14 +198,14 @@ namespace Members.KJY.Scripts.Program.Func.FuncFileExplorer
             if (_sortPending) SortCells();
             if (!viewMenu.gameObject.activeSelf) return;
             PositionMenu();
-            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            if (Keyboard.current.escapeKey.wasPressedThisFrame)
             {
                 viewMenu.gameObject.SetActive(false);
                 return;
             }
 
             var pointer = Pointer.current;
-            if (pointer == null || !pointer.press.wasPressedThisFrame) return;
+            if (!pointer.press.wasPressedThisFrame) return;
             Canvas canvas = viewButton.targetGraphic.canvas.rootCanvas;
             Camera camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
             Vector2 point = pointer.position.ReadValue();
@@ -242,6 +258,11 @@ namespace Members.KJY.Scripts.Program.Func.FuncFileExplorer
             _selected = null;
         }
 
-        private void OnDestroy() => ClearSelectionAndBindings();
+        private void OnDestroy()
+        {
+            sortByNameButton.onClick.RemoveAllListeners();
+            sortByTypeButton.onClick.RemoveAllListeners();  
+            ClearSelectionAndBindings();
+        }
     }
 }

@@ -14,8 +14,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Func.FuncFileExplorer.FileSO
   <BaseProgram>k__BackingField: 0
   <ProgramName>k__BackingField: 1
-  <FileList>k__BackingField:
-  - {fileID: 11400000, guid: a324896261cd4244d8f66c9a6b7bea42, type: 2}
-  <ProgramList>k__BackingField: []
-  <IsLocked>k__BackingField: 1
+  <AwakeOpen>k__BackingField: 0
+  <IsLocked>k__BackingField: 0
   <Password>k__BackingField: "\uB315\uAE30"
+  <UseMyPos>k__BackingField: 0
+  <SpawnPos>k__BackingField: {x: 0, y: 0}
+  <RenderOrder>k__BackingField: 0
+  overrideSize: 0
+  startSize: {x: 400, y: 300}
+  minSize: {x: 400, y: 300}
+  maxSize: {x: 800, y: 500}
+  <IsSystemOverride>k__BackingField: 0
+  programSystems: []
+  overrideInstanceLimit: 0
+  onlyOneProgram: 0
+  <UseProgramEvent>k__BackingField: 0
+  <Event>k__BackingField: []
+  <WriteDate>k__BackingField: 
+  <FileSize>k__BackingField: 0
+  <SizeType>k__BackingField: 0
+  <ProgramList>k__BackingField:
+  - {fileID: 11400000, guid: 940a2269a5e4b764bb60d52a3cdf7104, type: 2}
+  <HideProgramEntryList>k__BackingField: []
+  <InFile>k__BackingField:
+    m_PersistentCalls:
+      m_Calls: []

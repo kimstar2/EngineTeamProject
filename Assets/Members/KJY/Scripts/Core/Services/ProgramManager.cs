@@ -8,6 +8,7 @@ using Members.KJY.Scripts.Program;
 using Members.KJY.Scripts.Program.Entry;
 using Members.KJY.Scripts.Program.Error;
 using Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message;
+using Members.KJY.Scripts.Program.Func.FuncFileExplorer;
 using Members.KJY.Scripts.Program.System;
 using Members.KJY.Scripts.Program.TaskBar;
 using Members.KJY.Scripts.Utils.Mono;
@@ -39,6 +40,10 @@ namespace Members.KJY.Scripts.Core.Services
         [HorizontalLine(color: EColor.Gray)]
         [SerializeField] private ProgramInfoSO messageInfo;
         
+        [Header("FileProp Setting")]
+        [HorizontalLine(color: EColor.Gray)]
+        [SerializeField] private ProgramInfoSO filePropInfo;
+        
         private readonly NotifyValue<ProgramController> _crtPCon = new();
         private readonly Dictionary<ProgramController, ProgramBar> _programChain = new();
         
@@ -52,6 +57,14 @@ namespace Members.KJY.Scripts.Core.Services
             _crtPCon.OnValueChanged += HandlePConChanged;
             eventChannel.AddListener<OnError>(HandleError);
             eventChannel.AddListener<OnMessage>(HandleMessage);
+            eventChannel.AddListener<OnSelectedFileProperty>(HandleSelectedFileProp);
+        }
+
+        private void HandleSelectedFileProp(OnSelectedFileProperty evt)
+        {
+            FilePropEntry propEntry = ScriptableObject.CreateInstance<FilePropEntry>();
+            propEntry.SetFileProp(evt);
+            MakeChain(filePropInfo, propEntry);
         }
 
         private void HandleMessage(OnMessage msgEvt)
@@ -81,6 +94,7 @@ namespace Members.KJY.Scripts.Core.Services
             _crtPCon.OnValueChanged -= HandlePConChanged;
             eventChannel.RemoveListener<OnError>(HandleError);
             eventChannel.RemoveListener<OnMessage>(HandleMessage);
+            eventChannel.RemoveListener<OnSelectedFileProperty>(HandleSelectedFileProp);
         }
 
 

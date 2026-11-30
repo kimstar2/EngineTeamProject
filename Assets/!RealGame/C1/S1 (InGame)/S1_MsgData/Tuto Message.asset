@@ -196,7 +196,7 @@ MonoBehaviour:
     <Message>k__BackingField: "\uD37C\uC990\uC744 \uD480\uB2E4\uAC00 \uB9C9\uD788\uB294
       \uBD80\uBD84\uC774 \uC788\uC73C\uBA74 \n\uC5B8\uC81C\uB4E0\uC9C0 \uC800\uB97C
       \uBD88\uB7EC\uC8FC\uC138\uC694!"
-    <UseEvent>k__BackingField: 1
+    <UseEvent>k__BackingField: 0
     <Event>k__BackingField: {fileID: 11400000, guid: 11f05f0cc754bfd40845d6b6ace168ce, type: 2}
     <UseEndEvent>k__BackingField: 0
     <EndEvent>k__BackingField: {fileID: 0}
@@ -208,7 +208,7 @@ MonoBehaviour:
     <Message>k__BackingField: "\uADF8\uB7FC.. \uC88B\uC740 \uBAA8\uD5D8 \uB418\uC138\uC694!"
     <UseEvent>k__BackingField: 1
     <Event>k__BackingField: {fileID: 11400000, guid: acf814dc7d0bcb040bdd76af54203599, type: 2}
-    <UseEndEvent>k__BackingField: 0
-    <EndEvent>k__BackingField: {fileID: 0}
+    <UseEndEvent>k__BackingField: 1
+    <EndEvent>k__BackingField: {fileID: 11400000, guid: 11f05f0cc754bfd40845d6b6ace168ce, type: 2}
     <UseAdvanceEvent>k__BackingField: 0
     <AdvanceEvent>k__BackingField: {fileID: 11400000, guid: 47c8faa28754cbb4fb5111a8683a889c, type: 2}
