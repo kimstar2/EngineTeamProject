@@ -12,7 +12,7 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
     {
         [SerializeField] private EventChannelSO eventChannel;
         [SerializeField] private AnimatorController playerData;
-        [SerializeField] private SoundClipSO[] playerSoundClips;
+        [SerializeField] private VoiceClipListSO playerSoundClips;
         private readonly Dictionary<MessageEventSO,List<Action<ProgramController>>> _messageDict = new();
 
         public void Raise(AnimatorController data, MessageListSO message, Vector2 pos,SoundClipSO[] soundClips)
@@ -28,11 +28,11 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
 
         public void PlayerRaise(MessageListSO message, Vector2 pos)
         {
-            eventChannel.Raise(new OnMessage(playerData, message, pos,_messageDict,playerSoundClips,true));
+            eventChannel.Raise(new OnMessage(playerData, message, pos,_messageDict,playerSoundClips.voiceClips,true));
         }  
         public void PlayerRaise(MessageListSO message, Vector2 pos, List<ProgramSystems> systems)
         {
-            eventChannel.Raise(new OnMessage(playerData, message, pos,_messageDict,systems,playerSoundClips,true));
+            eventChannel.Raise(new OnMessage(playerData, message, pos,_messageDict,systems,playerSoundClips.voiceClips,true));
         }
 
         public void RegisterEvent(MessageEventSO eventID, Action<ProgramController> action)

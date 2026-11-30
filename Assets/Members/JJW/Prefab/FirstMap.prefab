@@ -17,7 +17,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &5393580704187165053
 Transform:
   m_ObjectHideFlags: 0
@@ -4745,11 +4745,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57ae6578f132447b917aee7e613e847c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message.MessageRaiser
+  eventChannel: {fileID: 11400000, guid: c4432efd6894104428ddf234aa4d80e8, type: 2}
   ac: {fileID: 9100000, guid: 94b7a5820e0de1d4ca97bddd77b87350, type: 2}
-  message: {fileID: 11400000, guid: d832a6a9eff17ec4595d764362ebc247, type: 2}
-  systems: []
+  defaultMessage:
+  - {fileID: 11400000, guid: d832a6a9eff17ec4595d764362ebc247, type: 2}
+  changeMessageArr: []
+  systems:
+  - <ProgramState>k__BackingField: 4
+    <System>k__BackingField: {fileID: 11400000, guid: df947daa407ac7447900470e0420f2e8, type: 2}
+    <HideButton>k__BackingField: 0
+  - <ProgramState>k__BackingField: 2
+    <System>k__BackingField: {fileID: 11400000, guid: c389928f72a20f74b96ed545eff395c4, type: 2}
+    <HideButton>k__BackingField: 1
+  - <ProgramState>k__BackingField: 0
+    <System>k__BackingField: {fileID: 11400000, guid: 2460307c6cee2c648b8d47deeef6de5d, type: 2}
+    <HideButton>k__BackingField: 0
+  - <ProgramState>k__BackingField: 1
+    <System>k__BackingField: {fileID: 11400000, guid: e51925a5e5fe96945b59c8b235db0f14, type: 2}
+    <HideButton>k__BackingField: 1
+  - <ProgramState>k__BackingField: 3
+    <System>k__BackingField: {fileID: 11400000, guid: 71a3792aafb23744585b95b7db412a56, type: 2}
+    <HideButton>k__BackingField: 1
+  - <ProgramState>k__BackingField: 6
+    <System>k__BackingField: {fileID: 11400000, guid: 194988fa7d144ea4a6fa812a06884ba1, type: 2}
+    <HideButton>k__BackingField: 1
   pos: {x: 0, y: 0}
-  voiceClips: []
+  voiceClips: {fileID: 11400000, guid: a0197223cffee224a9dd1e6a289e4846, type: 2}
 --- !u!1001 &6271236437475466364
 PrefabInstance:
   m_ObjectHideFlags: 0

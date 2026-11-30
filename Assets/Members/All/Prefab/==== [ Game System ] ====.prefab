@@ -243,11 +243,14 @@ MonoBehaviour:
   defaultEntryList:
   - {fileID: 11400000, guid: 63793a067c4cfa448a5f358c720e9843, type: 2}
   - {fileID: 11400000, guid: d00aa829d0e051d48bbba25e651b1f52, type: 2}
-  - {fileID: 11400000, guid: 3bdf57933d9819141990247199db2424, type: 2}
-  - {fileID: 11400000, guid: 8af828063444fcf4fa9e84459d47504c, type: 2}
   applicationList: {fileID: 11400000, guid: a8a2b3793d3efc6459eace85d55369ea, type: 2}
   fileInfoBase: {fileID: 11400000, guid: ce7ce4cb334d2ee4d8e35f3c772a1cf8, type: 2}
   fileExplorerBase: {fileID: 3233969027363277380, guid: 7c25f06c8dbcd1644a22a9d6cf5ba430, type: 3}
+  onTestMode: 1
+  testEntryList:
+  - {fileID: 11400000, guid: 93627dedd5de7a64ea568b76eb7083ee, type: 2}
+  - {fileID: 11400000, guid: 3bdf57933d9819141990247199db2424, type: 2}
+  - {fileID: 11400000, guid: 7a6ff0175f9d9754197a82bf5fc386b1, type: 2}
 --- !u!1 &1284163568639968938
 GameObject:
   m_ObjectHideFlags: 0
@@ -715,11 +718,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message.AdvOS_MessageRaiser
   eventChannel: {fileID: 11400000, guid: c4432efd6894104428ddf234aa4d80e8, type: 2}
   playerData: {fileID: 9100000, guid: 63ee86efd213bf34285c95f33e79dc6c, type: 2}
-  playerSoundClips:
-  - {fileID: 11400000, guid: 2753dbf8f3ef6a242868b7046a7adfc6, type: 2}
-  - {fileID: 11400000, guid: f547362217926904a8cd0623efe861e9, type: 2}
-  - {fileID: 11400000, guid: 2f9cb3792b1de044c83816d8e6437ca1, type: 2}
-  - {fileID: 11400000, guid: 649fea492acd64042b123a647b360e26, type: 2}
+  playerSoundClips: {fileID: 11400000, guid: a0197223cffee224a9dd1e6a289e4846, type: 2}
 --- !u!1 &4542454013811175117
 GameObject:
   m_ObjectHideFlags: 0
