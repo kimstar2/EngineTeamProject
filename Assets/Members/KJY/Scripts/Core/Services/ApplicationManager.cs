@@ -16,6 +16,7 @@ namespace Members.KJY.Scripts.Core.Services
     public class ApplicationManager : MonoBehaviour , IApplicationManager , IRequiredPooling
     {
         [Header("Application Setting")]
+        [HorizontalLine(color: EColor.Gray)]
         [SerializeField] private Transform parentTransform;
         [SerializeField] private Application applicationPrefab; // TODO : 풀링
         [SerializeField] private List<ProgramEntry> defaultEntryList = new List<ProgramEntry>();
@@ -30,6 +31,12 @@ namespace Members.KJY.Scripts.Core.Services
         [HorizontalLine(color: EColor.Gray)]
         [SerializeField] private ProgramInfoSO fileInfoBase;
         [SerializeField] private FuncFileExplorer fileExplorerBase;
+
+        [Header("Test Setting")]
+        [HorizontalLine(color: EColor.Gray)]
+        [SerializeField] private bool onTestMode;
+        [ShowIf(nameof(onTestMode))]
+        [SerializeField] private List<ProgramEntry> testEntryList = new List<ProgramEntry>();
         
         private void OnDestroy()
         {
@@ -52,6 +59,18 @@ namespace Members.KJY.Scripts.Core.Services
                     MakeFile((FileEntry)entry);
                 else
                     Make(info , entry);
+            }
+
+            if (onTestMode)
+            {
+                foreach (ProgramEntry entry in testEntryList)
+                {
+                    if (!_programDict.TryGetValue(entry.BaseProgram, out ProgramInfoSO info)) continue;
+                    if (entry.BaseProgram == ProgramType.File)
+                        MakeFile((FileEntry)entry);
+                    else
+                        Make(info , entry);
+                }
             }
         }
 
