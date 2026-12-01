@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 589ae785f42847b191d8f57ed9f1e44a, type: 3}
-  m_Name: S3_FineItem1
+  m_Name: S3_FindItem1
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message.MessageListSO
   renderOrder: 0
   <MessageList>k__BackingField:
