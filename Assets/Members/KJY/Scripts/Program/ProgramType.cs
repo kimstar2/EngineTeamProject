@@ -12,6 +12,7 @@
         Message,
         WorldMap,
         FileProp,
-        Image
+        Image,
+        Mail
     }
 }
