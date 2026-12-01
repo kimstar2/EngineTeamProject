@@ -48,6 +48,7 @@ namespace Members.KJY.Scripts.Program.ApplicationSystem
         private void OpenVerifiedProgram()
         {
             _passwordPrompt.OnPasswordSuccess -= OpenVerifiedProgram;
+            _programEntry.Unlock();
             if (_programManager.MakeChain(_programInfo, _programEntry) != null && _programEntry is FileEntry file)
                 file.InFile?.Invoke();
         }
