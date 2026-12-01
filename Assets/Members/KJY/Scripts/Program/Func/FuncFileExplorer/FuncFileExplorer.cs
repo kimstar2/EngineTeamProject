@@ -56,6 +56,7 @@ namespace Members.KJY.Scripts.Program.Func.FuncFileExplorer
         public override void Init()
         {
             _appManager = ServiceLocator.GetService<IApplicationManager>();
+            FileEntryState.Current.Changed += HandleEntryChange;
             viewButton.onClick.AddListener(ToggleMenu);
             sortByNameButton.onClick.AddListener(() => SetSortOrder(SortOrder.Name));
             sortByTypeButton.onClick.AddListener(() => SetSortOrder(SortOrder.Type));
@@ -68,8 +69,8 @@ namespace Members.KJY.Scripts.Program.Func.FuncFileExplorer
             if (_selected == null) return;
             if (!_entries.TryGetValue(_selected, out ProgramEntry entryData)) return;
 
-            eventChannel.Raise(entryData is FileEntry
-                ? new OnSelectedFileProperty(entryData, _entries.Values.ToArray(), _path)
+            eventChannel.Raise(entryData is FileEntry folder
+                ? new OnSelectedFileProperty(entryData, FileEntryState.Current.GetAllEntries(folder).ToArray(), _path)
                 : new OnSelectedFileProperty(entryData, _path));
         }
 
@@ -77,6 +78,7 @@ namespace Members.KJY.Scripts.Program.Func.FuncFileExplorer
         private void OnEnable()
         {
             fileGroup.PathBar.OnRemake += Remake;
+            if (CurrentFolder != null) ShowFolder(onlyMissing: true);
         }
 
         private void OnDisable()
@@ -101,10 +103,11 @@ namespace Members.KJY.Scripts.Program.Func.FuncFileExplorer
             ShowFolder();
         }
 
-        private void ShowFolder()
+        private void ShowFolder(bool onlyMissing = false)
         {
-            foreach (var entry in CurrentFolder.ProgramList)
-                if (entry != null && !CurrentFolder.HideProgramEntryList.Contains(entry))
+            foreach (var entry in FileEntryState.Current.GetEntries(CurrentFolder))
+                if (entry != null && !CurrentFolder.HideProgramEntryList.Contains(entry) &&
+                    (!onlyMissing || !_entries.ContainsValue(entry)))
                     AddCell(entry);
 
             ApplyHiddenVisibility();
@@ -112,8 +115,14 @@ namespace Members.KJY.Scripts.Program.Func.FuncFileExplorer
 
         public void MakeApp(ProgramEntry programData)
         {
-            if (CurrentFolder != null && CurrentFolder.HideProgramEntryList.Contains(programData)) return;
-            AddCell(programData);
+            eventChannel.Raise(new OnFileEntryChange(CurrentFolder, FileEntryAction.AddEntry, programData));
+        }
+
+        private void HandleEntryChange(OnFileEntryChange change)
+        {
+            if (isActiveAndEnabled && change.Action == FileEntryAction.AddEntry &&
+                change.Target == CurrentFolder && !_entries.ContainsValue(change.Item))
+                AddCell(change.Item);
         }
 
         private AbstractOpener AddCell(ProgramEntry entry, bool allowAwakeOpen = true)
@@ -260,6 +269,7 @@ namespace Members.KJY.Scripts.Program.Func.FuncFileExplorer
 
         private void OnDestroy()
         {
+            FileEntryState.Current.Changed -= HandleEntryChange;
             sortByNameButton.onClick.RemoveAllListeners();
             sortByTypeButton.onClick.RemoveAllListeners();  
             ClearSelectionAndBindings();

@@ -61,6 +61,7 @@ namespace Members.KJY.Scripts.Program.Func.FuncFileExplorer
         private void HandleOpen()
         {
             HandleClose();
+            _fileData.Unlock();
             OnInFile?.Invoke(_fileData);
             _fileData.InFile?.Invoke();
         }

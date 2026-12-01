@@ -34,7 +34,7 @@ namespace Members.KJY.Scripts.Program.Func.FuncFileExplorer
             sizeText.SetText($"{entry.FilePropEvent.SendingEntry.FileSize}{entry.FilePropEvent.SendingEntry.SizeType}");
             makeDateText.SetText(entry.FilePropEvent.SendingEntry.MakeDate);
             
-            if (entry.FilePropEvent.SendingEntry is not FileEntry file)
+            if (entry.FilePropEvent.SendingEntry is not FileEntry)
             {
                 fileSettingParent.gameObject.SetActive(false);
                 return;
@@ -43,19 +43,9 @@ namespace Members.KJY.Scripts.Program.Func.FuncFileExplorer
             var size = GetSize(entry.FilePropEvent.Entries);
             sizeText.SetText($"{size.size}{size.type}");
             
-            int folderCount = 0;
-            foreach (ProgramEntry prgEntry in file.ProgramList)
-            {
-                if (prgEntry.BaseProgram == ProgramType.File)
-                    ++folderCount;
-            }    
-            foreach (ProgramEntry prgEntry in file.HideProgramEntryList)
-            {
-                if (prgEntry.BaseProgram == ProgramType.File)
-                    ++folderCount;
-            }
-
-            contentText.SetText($"파일 { file.HideProgramEntryList.Count+file.ProgramList.Count - folderCount}, 폴더 {folderCount}");
+            var children = entry.FilePropEvent.Entries;
+            int folderCount = children.Count(child => child is FileEntry);
+            contentText.SetText($"파일 {children.Length - folderCount}, 폴더 {folderCount}");
         }
 
         private (int size, SizeType type) GetSize(ProgramEntry[] entries)
@@ -88,8 +78,7 @@ namespace Members.KJY.Scripts.Program.Func.FuncFileExplorer
             int addChild = 0;
             if (e is FileEntry file)
             {
-                addChild += file.ProgramList.Sum(Calc);
-                addChild += file.HideProgramEntryList.Sum(Calc);
+                addChild = FileEntryState.Current.GetAllEntries(file).Sum(Calc);
             }
 
             return e.FileSize * multi + addChild;

@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e07c950e3d28446f81b65fae101a831d, type: 3}
+  m_Name: KateVoice
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message.VoiceClipListSO
+  voiceClips:
+  - {fileID: 11400000, guid: 2753dbf8f3ef6a242868b7046a7adfc6, type: 2}
+  - {fileID: 11400000, guid: f547362217926904a8cd0623efe861e9, type: 2}
+  - {fileID: 11400000, guid: 2f9cb3792b1de044c83816d8e6437ca1, type: 2}
+  - {fileID: 11400000, guid: 649fea492acd64042b123a647b360e26, type: 2}

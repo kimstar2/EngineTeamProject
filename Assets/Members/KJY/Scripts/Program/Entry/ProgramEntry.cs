@@ -17,8 +17,10 @@ namespace Members.KJY.Scripts.Program.Entry
         [field: SerializeField] public ProgramType BaseProgram { get; protected set; }
         [field: SerializeField] public string ProgramName { get; protected set; }
         [field: SerializeField] public bool AwakeOpen { get; protected set; }
-        [field: SerializeField] public bool IsLocked { get; private set; }
-        [field: SerializeField, ShowIf(nameof(IsLocked))] public string Password { get; protected set; }
+        [field: SerializeField, FormerlySerializedAs("<IsLocked>k__BackingField")]
+        internal bool InitiallyLocked { get; private set; }
+        public bool IsLocked => FileEntryState.Current.IsLocked(this);
+        [field: SerializeField, ShowIf(nameof(InitiallyLocked))] public string Password { get; protected set; }
 
         [field: SerializeField] public bool UseMyPos { get; private set; }
         [field: ShowIf("UseMyPos")]
@@ -49,12 +51,9 @@ namespace Members.KJY.Scripts.Program.Entry
         public bool CheckPassword(string input) => Password == input;
         public event Action Unlocked;
 
-        public void Unlock()
-        {
-            if (!IsLocked) return;
-            IsLocked = false;
-            Unlocked?.Invoke();
-        }
+        public void Unlock() => FileEntryState.Current.Apply(new OnFileEntryChange(this, FileEntryAction.Unlock));
+
+        internal void NotifyUnlocked() => Unlocked?.Invoke();
 
         public string GetProgramName(ProgramInfoSO info) => string.IsNullOrEmpty(ProgramName) ? info.ProgramName : ProgramName;
 

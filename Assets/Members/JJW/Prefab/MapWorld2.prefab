@@ -272,7 +272,7 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 6d68f98c797c3a344a8d31286ccdbabe, type: 2}
   systems: []
   pos: {x: 0, y: 0}
-  voiceClips: {fileID: 11400000, guid: 94883187a01eb03429de81afcd49a38d, type: 2}
+  voiceClips: {fileID: 11400000, guid: 597426cc485c57f47abbcc3aa2fb6c5a, type: 2}
 --- !u!1 &1813324077908041506
 GameObject:
   m_ObjectHideFlags: 0

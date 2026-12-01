@@ -21,7 +21,7 @@ public class FileViewer : MonoBehaviour
         foreach (Transform child in _fileContent)
             Destroy(child.gameObject);
 
-        foreach (var programEntry in folder.ProgramList)
+        foreach (var programEntry in FileEntryState.Current.GetEntries(folder))
         {
             if (programEntry.BaseProgram != ProgramType.File) continue;
             var file = (FileEntry)programEntry;

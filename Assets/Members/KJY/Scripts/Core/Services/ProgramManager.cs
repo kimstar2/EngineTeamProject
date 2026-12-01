@@ -58,6 +58,7 @@ namespace Members.KJY.Scripts.Core.Services
             eventChannel.AddListener<OnError>(HandleError);
             eventChannel.AddListener<OnMessage>(HandleMessage);
             eventChannel.AddListener<OnSelectedFileProperty>(HandleSelectedFileProp);
+            eventChannel.AddListener<OnFileEntryChange>(FileEntryState.Current.Apply);
         }
 
         private void HandleSelectedFileProp(OnSelectedFileProperty evt)
@@ -95,6 +96,7 @@ namespace Members.KJY.Scripts.Core.Services
             eventChannel.RemoveListener<OnError>(HandleError);
             eventChannel.RemoveListener<OnMessage>(HandleMessage);
             eventChannel.RemoveListener<OnSelectedFileProperty>(HandleSelectedFileProp);
+            eventChannel.RemoveListener<OnFileEntryChange>(FileEntryState.Current.Apply);
         }
 
 

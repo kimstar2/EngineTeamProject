@@ -46,14 +46,15 @@ namespace Members.KJY.Scripts.Program.Func
             ClearDownloads();
             _isDownloading = true;
 
-            if (folder.ProgramList == null || folder.ProgramList.Count == 0)
+            var entries = FileEntryState.Current.GetEntries(folder);
+            if (entries == null || entries.Count == 0)
             {
                 _isDownloading = false;
                 StartCoroutine(CloseDownloadWindow());
                 return;
             }
 
-            foreach (var programEntry in folder.ProgramList)
+            foreach (var programEntry in entries)
             {
                 if (programEntry.BaseProgram != ProgramType.File) continue;
                 var file = (FileEntry)programEntry;

@@ -226,7 +226,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 578682851868140619, guid: 999461e81e539874dbfb7c2a41709727, type: 3}
       propertyPath: onOpenProgram.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: Members.KJY.Scripts.Program.Inventory.InventoryFile, Assembly-CSharp
+      value: Members.KJY.Scripts.Program.ProgramOwner, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 578682851868140619, guid: 999461e81e539874dbfb7c2a41709727, type: 3}
       propertyPath: onOpenProgram.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -1723,12 +1723,12 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2032993978}
-        m_TargetAssemblyTypeName: Members.KJY.Scripts.Program.Inventory.InventoryItemAdd,
+        m_TargetAssemblyTypeName: Members.KJY.Scripts.Program.Entry.FileEntryEventSender,
           Assembly-CSharp
-        m_MethodName: Add
+        m_MethodName: RaiseWithItem
         m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 11400000, guid: da24b57e62869804f8463a8b01e84c28, type: 2}
+          m_ObjectArgument: {fileID: 11400000, guid: c69c2c2376ea03944aaf8dd8c4e5ed02, type: 2}
           m_ObjectArgumentAssemblyTypeName: Members.KJY.Scripts.Program.Entry.ProgramEntry,
             Assembly-CSharp
           m_IntArgument: 0
@@ -2211,23 +2211,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1001410537}
-        m_TargetAssemblyTypeName: Members.KJY.Scripts.Program.Inventory.InventoryItemAdd,
+        m_TargetAssemblyTypeName: Members.KJY.Scripts.Program.Entry.FileEntryEventSender,
           Assembly-CSharp
-        m_MethodName: Add
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: Members.KJY.Scripts.Program.Entry.ProgramEntry,
-            Assembly-CSharp
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1001410537}
-        m_TargetAssemblyTypeName: Members.KJY.Scripts.Program.Inventory.InventoryItemAdd,
-          Assembly-CSharp
-        m_MethodName: Add
+        m_MethodName: RaiseWithItem
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 11400000, guid: 97076bb24a2b61741a4b3d95a122227b, type: 2}
@@ -2240,19 +2226,6 @@ MonoBehaviour:
         m_CallState: 2
       - m_Target: {fileID: 2059745293}
         m_TargetAssemblyTypeName: Members.KJY.Scripts.Program.ProgramAddedRaiser,
-          Assembly-CSharp
-        m_MethodName: Raise
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 772250383}
-        m_TargetAssemblyTypeName: Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message.PlayerMessageRaiser,
           Assembly-CSharp
         m_MethodName: Raise
         m_Mode: 1
@@ -2835,10 +2808,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1001410535}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 13b77d92822b4ad38902369e25c2e5b8, type: 3}
+  m_Script: {fileID: 11500000, guid: 6e209c71735dba54a8d41e55f2d00f2a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Inventory.InventoryItemAdd
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Entry.FileEntryEventSender
   eventChannel: {fileID: 11400000, guid: c4432efd6894104428ddf234aa4d80e8, type: 2}
+  targetEntry: {fileID: 11400000, guid: 940a2269a5e4b764bb60d52a3cdf7104, type: 2}
+  action: 1
+  item: {fileID: 0}
 --- !u!4 &1021877116 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5756131879773268007, guid: d396464bc99618b4ea22ff69a492cc4c, type: 3}
@@ -3473,10 +3449,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1285902003}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 798b495f1b9f456398cbd1fecf9a7ee6, type: 3}
+  m_Script: {fileID: 11500000, guid: 75389c596c7f4bdb9cd65c62a71af380, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Inventory.InventoryFile
-  eventChannel: {fileID: 11400000, guid: c4432efd6894104428ddf234aa4d80e8, type: 2}
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.ProgramOwner
+  isFile: 1
+  programInfo: {fileID: 0}
+  programEntry: {fileID: 0}
   fileBase: {fileID: 11400000, guid: ce7ce4cb334d2ee4d8e35f3c772a1cf8, type: 2}
   fileEntry: {fileID: 11400000, guid: 940a2269a5e4b764bb60d52a3cdf7104, type: 2}
   fileExplorerBase: {fileID: 3233969027363277380, guid: 7c25f06c8dbcd1644a22a9d6cf5ba430, type: 3}
@@ -5581,10 +5559,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 2032993976}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 13b77d92822b4ad38902369e25c2e5b8, type: 3}
+  m_Script: {fileID: 11500000, guid: 6e209c71735dba54a8d41e55f2d00f2a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Inventory.InventoryItemAdd
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Entry.FileEntryEventSender
   eventChannel: {fileID: 11400000, guid: c4432efd6894104428ddf234aa4d80e8, type: 2}
+  targetEntry: {fileID: 11400000, guid: 940a2269a5e4b764bb60d52a3cdf7104, type: 2}
+  action: 1
+  item: {fileID: 0}
 --- !u!1001 &2037019951
 PrefabInstance:
   m_ObjectHideFlags: 0
