@@ -15,7 +15,7 @@ MonoBehaviour:
   <BaseProgram>k__BackingField: 0
   <ProgramName>k__BackingField: Mistery_Chest
   <AwakeOpen>k__BackingField: 0
-  <IsLocked>k__BackingField: 1
+  <InitiallyLocked>k__BackingField: 1
   <Password>k__BackingField: 824
   <UseMyPos>k__BackingField: 0
   <SpawnPos>k__BackingField: {x: 0, y: 0}
@@ -47,7 +47,7 @@ MonoBehaviour:
   <FileSize>k__BackingField: 0
   <SizeType>k__BackingField: 0
   <ProgramList>k__BackingField:
-  - {fileID: 11400000, guid: 7a6ff0175f9d9754197a82bf5fc386b1, type: 2}
+  - {fileID: 11400000, guid: e2d000d6a2952004a921772e19af6c63, type: 2}
   <HideProgramEntryList>k__BackingField: []
   <InFile>k__BackingField:
     m_PersistentCalls:

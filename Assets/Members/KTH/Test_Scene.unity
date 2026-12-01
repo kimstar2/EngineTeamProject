@@ -1714,10 +1714,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dd738d24300d8214f9d55ba1ea5f5b36, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DownloadTest
-  _downloadWindowPrefab: {fileID: 1744429259472126542, guid: 4f9b9c002de0ee54f9da0b6cf41b39f4, type: 3}
-  _canvas: {fileID: 662935691}
-  _desktopContent: {fileID: 662935691}
-  _testFolder: {fileID: 11400000, guid: 5e9954f4cce5cab4893d3fe69185fd32, type: 2}
 --- !u!1 &1055914976
 GameObject:
   m_ObjectHideFlags: 0

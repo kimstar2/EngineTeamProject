@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Spider
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Entry.ImageEntry
   <BaseProgram>k__BackingField: 10
-  <ProgramName>k__BackingField: qwd
+  <ProgramName>k__BackingField: Spider
   <AwakeOpen>k__BackingField: 0
-  <IsLocked>k__BackingField: 0
+  <InitiallyLocked>k__BackingField: 0
   <Password>k__BackingField: 
   <UseMyPos>k__BackingField: 0
   <SpawnPos>k__BackingField: {x: 0, y: 0}
