@@ -12,6 +12,7 @@ using UnityEngine.UI;
 
 namespace Members.JJW._01.Code
 {
+    // KJY가 좀 수정햇습니다.
     public class FuncMapWindow : ProgramFunc
     {
         [SerializeField] private RawImage mapView;
@@ -35,6 +36,8 @@ namespace Members.JJW._01.Code
         private static PlayerWindowBoundsJJW _activePlayer;
         
         private IMapManager _mapManager;
+        private bool _useCamPivot;
+        private Vector2 _pivot;
         
         public int RoadCount => _roads == null ? 0 : _roads.Length;
         
@@ -45,6 +48,8 @@ namespace Members.JJW._01.Code
 
         public void MakeWorldMap(MapEntry mapEntry , ProgramController pC)
         {
+            _useCamPivot = mapEntry.UsePivot;
+            _pivot = mapEntry.Pivot;
             PC = pC;
             Vector3 mapPosition = new(1000f + _nextMapIndex * 100f, 1000f, 0f);
 
@@ -103,7 +108,7 @@ namespace Members.JJW._01.Code
 
         private void FitWindowToMap()
         {
-            if (_panel == null || !_worldMap.TryGetBackgroundBounds(out Bounds bounds)) return;
+            if (_panel == null || !_worldMap.TryGetBackgroundBounds(_worldMap.BackGround, out Bounds bounds)) return;
 
             _mapBounds = bounds;
             Transform cameraTransform = _worldMap.MapCamera.transform;
@@ -160,14 +165,39 @@ namespace Members.JJW._01.Code
 
         private void UpdateCamera(Vector2 size)
         {
-            _worldMap.MapCamera.aspect = size.x / size.y;
-            _worldMap.MapCamera.orthographicSize = size.y / (uiUnitsPerWorldUnit * 2f);
-            _worldMap.MapCamera.enabled = true;
+            // if 부분은 KJY가 수정
+            if (_useCamPivot)
+            {
+                Vector2 worldSize = size / uiUnitsPerWorldUnit;
+                _worldMap.MapCamera.aspect = size.x / size.y;   
+                _worldMap.MapCamera.orthographicSize = worldSize.y * 0.5f;
+
+                if (_mapBounds.size.x > 0f)
+                {
+                    Vector2 half = worldSize * 0.5f;
+                    Transform cam = _worldMap.MapCamera.transform;
+
+                    cam.position = new Vector3(
+                        Mathf.Lerp(_mapBounds.min.x + half.x, _mapBounds.max.x - half.x, _pivot.x),
+                        Mathf.Lerp(_mapBounds.min.y + half.y, _mapBounds.max.y - half.y, _pivot.y),
+                        cam.position.z);
+                }
+
+                _worldMap.MapCamera.enabled = true;
+                
+            }
+            else
+            {
+                _worldMap.MapCamera.aspect = size.x / size.y;
+                _worldMap.MapCamera.orthographicSize = size.y / (uiUnitsPerWorldUnit * 2f);
+                _worldMap.MapCamera.enabled = true;
+            }
         }
 
         private Rect GetVisibleArea(Vector2 size)
         {
             Vector2 worldSize = size / uiUnitsPerWorldUnit;
+            
             Vector2 center = _worldMap.MapCamera.transform.position;
             return new Rect(center - worldSize * 0.5f, worldSize);
         }

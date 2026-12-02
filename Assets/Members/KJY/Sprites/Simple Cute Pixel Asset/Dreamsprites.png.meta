@@ -1,0 +1,1547 @@
+fileFormatVersion: 2
+guid: 9031c8e134fd7f44baafbaee0d998a1d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 759678153154942577
+    second: Dreamsprites_0
+  - first:
+      213: 6942253340304717159
+    second: Dreamsprites_1
+  - first:
+      213: 7966020793240365744
+    second: Dreamsprites_2
+  - first:
+      213: -875455503016304449
+    second: Dreamsprites_3
+  - first:
+      213: 7539493454697853039
+    second: Dreamsprites_4
+  - first:
+      213: 668858187507678710
+    second: Dreamsprites_5
+  - first:
+      213: -3769691958530575968
+    second: Dreamsprites_6
+  - first:
+      213: 2628292447096381067
+    second: Dreamsprites_7
+  - first:
+      213: 8543612853844486958
+    second: Dreamsprites_8
+  - first:
+      213: 805080847668926732
+    second: Dreamsprites_9
+  - first:
+      213: -7866090719799960502
+    second: Dreamsprites_10
+  - first:
+      213: 1481809324164349129
+    second: Dreamsprites_11
+  - first:
+      213: -4294388971674751752
+    second: Dreamsprites_12
+  - first:
+      213: 3659257194511300504
+    second: Dreamsprites_13
+  - first:
+      213: -1621349246346635610
+    second: Dreamsprites_14
+  - first:
+      213: -7757140966506701517
+    second: Dreamsprites_15
+  - first:
+      213: 7432162632235373422
+    second: Dreamsprites_16
+  - first:
+      213: -213819552284739891
+    second: Dreamsprites_17
+  - first:
+      213: 8056721541158856017
+    second: Dreamsprites_18
+  - first:
+      213: 5725270943487677205
+    second: Dreamsprites_19
+  - first:
+      213: -6417569426933124979
+    second: Dreamsprites_20
+  - first:
+      213: 1099969866176984694
+    second: Dreamsprites_21
+  - first:
+      213: 1708230134681169463
+    second: Dreamsprites_22
+  - first:
+      213: -8532879771391515323
+    second: Dreamsprites_23
+  - first:
+      213: -4166762501248749492
+    second: Dreamsprites_24
+  - first:
+      213: -3955422873108991007
+    second: Dreamsprites_25
+  - first:
+      213: -6284304380634547500
+    second: Dreamsprites_26
+  - first:
+      213: -4400129799563934140
+    second: Dreamsprites_27
+  - first:
+      213: -5560686786343554727
+    second: Dreamsprites_28
+  - first:
+      213: 8285571016030891019
+    second: Dreamsprites_29
+  - first:
+      213: -904045028640642752
+    second: Dreamsprites_30
+  - first:
+      213: 2276156136569758333
+    second: Dreamsprites_31
+  - first:
+      213: 5051476532105260692
+    second: Dreamsprites_32
+  - first:
+      213: -4940774673984582419
+    second: Dreamsprites_33
+  - first:
+      213: -6267125714430531361
+    second: Dreamsprites_34
+  - first:
+      213: -1450949053724654045
+    second: Dreamsprites_35
+  - first:
+      213: -7581887558269454013
+    second: Dreamsprites_36
+  - first:
+      213: -3870084530026452887
+    second: Dreamsprites_37
+  - first:
+      213: 4386582742889328129
+    second: Dreamsprites_38
+  - first:
+      213: -7877972937730161412
+    second: Dreamsprites_39
+  - first:
+      213: -7346935584191824034
+    second: Dreamsprites_40
+  - first:
+      213: -895445321216303883
+    second: Dreamsprites_41
+  - first:
+      213: -4056710409072290392
+    second: Dreamsprites_42
+  - first:
+      213: 8501108506499240108
+    second: Dreamsprites_43
+  - first:
+      213: 464148288781810148
+    second: Dreamsprites_44
+  - first:
+      213: 1031973110325930063
+    second: Dreamsprites_45
+  - first:
+      213: 2802820853525967641
+    second: Dreamsprites_46
+  - first:
+      213: -5056046518807151711
+    second: Dreamsprites_47
+  - first:
+      213: 5264671956832004544
+    second: Dreamsprites_48
+  - first:
+      213: 8515996983287886753
+    second: Dreamsprites_49
+  - first:
+      213: -177606194507146326
+    second: Dreamsprites_50
+  - first:
+      213: -3206609897537939161
+    second: Dreamsprites_51
+  - first:
+      213: -1991002070784197154
+    second: Dreamsprites_52
+  - first:
+      213: -4380629796558909302
+    second: Dreamsprites_53
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Dreamsprites_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 526
+        width: 30
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 176dc6e514bea8a00800000000000000
+      internalID: 759678153154942577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_1
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 526
+        width: 29
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 765b1a1a1a6d75060800000000000000
+      internalID: 6942253340304717159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_2
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 526
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0baa776a4bdfc8e60800000000000000
+      internalID: 7966020793240365744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_3
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 465
+        width: 130
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb06d0ebbd1c9d3f0800000000000000
+      internalID: -875455503016304449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_4
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 366
+        width: 99
+        height: 193
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f60f5a1e959a1a860800000000000000
+      internalID: 7539493454697853039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_5
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 460
+        width: 82
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fdb18f4af2484900800000000000000
+      internalID: 668858187507678710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_6
+      rect:
+        serializedVersion: 2
+        x: 511
+        y: 494
+        width: 66
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a1732be22d5fabc0800000000000000
+      internalID: -3769691958530575968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 494
+        width: 33
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8e950b2e02997420800000000000000
+      internalID: 2628292447096381067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_8
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 495
+        width: 27
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2bacd3ef92019670800000000000000
+      internalID: 8543612853844486958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_9
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 496
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c09d6c4f3c83c2b00800000000000000
+      internalID: 805080847668926732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_10
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 468
+        width: 18
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4c935baa2806d290800000000000000
+      internalID: -7866090719799960502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_11
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 466
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cc7da7bab1709410800000000000000
+      internalID: 1481809324164349129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_12
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 463
+        width: 16
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fca8ff9bf34764c0800000000000000
+      internalID: -4294388971674751752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_13
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 469
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89773a4e70b48c230800000000000000
+      internalID: 3659257194511300504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_14
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 462
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a659a2637fcf79e0800000000000000
+      internalID: -1621349246346635610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_15
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 430
+        width: 22
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33ddcbad369195490800000000000000
+      internalID: -7757140966506701517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_16
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 430
+        width: 24
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6352576988542760800000000000000
+      internalID: 7432162632235373422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_17
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 430
+        width: 21
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc6f804004c580df0800000000000000
+      internalID: -213819552284739891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_18
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 430
+        width: 21
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 155e20b2e893fcf60800000000000000
+      internalID: 8056721541158856017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_19
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 433
+        width: 130
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 513d27dd69f347f40800000000000000
+      internalID: 5725270943487677205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_20
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 366
+        width: 86
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d807e32ab9630f6a0800000000000000
+      internalID: -6417569426933124979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_21
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 366
+        width: 98
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 676fc11f3c0e34f00800000000000000
+      internalID: 1099969866176984694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_22
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 366
+        width: 20
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73ee944c14ad4b710800000000000000
+      internalID: 1708230134681169463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_23
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 366
+        width: 20
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 545a71b9e0f159980800000000000000
+      internalID: -8532879771391515323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_24
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 366
+        width: 20
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4076a1e49fac26c0800000000000000
+      internalID: -4166762501248749492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_25
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 366
+        width: 20
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e332e78ad38b19c0800000000000000
+      internalID: -3955422873108991007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_26
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 366
+        width: 20
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dab8d3267aa9c8a0800000000000000
+      internalID: -6284304380634547500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_27
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 366
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 446816b92499fe2c0800000000000000
+      internalID: -4400129799563934140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_28
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 334
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 951b8c064d874d2b0800000000000000
+      internalID: -5560686786343554727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_29
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 334
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0c2bc3b0f24cf270800000000000000
+      internalID: 8285571016030891019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_30
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 334
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 049aae616df2473f0800000000000000
+      internalID: -904045028640642752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_31
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 334
+        width: 98
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d72e09552f7869f10800000000000000
+      internalID: 2276156136569758333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_32
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 270
+        width: 126
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49e2b5f54237a1640800000000000000
+      internalID: 5051476532105260692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_33
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 302
+        width: 20
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dec07e18c97de6bb0800000000000000
+      internalID: -4940774673984582419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_34
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 302
+        width: 20
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd8e6ac0e52b609a0800000000000000
+      internalID: -6267125714430531361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_35
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 302
+        width: 20
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3268d89e5813ddbe0800000000000000
+      internalID: -1450949053724654045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_36
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 302
+        width: 70
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3493562bf69b7c690800000000000000
+      internalID: -7581887558269454013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_37
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 243
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 968e901ef92ba4ac0800000000000000
+      internalID: -3870084530026452887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_38
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 243
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10ee6c773c540ec30800000000000000
+      internalID: 4386582742889328129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_39
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 15
+        width: 428
+        height: 235
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf404783a51dba290800000000000000
+      internalID: -7877972937730161412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_40
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 245
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5fb19c03017a0a90800000000000000
+      internalID: -7346935584191824034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_41
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 245
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fcdd11893db293f0800000000000000
+      internalID: -895445321216303883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_42
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 212
+        width: 70
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a5dd96506ba3b7c0800000000000000
+      internalID: -4056710409072290392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_43
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 211
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca050f655210af570800000000000000
+      internalID: 8501108506499240108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_44
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 211
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e9f1f3d86cf07600800000000000000
+      internalID: 464148288781810148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_45
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 209
+        width: 24
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f486bb2831e425e00800000000000000
+      internalID: 1031973110325930063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_46
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 179
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 913f87f57be95e620800000000000000
+      internalID: 2802820853525967641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_47
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 179
+        width: 12
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ab36aeaa7055d9b0800000000000000
+      internalID: -5056046518807151711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_48
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 115
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c9aee5504fdf0940800000000000000
+      internalID: 5264671956832004544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_49
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 115
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a33c29f226ee2670800000000000000
+      internalID: 8515996983287886753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_50
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 83
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aab1e7a6b14098df0800000000000000
+      internalID: -177606194507146326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_51
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 83
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 729dffb9945df73d0800000000000000
+      internalID: -3206609897537939161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_52
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 51
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edd37d75a2a8e54e0800000000000000
+      internalID: -1991002070784197154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_53
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 51
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a805d9bd860e433c0800000000000000
+      internalID: -4380629796558909302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Dreamsprites_0: 759678153154942577
+      Dreamsprites_1: 6942253340304717159
+      Dreamsprites_10: -7866090719799960502
+      Dreamsprites_11: 1481809324164349129
+      Dreamsprites_12: -4294388971674751752
+      Dreamsprites_13: 3659257194511300504
+      Dreamsprites_14: -1621349246346635610
+      Dreamsprites_15: -7757140966506701517
+      Dreamsprites_16: 7432162632235373422
+      Dreamsprites_17: -213819552284739891
+      Dreamsprites_18: 8056721541158856017
+      Dreamsprites_19: 5725270943487677205
+      Dreamsprites_2: 7966020793240365744
+      Dreamsprites_20: -6417569426933124979
+      Dreamsprites_21: 1099969866176984694
+      Dreamsprites_22: 1708230134681169463
+      Dreamsprites_23: -8532879771391515323
+      Dreamsprites_24: -4166762501248749492
+      Dreamsprites_25: -3955422873108991007
+      Dreamsprites_26: -6284304380634547500
+      Dreamsprites_27: -4400129799563934140
+      Dreamsprites_28: -5560686786343554727
+      Dreamsprites_29: 8285571016030891019
+      Dreamsprites_3: -875455503016304449
+      Dreamsprites_30: -904045028640642752
+      Dreamsprites_31: 2276156136569758333
+      Dreamsprites_32: 5051476532105260692
+      Dreamsprites_33: -4940774673984582419
+      Dreamsprites_34: -6267125714430531361
+      Dreamsprites_35: -1450949053724654045
+      Dreamsprites_36: -7581887558269454013
+      Dreamsprites_37: -3870084530026452887
+      Dreamsprites_38: 4386582742889328129
+      Dreamsprites_39: -7877972937730161412
+      Dreamsprites_4: 7539493454697853039
+      Dreamsprites_40: -7346935584191824034
+      Dreamsprites_41: -895445321216303883
+      Dreamsprites_42: -4056710409072290392
+      Dreamsprites_43: 8501108506499240108
+      Dreamsprites_44: 464148288781810148
+      Dreamsprites_45: 1031973110325930063
+      Dreamsprites_46: 2802820853525967641
+      Dreamsprites_47: -5056046518807151711
+      Dreamsprites_48: 5264671956832004544
+      Dreamsprites_49: 8515996983287886753
+      Dreamsprites_5: 668858187507678710
+      Dreamsprites_50: -177606194507146326
+      Dreamsprites_51: -3206609897537939161
+      Dreamsprites_52: -1991002070784197154
+      Dreamsprites_53: -4380629796558909302
+      Dreamsprites_6: -3769691958530575968
+      Dreamsprites_7: 2628292447096381067
+      Dreamsprites_8: 8543612853844486958
+      Dreamsprites_9: 805080847668926732
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

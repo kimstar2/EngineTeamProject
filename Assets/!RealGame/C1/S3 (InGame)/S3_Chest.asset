@@ -15,7 +15,7 @@ MonoBehaviour:
   <BaseProgram>k__BackingField: 0
   <ProgramName>k__BackingField: Mistery_Chest
   <AwakeOpen>k__BackingField: 0
-  <IsLocked>k__BackingField: 1
+  <InitiallyLocked>k__BackingField: 1
   <Password>k__BackingField: 0929
   <UseMyPos>k__BackingField: 0
   <SpawnPos>k__BackingField: {x: 0, y: 0}

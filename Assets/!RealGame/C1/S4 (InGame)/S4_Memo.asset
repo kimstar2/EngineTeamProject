@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: S4_Memo
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Entry.NotepadEntry
   <BaseProgram>k__BackingField: 3
-  <ProgramName>k__BackingField: "...\uC5D0\uC11C \uC0B4\uC544\uB0A8\uB294 \uBC29\uBC95"
+  <ProgramName>k__BackingField: "2023/06/03 \uD1B5\uD654 \uAE30\uB85D"
   <AwakeOpen>k__BackingField: 0
-  <IsLocked>k__BackingField: 0
+  <InitiallyLocked>k__BackingField: 0
   <Password>k__BackingField: 
   <UseMyPos>k__BackingField: 0
   <SpawnPos>k__BackingField: {x: 0, y: 0}
@@ -35,8 +35,8 @@ MonoBehaviour:
   <FileSize>k__BackingField: 1
   <SizeType>k__BackingField: 0
   <TextWrapMode>k__BackingField: 1
-  <DefaultContent>k__BackingField: "\u201C\uBA39\uC774\uC0AC\uC2AC\uC5D0\uC120 \uB369\uCE58
-    \uD070 \uB140\uC11D\uC774 \uC720\uB9AC\uD560 \uB54C\uAC00 \uB9CE\uC9C0.\n\uB0B4\uAC00
-    \uB2E4\uAC00\uAC00\uB2C8\uAE50 \uC81C\uC77C \uC791\uC740 \uB140\uC11D\uBD80\uD130
-    \uB3C4\uB9DD\uAC00\uB354\uB77C.\n\uC6C0\uC9C1\uC774\uB294 \uD558\uCC2E\uC740
-    \uB2E4\uB9AC\uB4E4\uC744 \uBCF4\uB2C8 \uD558\uCC2E\uAE30 \uC9DD\uC774 \uC5C6\uB354\uAD6C\uB098.\u201D"
+  <DefaultContent>k__BackingField: "\"\uC544.. \uADF8 \uC774\uBC88\uC5D0 \uBBF8\uC220\uAD00\uC5D0
+    \uC804\uC2DC \uC2DC\uD0AC [ GGM 3\uBD80\uC791 ] \uB9D0\uC500\uD558\uC2DC\uB294
+    \uAC70\uC8E0?\n\uC21C\uC11C\uB300\uB85C \uD504\uB808\uC784\uC740 \uB9CC\uB4E4\uC5B4
+    \uB480\uC2B5\uB2C8\uB2E4.\n\uADFC\uB370 \uD2B9\uC774\uD55C\uAC8C \uADF8\uB9BC
+    \uC548\uC5D0 \uC0DD\uBB3C\uB4E4 \uB2E4\uB9AC\uC5D0 \uC22B\uC790\uAC00 \uC788\uB358\uB370\uC694?\""

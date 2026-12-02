@@ -12,6 +12,7 @@ namespace Members.KJY.Scripts.World
         [field:SerializeField] public MapRoadArea[] Loads { get; private set; }
         [field:SerializeField] public Collider2D[] MapColliders { get; private set; }
         [field:SerializeField] public Renderer BackGround { get; private set; }
+        [field:SerializeField] public Renderer MaxSizeBackGround { get; private set; }
         public RenderTexture CameraTexture { get; private set; }
         public bool IsSetTexture { get; private set; }
         public bool IsActive { get; private set; }
@@ -25,14 +26,13 @@ namespace Members.KJY.Scripts.World
             EditorUtility.SetDirty(this);
         }
         
-        public bool TryGetBackgroundBounds(out Bounds bounds)
+        public bool TryGetBackgroundBounds(Renderer target,out Bounds bounds)
         {
             bounds = default;
-            if (BackGround == null) return false;
+            if (target == null) return false;
 
-            if (BackGround is TilemapRenderer && BackGround.TryGetComponent(out Tilemap tilemap))
+            if (target is TilemapRenderer && target.TryGetComponent(out Tilemap tilemap))
             {
-                // Read the painted cells before the renderer has built its first chunk.
                 tilemap.CompressBounds();
                 BoundsInt cells = tilemap.cellBounds;
                 if (cells.size.x == 0 || cells.size.y == 0) return false;
@@ -46,10 +46,10 @@ namespace Members.KJY.Scripts.World
             }
             else
             {
-                bounds = BackGround.bounds;
+                bounds = target.bounds;
             }
 
-            return bounds.size.x > 0f && bounds.size.y > 0f;
+            return bounds.size is { x: > 0f, y: > 0f };
         }
 
         public void SetTexture(RenderTexture texture)
