@@ -2752,50 +2752,14 @@ PrefabInstance:
       propertyPath: programBarParent
       value: 
       objectReference: {fileID: 8517903878921732444}
-    - target: {fileID: 2538261810495334157, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
-      propertyPath: playerData
-      value: 
-      objectReference: {fileID: 9100000, guid: d41918ff591bd2c439c75b67f8f590ee, type: 2}
-    - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
-      propertyPath: onTestMode
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: parentTransform
       value: 
       objectReference: {fileID: 7343764200928730284}
     - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: testEntryList.Array.size
-      value: 10
+      value: 9
       objectReference: {fileID: 0}
-    - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
-      propertyPath: 'testEntryList.Array.data[3]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 89eb20f2dfb71f5418197621368639f5, type: 2}
-    - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
-      propertyPath: 'testEntryList.Array.data[4]'
-      value: 
-      objectReference: {fileID: 11400000, guid: f397163f3ab380c4fa37696aa176f038, type: 2}
-    - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
-      propertyPath: 'testEntryList.Array.data[5]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 36e8e26c7e5ea75498e283363aab5915, type: 2}
-    - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
-      propertyPath: 'testEntryList.Array.data[6]'
-      value: 
-      objectReference: {fileID: 11400000, guid: d7d142416ff3dca49a99bfd70a03d4dd, type: 2}
-    - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
-      propertyPath: 'testEntryList.Array.data[7]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 806299cf3941e7f47923d57a6113ed87, type: 2}
-    - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
-      propertyPath: 'testEntryList.Array.data[8]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 07199c8f7845e2848b84d976e53b421a, type: 2}
-    - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
-      propertyPath: 'testEntryList.Array.data[9]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 786b06916a5b0cd499c45d3386c3008a, type: 2}
     - target: {fileID: 5375826118841369536, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: addedParent
       value: 
