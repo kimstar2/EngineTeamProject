@@ -3,6 +3,7 @@ using Members.KJY.Scripts.Program.Entry;
 using Members.KJY.Scripts.Program.Func;
 using Members.KJY.Scripts.Program.Func.FuncAdventureOS;
 using Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message;
+using Members.KJY.Scripts.Program.Func.FuncColorLens;
 using Members.KJY.Scripts.Program.Func.FuncFileExplorer;
 using Members.KJY.Scripts.Program.Func.FuncInternet;
 
@@ -74,7 +75,14 @@ namespace Members.KJY.Scripts.Program
                     t.func.SetImage(pc,t.entry);
                     break;
                 }
-                // 필요한 애들은 추가해서 쓰기
+                case ProgramType.ColorLens:
+                {
+                    var t = Get<FuncColorLens, DefaultEntry>(func, entry);
+                    t.func.SetColorLensEntry(t.entry, pc.ProgramReadonlyDict);
+                    break;
+                }
+            
+                    // 필요한 애들은 추가해서 쓰기
             }
         }
 

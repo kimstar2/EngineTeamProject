@@ -13,6 +13,7 @@
         WorldMap,
         FileProp,
         Image,
-        Mail
+        Mail,
+        ColorLens
     }
 }
