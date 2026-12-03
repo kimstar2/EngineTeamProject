@@ -64,4 +64,3 @@ namespace Members.KJY.Scripts.Program.Func.FuncColorLens
         }
     }
 }
-dd
