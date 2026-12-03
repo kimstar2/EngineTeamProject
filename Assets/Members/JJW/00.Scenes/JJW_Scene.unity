@@ -355,12 +355,16 @@ PrefabInstance:
       objectReference: {fileID: 1533444598}
     - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: defaultEntryList.Array.size
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: 'defaultEntryList.Array.data[2]'
       value: 
       objectReference: {fileID: 11400000, guid: 40d4b885d0524386a63aa8e1b1b6b75e, type: 2}
+    - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
+      propertyPath: 'defaultEntryList.Array.data[3]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 20ac598c6ceef6642b5051205b76b331, type: 2}
     - target: {fileID: 5843589153176843334, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: m_Name
       value: ==== [ Game System ] ====
@@ -963,7 +967,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1835729552}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 32359ff4425fec646856e634e2390163, type: 3}
   m_Name: 
