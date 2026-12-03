@@ -251,6 +251,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 93627dedd5de7a64ea568b76eb7083ee, type: 2}
   - {fileID: 11400000, guid: 3bdf57933d9819141990247199db2424, type: 2}
   - {fileID: 11400000, guid: 7a6ff0175f9d9754197a82bf5fc386b1, type: 2}
+  - {fileID: 11400000, guid: 89eb20f2dfb71f5418197621368639f5, type: 2}
+  - {fileID: 11400000, guid: f397163f3ab380c4fa37696aa176f038, type: 2}
+  - {fileID: 11400000, guid: 36e8e26c7e5ea75498e283363aab5915, type: 2}
+  - {fileID: 11400000, guid: d7d142416ff3dca49a99bfd70a03d4dd, type: 2}
+  - {fileID: 11400000, guid: 806299cf3941e7f47923d57a6113ed87, type: 2}
+  - {fileID: 11400000, guid: 07199c8f7845e2848b84d976e53b421a, type: 2}
+  - {fileID: 11400000, guid: 786b06916a5b0cd499c45d3386c3008a, type: 2}
 --- !u!1 &1284163568639968938
 GameObject:
   m_ObjectHideFlags: 0
@@ -717,7 +724,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message.AdvOS_MessageRaiser
   eventChannel: {fileID: 11400000, guid: c4432efd6894104428ddf234aa4d80e8, type: 2}
-  playerData: {fileID: 9100000, guid: 63ee86efd213bf34285c95f33e79dc6c, type: 2}
+  playerData: {fileID: 9100000, guid: 1d85d07e39c00084f93856082e8ce9f0, type: 2}
   playerSoundClips: {fileID: 11400000, guid: a0197223cffee224a9dd1e6a289e4846, type: 2}
 --- !u!1 &4542454013811175117
 GameObject:

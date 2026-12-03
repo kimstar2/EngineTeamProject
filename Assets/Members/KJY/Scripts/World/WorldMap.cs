@@ -1,6 +1,7 @@
 ﻿using Members.JJW._01.Code;
-using Unity.VisualScripting;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -13,10 +14,10 @@ namespace Members.KJY.Scripts.World
         [field:SerializeField] public Collider2D[] MapColliders { get; private set; }
         [field:SerializeField] public Renderer BackGround { get; private set; }
         [field:SerializeField] public Renderer MaxSizeBackGround { get; private set; }
-        public RenderTexture CameraTexture { get; private set; }
-        public bool IsSetTexture { get; private set; }
-        public bool IsActive { get; private set; }
+        private RenderTexture _mapTexture;
+        private int _visibleWindows;
         
+#if UNITY_EDITOR
         [ContextMenu("Set Fields")]
         public void SetField()
         {
@@ -25,6 +26,7 @@ namespace Members.KJY.Scripts.World
             MapColliders = GetComponentsInChildren<Collider2D>();
             EditorUtility.SetDirty(this);
         }
+#endif
         
         public bool TryGetBackgroundBounds(Renderer target,out Bounds bounds)
         {
@@ -52,14 +54,33 @@ namespace Members.KJY.Scripts.World
             return bounds.size is { x: > 0f, y: > 0f };
         }
 
-        public void SetTexture(RenderTexture texture)
+        public RenderTexture FrameCamera(Bounds bounds)
         {
-            CameraTexture = texture;
+            if (MapCamera.targetTexture == null)
+            {
+                _mapTexture = new RenderTexture(1024, 1024, 24);
+                MapCamera.targetTexture = _mapTexture;
+            }
+
+            MapCamera.clearFlags = CameraClearFlags.SolidColor;
+            MapCamera.backgroundColor = Color.black;
+            MapCamera.orthographic = true;
+            MapCamera.orthographicSize = bounds.extents.y;
+            MapCamera.aspect = bounds.size.x / bounds.size.y;
+            MapCamera.transform.position = new Vector3(bounds.center.x, bounds.center.y, MapCamera.transform.position.z);
+            MapCamera.enabled = _visibleWindows > 0;
+            return MapCamera.targetTexture;
         }
 
-        public void SetActive(bool isActive)
+        public void SetWindowVisible(bool visible)
         {
-            IsActive = isActive;
+            _visibleWindows += visible ? 1 : -1;
+            MapCamera.enabled = _visibleWindows > 0;
+        }
+
+        private void OnDestroy()
+        {
+            if (_mapTexture != null) Destroy(_mapTexture);
         }
     }
 }

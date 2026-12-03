@@ -20,14 +20,6 @@ namespace Members.JJW._01.Code
         private static readonly Vector2Int[] Directions = { Vector2Int.left, Vector2Int.right, Vector2Int.down, Vector2Int.up };
         private readonly List<(int road, Vector2Int direction, MapWindowSnapJJW other, int otherRoad)> _links = new();
 
-        internal bool HasFocusedNeighbor()
-        {
-            foreach (var link in _links)
-                if (link.other != null && link.other._controller.SystemStateMachine.CurrentProgramState == ProgramState.Enabled)
-                    return true;
-            return false;
-        }
-
         private void OnEnable()
         {
             _funcMapWindow = GetComponent<FuncMapWindow>();
