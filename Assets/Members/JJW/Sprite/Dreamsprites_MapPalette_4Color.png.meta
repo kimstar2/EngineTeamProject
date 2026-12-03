@@ -1,0 +1,5387 @@
+fileFormatVersion: 2
+guid: 7b48bfeda59324d46b62a7ef7c6a7117
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5505850131361095552
+    second: Dreamsprites_MapPalette_4Color_0
+  - first:
+      213: -1249915262608273676
+    second: Dreamsprites_MapPalette_4Color_1
+  - first:
+      213: 7213827693235517970
+    second: Dreamsprites_MapPalette_4Color_2
+  - first:
+      213: 8462694851139903251
+    second: Dreamsprites_MapPalette_4Color_3
+  - first:
+      213: 9211347830950823488
+    second: Dreamsprites_MapPalette_4Color_4
+  - first:
+      213: -8716146615754779896
+    second: Dreamsprites_MapPalette_4Color_5
+  - first:
+      213: 2458105321606539611
+    second: Dreamsprites_MapPalette_4Color_6
+  - first:
+      213: 4951936677078007680
+    second: Dreamsprites_MapPalette_4Color_7
+  - first:
+      213: 6330517096811378760
+    second: Dreamsprites_MapPalette_4Color_8
+  - first:
+      213: 8345168855709979856
+    second: Dreamsprites_MapPalette_4Color_9
+  - first:
+      213: 8004151195628814344
+    second: Dreamsprites_MapPalette_4Color_10
+  - first:
+      213: -6288456352568726464
+    second: Dreamsprites_MapPalette_4Color_11
+  - first:
+      213: 323695723981861072
+    second: Dreamsprites_MapPalette_4Color_12
+  - first:
+      213: -3991775316981388442
+    second: Dreamsprites_MapPalette_4Color_13
+  - first:
+      213: -7244314030389240940
+    second: Dreamsprites_MapPalette_4Color_14
+  - first:
+      213: -5572607491808747349
+    second: Dreamsprites_MapPalette_4Color_15
+  - first:
+      213: -4981388842084470222
+    second: Dreamsprites_MapPalette_4Color_16
+  - first:
+      213: -4214914541733828463
+    second: Dreamsprites_MapPalette_4Color_17
+  - first:
+      213: -3493397611238044909
+    second: Dreamsprites_MapPalette_4Color_18
+  - first:
+      213: 1252267391158826935
+    second: Dreamsprites_MapPalette_4Color_19
+  - first:
+      213: -3693084977703960147
+    second: Dreamsprites_MapPalette_4Color_20
+  - first:
+      213: 2764673255679343780
+    second: Dreamsprites_MapPalette_4Color_21
+  - first:
+      213: -3618570629551369318
+    second: Dreamsprites_MapPalette_4Color_22
+  - first:
+      213: -4681810140371880344
+    second: Dreamsprites_MapPalette_4Color_23
+  - first:
+      213: 8528054414993284823
+    second: Dreamsprites_MapPalette_4Color_24
+  - first:
+      213: 9201041846985002896
+    second: Dreamsprites_MapPalette_4Color_25
+  - first:
+      213: 7630268403081353964
+    second: Dreamsprites_MapPalette_4Color_26
+  - first:
+      213: -7972125438031329649
+    second: Dreamsprites_MapPalette_4Color_27
+  - first:
+      213: -2879994617171951168
+    second: Dreamsprites_MapPalette_4Color_28
+  - first:
+      213: 6779184123487867188
+    second: Dreamsprites_MapPalette_4Color_29
+  - first:
+      213: 2267210062364891877
+    second: Dreamsprites_MapPalette_4Color_30
+  - first:
+      213: 1540374135747073009
+    second: Dreamsprites_MapPalette_4Color_31
+  - first:
+      213: -8540369032534343341
+    second: Dreamsprites_MapPalette_4Color_32
+  - first:
+      213: 1965618465673448915
+    second: Dreamsprites_MapPalette_4Color_33
+  - first:
+      213: -6518928702827856711
+    second: Dreamsprites_MapPalette_4Color_34
+  - first:
+      213: 6074679901926884259
+    second: Dreamsprites_MapPalette_4Color_35
+  - first:
+      213: -1546621169874702124
+    second: Dreamsprites_MapPalette_4Color_36
+  - first:
+      213: -8188378799055803940
+    second: Dreamsprites_MapPalette_4Color_37
+  - first:
+      213: -8587937921828542666
+    second: Dreamsprites_MapPalette_4Color_38
+  - first:
+      213: 1147414515467307778
+    second: Dreamsprites_MapPalette_4Color_39
+  - first:
+      213: -5510543027498976812
+    second: Dreamsprites_MapPalette_4Color_40
+  - first:
+      213: 1355724871851312219
+    second: Dreamsprites_MapPalette_4Color_41
+  - first:
+      213: -7371728449557088943
+    second: Dreamsprites_MapPalette_4Color_42
+  - first:
+      213: 7060715792344837061
+    second: Dreamsprites_MapPalette_4Color_43
+  - first:
+      213: -1006552018702972040
+    second: Dreamsprites_MapPalette_4Color_44
+  - first:
+      213: -3955865247041257492
+    second: Dreamsprites_MapPalette_4Color_45
+  - first:
+      213: -1304593583356187947
+    second: Dreamsprites_MapPalette_4Color_46
+  - first:
+      213: 3012427317782499765
+    second: Dreamsprites_MapPalette_4Color_47
+  - first:
+      213: 4829239289294335209
+    second: Dreamsprites_MapPalette_4Color_48
+  - first:
+      213: 7326570338279168971
+    second: Dreamsprites_MapPalette_4Color_49
+  - first:
+      213: -544285621452116421
+    second: Dreamsprites_MapPalette_4Color_50
+  - first:
+      213: -5141636803383491301
+    second: Dreamsprites_MapPalette_4Color_51
+  - first:
+      213: 8469460831395036976
+    second: Dreamsprites_MapPalette_4Color_52
+  - first:
+      213: 554046432022378188
+    second: Dreamsprites_MapPalette_4Color_53
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 527
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0802fad0a7a4793b0800000000000000
+      internalID: -5505850131361095552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 527
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fe05e4e0b867aee0800000000000000
+      internalID: -1249915262608273676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 527
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21abd26011aac1460800000000000000
+      internalID: 7213827693235517970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_3
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 527
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31f98bc3128817570800000000000000
+      internalID: 8462694851139903251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_4
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 527
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04683666c0845df70800000000000000
+      internalID: 9211347830950823488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_5
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 527
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80396b545d60a0780800000000000000
+      internalID: -8716146615754779896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_6
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 527
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b59ead234c1fc1220800000000000000
+      internalID: 2458105321606539611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_7
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 527
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08f767bdb20d8b440800000000000000
+      internalID: 4951936677078007680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_8
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 527
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 848baff42c38ad750800000000000000
+      internalID: 6330517096811378760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_9
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 527
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d41f331cdeffc370800000000000000
+      internalID: 8345168855709979856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_10
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 527
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80049f7ca15741f60800000000000000
+      internalID: 8004151195628814344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 527
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04ca797d34aeab8a0800000000000000
+      internalID: -6288456352568726464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_12
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 527
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d07043cb8ffd7400800000000000000
+      internalID: 323695723981861072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_13
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 527
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66be620af7d5a98c0800000000000000
+      internalID: -3991775316981388442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_14
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 527
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49b554975c6077b90800000000000000
+      internalID: -7244314030389240940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 495
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba02f0ad20f1aa2b0800000000000000
+      internalID: -5572607491808747349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_16
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 495
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 232f57b9d3d8edab0800000000000000
+      internalID: -4981388842084470222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_17
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 495
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 198a35d4e8d9185c0800000000000000
+      internalID: -4214914541733828463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_18
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 495
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31b45f2a165f48fc0800000000000000
+      internalID: -3493397611238044909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_19
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 495
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b7b3d5be82f06110800000000000000
+      internalID: 1252267391158826935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_20
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 495
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da1cf9297c68fbcc0800000000000000
+      internalID: -3693084977703960147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_21
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 495
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ac3acc9da71e5620800000000000000
+      internalID: 2764673255679343780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_22
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 495
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a93dde63f2148cdc0800000000000000
+      internalID: -3618570629551369318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_23
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 495
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 866ff4d8b7ed60fb0800000000000000
+      internalID: -4681810140371880344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_24
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 495
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7de50ee8e4cb95670800000000000000
+      internalID: 8528054414993284823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_25
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 495
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09f8b058fcaa0bf70800000000000000
+      internalID: 9201041846985002896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_26
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 495
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cea1d8a8fa824e960800000000000000
+      internalID: 7630268403081353964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_27
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 495
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f868949f6225d5190800000000000000
+      internalID: -7972125438031329649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 495
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c1cd6097243808d0800000000000000
+      internalID: -2879994617171951168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_29
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 495
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 431567bea00841e50800000000000000
+      internalID: 6779184123487867188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 463
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ea537e1a8fb67f10800000000000000
+      internalID: 2267210062364891877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_31
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 463
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f3576e7d12806510800000000000000
+      internalID: 1540374135747073009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_32
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 463
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3514b0d1d938a7980800000000000000
+      internalID: -8540369032534343341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_33
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 463
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dd0a6a8497474b10800000000000000
+      internalID: 1965618465673448915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_34
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 463
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bcf8df22ec1885a0800000000000000
+      internalID: -6518928702827856711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_35
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 463
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a38e8e8f299d4450800000000000000
+      internalID: 6074679901926884259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_36
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 463
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d0f4878d3c498ae0800000000000000
+      internalID: -1546621169874702124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_37
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 463
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd960fbbdd80d5e80800000000000000
+      internalID: -8188378799055803940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_38
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 463
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 637ad4006f381d880800000000000000
+      internalID: -8587937921828542666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_39
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 463
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20b4e8c2c6f6cef00800000000000000
+      internalID: 1147414515467307778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_40
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 463
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d9fa66005e9683b0800000000000000
+      internalID: -5510543027498976812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_41
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 463
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b540cd7869080d210800000000000000
+      internalID: 1355724871851312219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_42
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 463
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 155328f380c52b990800000000000000
+      internalID: -7371728449557088943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_43
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 463
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cb64b69a93bcf160800000000000000
+      internalID: 7060715792344837061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_44
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 463
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87bc14d95420802f0800000000000000
+      internalID: -1006552018702972040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_45
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 463
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceffac25481f919c0800000000000000
+      internalID: -3955865247041257492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_46
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 431
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5daecc74c0725ede0800000000000000
+      internalID: -1304593583356187947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_47
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 431
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b1db1c5faa4ec920800000000000000
+      internalID: 3012427317782499765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_48
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 431
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ecafb51c87e40340800000000000000
+      internalID: 4829239289294335209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_49
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 431
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcb1b03a7e43da560800000000000000
+      internalID: 7326570338279168971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_50
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 431
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3e6efc6c1f4278f0800000000000000
+      internalID: -544285621452116421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_51
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 431
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b158042a19c35a8b0800000000000000
+      internalID: -5141636803383491301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_52
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 431
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03fb266c0c1998570800000000000000
+      internalID: 8469460831395036976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_53
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 431
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc634c16b4e50b700800000000000000
+      internalID: 554046432022378188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_54
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 431
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0b45b4740ff6104ca1842731ab655f2
+      internalID: 736142501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_55
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 431
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5614235b0315cee49a2fd83f0115d502
+      internalID: -1382603532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_56
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 431
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b37d3f03496e294aaca95df638cd3cb
+      internalID: -1557181599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_57
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 431
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be1eb5f409102fb4ba46e5f1c9a535f8
+      internalID: -833924252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_58
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 431
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b5cd5783cb96b743b79fbe4b2428aaa
+      internalID: 1699184835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_59
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 431
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e589163a107334246a97b1626947305a
+      internalID: 160043279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_60
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 431
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bacbe689c0b31484b94287d8f990cc4b
+      internalID: 515658931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_61
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 431
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6650974cde80404ba97290b1e556b6a
+      internalID: 1608878361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_62
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 431
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b1c22a6dbcef194bb26058e592787a0
+      internalID: -1392496658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_63
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 431
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fabec27cf35a5544a8bc137ba98f0bc2
+      internalID: 644943988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_64
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 431
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 632201a178dfefd4d93024d8e37f4899
+      internalID: 34797734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_65
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 399
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75f446cc3c3f9dd488bbd8b40692802d
+      internalID: -319210272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_66
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 399
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d400c433cbf3bd4f8ad5d7918177c72
+      internalID: 1144838527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_67
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 399
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11626ab6f822cf043a14af498b3e16ee
+      internalID: 669915213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_68
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 399
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8d511d9a0c817346911897e5c5a1d1a
+      internalID: 1561208408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_69
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 399
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20615816f916f3c4fb4912fefae6493f
+      internalID: -830917303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_70
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 399
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60a470528c2672647b6d94661905ae95
+      internalID: -1181674188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_71
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 399
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a58936e5450e21d4b9c51053062f22e7
+      internalID: 164865905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_72
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 399
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d97b8a9d01144504face52ddfa5805c8
+      internalID: -594057315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_73
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 399
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04a80ab63767add488c59387a2cf87b9
+      internalID: 12006585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_74
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 399
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a6325a80877d464a97de3d3c7f0ccf4
+      internalID: -1280187405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_75
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 399
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8042bee2b613074d9d516c23404b69e
+      internalID: 1158435402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_76
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 367
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 197bb2afa6db3e3409ccdbbff757ab42
+      internalID: 1637878624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_77
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 367
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e300b17d85542a9479ea92f4413cd785
+      internalID: -1498106711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_78
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 367
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8db670f3a9ac2824bb03ed0dac20762c
+      internalID: 837340167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_79
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 367
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6159942b4ca2fca47ba75632d47c0170
+      internalID: 1334628268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_80
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 367
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8493ccd6411ae0d45b56c0ec4e222edf
+      internalID: -1448593535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_81
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 367
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9abab05c5c742a45bf2afe3c6bfe676
+      internalID: -811106997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_82
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 367
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cf87ace3f0910a418b5f0dabf33af07
+      internalID: 1137516878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_83
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 367
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0902d9df34a80d740b257490ef13b999
+      internalID: 1463865701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_84
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 367
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44ab6f56626626d46884408a6d04af02
+      internalID: 1657723498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_85
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 367
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72233f3e94751394091e6363464c651d
+      internalID: 469250870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_86
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 367
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e14a529c2f0d9054ea5f5c0f4ef668c2
+      internalID: -1125116634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_87
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 367
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb85b414bdde754489811e17d0bf909e
+      internalID: -296196774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_88
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 367
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7ef7804c1fb9d046817a261cad271e8
+      internalID: -2023543967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_89
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 367
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2ef778a1e6420840af4d84b0676344f
+      internalID: -518573294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_90
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 367
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86aeebaabf712244b9145b014217961a
+      internalID: 547257272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_91
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 367
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf274c5dcc736224887279406b0bfa11
+      internalID: 1014492901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_92
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 335
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ae1b4b04582e5045b0af9e0f0ce84bb
+      internalID: -213834657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_93
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 335
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 678baa1c11fb95e4fb16303fa2d2b9d7
+      internalID: -832549818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_94
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 335
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2af736cf59fe1e045bf50e08363c80d0
+      internalID: 827748797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_95
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 335
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6b75af8a4fe4b94fa5ddb9ec83dd276
+      internalID: -1217775682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_96
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 335
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd98ae8256c324d4cbc85b62e2e9421e
+      internalID: 1930402456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_97
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 335
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11cdb925cfab6ae429c038f58389cd22
+      internalID: -681668981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_98
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 335
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b155a94893e0c954c80287ddec11bced
+      internalID: -1111167628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_99
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 335
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e2f68935bc75074bb13270f44e82aa8
+      internalID: 1634662619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_100
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 335
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b91bcd5e9c5fce7488b5d2b1e0eed709
+      internalID: 1313246992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_101
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 335
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4720eae6d46222348beffb08e700bcaa
+      internalID: -427517129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_102
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 335
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fba96eafe2a23d3448c1172a2c7df886
+      internalID: -1230883301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_103
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 303
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b9463009ee66b3499892361592f74e8
+      internalID: -1181553580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_104
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 303
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74c312ade2a87524f966e31057f8db68
+      internalID: 778317475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_105
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 303
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e0cf5687deffd64c901bfafcd02f728
+      internalID: 606089546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_106
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 303
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffee233fa98a87a4097d5dfb0f2b43b0
+      internalID: 969348209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_107
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 303
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16b9a95398d38974eb335ff9187d0914
+      internalID: 398222499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_108
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 303
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eef423c687224f04eb566ecc66cd9c7d
+      internalID: -220521618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_109
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 303
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 818ee9bb09d1f3a4e993ec69bef1f8ca
+      internalID: 1916687605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_110
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 303
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c69d0ef002ffda649858154b9731a227
+      internalID: 1844931096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_111
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 303
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6149871087050e6408c43e2639d0dad5
+      internalID: 917246021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_112
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 303
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52b085642d3fcee44ba551f8b6972256
+      internalID: 1941198124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_113
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 303
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1594000239470a146a3942c0de809b0a
+      internalID: 2051801149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_114
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 271
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c11fe565dbe041046ae00ffbd8b4cd6a
+      internalID: -1878808974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_115
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 271
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f4b9be7c5c0d8b4da69d4cb553ea2a4
+      internalID: 1172394735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_116
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 271
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe2a15704c1be064ca885c1a101fd412
+      internalID: -1092877654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_117
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 271
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e72aa9d1ebc250489ce03b97210d975
+      internalID: -93736650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_118
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 271
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f26fc7725fb8dca4998ef1e42d769b27
+      internalID: -1425588343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_119
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 271
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cdebd377b0b4a74ca63a3ea9d5b791d
+      internalID: 1231436012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_120
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 271
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e593996e17930544ba8a7bec1b7d3bc
+      internalID: -162874803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_121
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 271
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1a54863981c2d54daf869fcd90f5ba8
+      internalID: 1861549924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_122
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 239
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c0f0a3a757fe01498ef8007b6fe45aa
+      internalID: 858840704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_123
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 239
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4a0632c036ba0d42948b55f53b79995
+      internalID: -1256182877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_124
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 239
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9235d0bbb66ca6441a20468e7fa7f0ef
+      internalID: -194193428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_125
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 239
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 108ffdaca8bd3a045a22813ddcb1e524
+      internalID: -2130883925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_126
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 239
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db1e3e83189eebe45ae656b39829a7a0
+      internalID: 148058736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_127
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 239
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab6a3cee77861d341a51560589d48e6e
+      internalID: -1147799176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_128
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 239
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d8e6cf6ce5bb654c85d7ac22bb1d1e6
+      internalID: 1466792872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_129
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 239
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: babdd7d036605a343ba37098c2266dd5
+      internalID: -189101297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_130
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 239
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79458d23c9a5ea24c89d57ffc2715be8
+      internalID: -262255817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_131
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 239
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41b7710af3289c34db184595cc298a91
+      internalID: -1851299818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_132
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 239
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45e2ca4bd8620be4cba3e65dd68f256b
+      internalID: -1521848168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_133
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 239
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec708e1325d8dd047a54ae3230b60472
+      internalID: -1204926892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_134
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 207
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 971fa3ea0cf84cc4283e6c27e14eb29d
+      internalID: 1793674841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_135
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 207
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c92b5512654084541af9c537311eac4f
+      internalID: 440533540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_136
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 207
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ec5f6e0928ad664aad8b8cfa92355e5
+      internalID: -757313062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_137
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 207
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb1b4838578b18f4da732d1d1e64a8e9
+      internalID: -1887224567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_138
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 207
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5431b9f12e7467b43ba23dc0edb59fcf
+      internalID: 1548639738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_139
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 207
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2032e8baec606e942917fe636181cb0e
+      internalID: -677491128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_140
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 207
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d13eb6481cec7494883ec0936403638d
+      internalID: 628385878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_141
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 207
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd07606340878c947864c230f649d363
+      internalID: -687977879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_142
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 207
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a3211762f5180f4884ed4048b28b457
+      internalID: 1996249546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_143
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 207
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 759e488c21865974986be79de2b532ee
+      internalID: -801229166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_144
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 207
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 867845a67c67e4d488cf001d9c33f0c8
+      internalID: -64452474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_145
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 207
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7aa9d9e4a01f44f4498c40e44692f750
+      internalID: -1702368015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_146
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 207
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de91b9f260410314bbcd843283a5c5a2
+      internalID: -1376305888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_147
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 207
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9466d2d61fec64a4e850bd45d560e0be
+      internalID: 635860079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_148
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 207
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05fd3cf954277424a9aab2b863d825bc
+      internalID: 1647984505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_149
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 207
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21b1354f6b395214d99c3777f67d9d4f
+      internalID: 1865104018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_150
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 207
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d50554e696293d45a597514127bdd24
+      internalID: -2050687224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_151
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 207
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5329cbe3b646b9946b76dac73d4401fb
+      internalID: 1476038407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_152
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 175
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9195d823040004a46ab8f5646d89f885
+      internalID: 829455597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_153
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 175
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6df77e1eb1f50748a5e1e03aa6f1ba6
+      internalID: 825014880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_154
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 175
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f074bd5ddb9e42a408fda46c8062ad69
+      internalID: -867856602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_155
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 175
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92acd35c59c1e4c4a86035bce271ef23
+      internalID: 1210048044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_156
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 175
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7c29498d1c2da84b891d35fd9f613a1
+      internalID: -1138941127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_157
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 175
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2e707e6a51b8444cab5225e9d7a2713
+      internalID: 1082235389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_158
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 175
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a54391bf0be155141910b29df7617d14
+      internalID: 1448453328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_159
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 175
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b991701b6fdbe8b499e3f096db74733a
+      internalID: 1935519393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_160
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 175
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7efb915c01a86c54085feda4c721a029
+      internalID: -1128319329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_161
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 175
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c31680b1b5cd1ba468d193f9b9d2b4a1
+      internalID: 1363190674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_162
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 175
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4971e6f9f006c045870a674fe32e8ca
+      internalID: -1185544770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_163
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 175
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd532f261311d1b47b1f7593c3986ba9
+      internalID: 1160540106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_164
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 143
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bf63ecaf1daaee49bf53d8f4dbf3812
+      internalID: 1146899163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_165
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 143
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e8ec3ec9741e9547bd6d97864240fd7
+      internalID: 2146615146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_166
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 143
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bbab2170d211bd438f1cf5a3c894085
+      internalID: 1640204318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_167
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 143
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 093be6040441ead479b8c3ebb0c51341
+      internalID: -200085744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_168
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 143
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e8de03289a00c54989ff95db2f1faf2
+      internalID: -1969129098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_169
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 143
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fcf30a30e96a0344587faa7c2b818587
+      internalID: 1867804798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_170
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 111
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fc235a7d9e39b540924c2f9e729f503
+      internalID: -777413291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_171
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 111
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ba57fd0abd8dbe4f9712698895c6014
+      internalID: -815431996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_172
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 111
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 585069b3cbcbe414b8e9a1a1faa8dcd7
+      internalID: -1563338747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_173
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 111
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a0ccd9814b582d45aa31a03f1917d9d
+      internalID: 69670238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_174
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 111
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe77290acdc2c6e4b8842f01017fc7da
+      internalID: 441137160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_175
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 111
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56bba710f8ccdb441ab24006961dff56
+      internalID: -824208030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_176
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 111
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5ca6ea5e54afb24cb0f4fb62305aaef
+      internalID: -3606513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_177
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 111
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8a234033e943ff419a48fbef5063d64
+      internalID: -1344942942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_178
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 111
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d432b5dc1556d464886347843a1665bc
+      internalID: 435651251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_179
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 111
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bb20b29c889c234e8a3896900edb1cd
+      internalID: -925465164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_180
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 111
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a182bd0311b54eb42be1604e98086cbc
+      internalID: 1046457176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_181
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 111
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73c4c94abe24b134b8e481f73f54e621
+      internalID: 1865208796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_182
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 111
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d9cfc347e1a4a043bca6582f2b88ce1
+      internalID: -1375336678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_183
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 111
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a29b5e972e6fd8540b6bb2b69bcbee42
+      internalID: -1642312695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_184
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 111
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b22430ebe4e8b8240bd5f4f537e5e45c
+      internalID: 2016424266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_185
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 111
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4d3819ceee885943a16463fc748257f
+      internalID: 894778084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_186
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 79
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11d295e116e5c914e82c5be23525c90c
+      internalID: -808861751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_187
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 79
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f10cad75ac9e1bf42a9fddb2b22b15b8
+      internalID: -752317872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_188
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 79
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd8d49788cdfcd84eb507ce82c7ef473
+      internalID: 21172655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_189
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 79
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdf6e39c22f11a448a063ceab8663efb
+      internalID: -786005258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_190
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 79
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a14acba0ad69658478f2c54b96670a25
+      internalID: 1633713482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_191
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 79
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd0ef6d2a1c79604e9aeb65eaee1f380
+      internalID: -1681345206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_192
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 79
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25a5df9c9c2dd214e9b043ba69161075
+      internalID: -171628333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_193
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 79
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bd98fffa744e9c43911460bca50af75
+      internalID: 1427366551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_194
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 79
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b855367d874c0c499420e592e3fe0ce
+      internalID: 232796322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_195
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 79
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bf0f3e28a4c89e40802037108064b48
+      internalID: 127238045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_196
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 79
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5933e12ad219a66438f91b4767801fed
+      internalID: -231212875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_197
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 79
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f558f70f7343e4d4280a2c4ef4c72a7b
+      internalID: 991460305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_198
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 79
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 024720e079307ad4595e7d7c5761da9a
+      internalID: -702226381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_199
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 79
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 443c9535b7f862f469946e53a44191f3
+      internalID: 520652059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_200
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 79
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8f9589dc3b120d43a92c15c882daa00
+      internalID: 764397359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_201
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 79
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ea116346fb794e4192c9117b24044ab
+      internalID: 1897150594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_202
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 47
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b606a50baf403464797e1ed73d342ac2
+      internalID: -1552938851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_203
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 47
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d55035e805814447877131c7b814147
+      internalID: 2053133537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_204
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 47
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37fc0e1fee8384345b8588c61c043b2b
+      internalID: -587444271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_205
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 47
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40fffdae1bcd0d143aa749d62b24782e
+      internalID: -1845301816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_206
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 47
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ee6cca12f286db43a00fbfc5f370f9a
+      internalID: 877258987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_207
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 47
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fac35378ca0e30648b09073b8c5b0f37
+      internalID: -2077014985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_208
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 47
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc831cff57ff5a84f8348a8cb05abfe2
+      internalID: -710946990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_209
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 47
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a3dd7d9d2fdb514c89f988866a8dc0f
+      internalID: -1462310662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_210
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 47
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25017c382ae6ff64496d547e71f08cc3
+      internalID: 169040475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_211
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 47
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86ec19eebc9d44444acb01ad1aa72a13
+      internalID: 1610112646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_212
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 47
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e135f3f9b3f9284c81d2dc389f6f037
+      internalID: 549948525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_213
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 47
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 123e9b925f8f7e041a7b62eb648ec481
+      internalID: 681702723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_214
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 47
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c986d0fe757a9814d95459d8754062e5
+      internalID: 608146861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_215
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 47
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3e967f0de4f1d543816537f80e5e73c
+      internalID: 1539811540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_216
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 47
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 642921a2abefe6c49bd8e66710a0ae54
+      internalID: -8226824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_217
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 47
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bb37863a1abbf84aba65376524f9bde
+      internalID: -814691532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_218
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 15
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d11524648e9a674ebad1816be6334bb
+      internalID: -1094391261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_219
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 15
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f723601ed68305f4cbe82966a84302da
+      internalID: -1846555144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_220
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 15
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 043e4e1c30956724fbeb3d37a03c777a
+      internalID: 795577202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dreamsprites_MapPalette_4Color_221
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 15
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acebee5e81eb35f49a30cb068632a2d6
+      internalID: -956319465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 817bb13ae64dc7745b4aaef572e97ce2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":32.0,"y":32.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Dreamsprites_MapPalette_4Color_0: -5505850131361095552
+      Dreamsprites_MapPalette_4Color_1: -1249915262608273676
+      Dreamsprites_MapPalette_4Color_10: 8004151195628814344
+      Dreamsprites_MapPalette_4Color_100: 1313246992
+      Dreamsprites_MapPalette_4Color_101: -427517129
+      Dreamsprites_MapPalette_4Color_102: -1230883301
+      Dreamsprites_MapPalette_4Color_103: -1181553580
+      Dreamsprites_MapPalette_4Color_104: 778317475
+      Dreamsprites_MapPalette_4Color_105: 606089546
+      Dreamsprites_MapPalette_4Color_106: 969348209
+      Dreamsprites_MapPalette_4Color_107: 398222499
+      Dreamsprites_MapPalette_4Color_108: -220521618
+      Dreamsprites_MapPalette_4Color_109: 1916687605
+      Dreamsprites_MapPalette_4Color_11: -6288456352568726464
+      Dreamsprites_MapPalette_4Color_110: 1844931096
+      Dreamsprites_MapPalette_4Color_111: 917246021
+      Dreamsprites_MapPalette_4Color_112: 1941198124
+      Dreamsprites_MapPalette_4Color_113: 2051801149
+      Dreamsprites_MapPalette_4Color_114: -1878808974
+      Dreamsprites_MapPalette_4Color_115: 1172394735
+      Dreamsprites_MapPalette_4Color_116: -1092877654
+      Dreamsprites_MapPalette_4Color_117: -93736650
+      Dreamsprites_MapPalette_4Color_118: -1425588343
+      Dreamsprites_MapPalette_4Color_119: 1231436012
+      Dreamsprites_MapPalette_4Color_12: 323695723981861072
+      Dreamsprites_MapPalette_4Color_120: -162874803
+      Dreamsprites_MapPalette_4Color_121: 1861549924
+      Dreamsprites_MapPalette_4Color_122: 858840704
+      Dreamsprites_MapPalette_4Color_123: -1256182877
+      Dreamsprites_MapPalette_4Color_124: -194193428
+      Dreamsprites_MapPalette_4Color_125: -2130883925
+      Dreamsprites_MapPalette_4Color_126: 148058736
+      Dreamsprites_MapPalette_4Color_127: -1147799176
+      Dreamsprites_MapPalette_4Color_128: 1466792872
+      Dreamsprites_MapPalette_4Color_129: -189101297
+      Dreamsprites_MapPalette_4Color_13: -3991775316981388442
+      Dreamsprites_MapPalette_4Color_130: -262255817
+      Dreamsprites_MapPalette_4Color_131: -1851299818
+      Dreamsprites_MapPalette_4Color_132: -1521848168
+      Dreamsprites_MapPalette_4Color_133: -1204926892
+      Dreamsprites_MapPalette_4Color_134: 1793674841
+      Dreamsprites_MapPalette_4Color_135: 440533540
+      Dreamsprites_MapPalette_4Color_136: -757313062
+      Dreamsprites_MapPalette_4Color_137: -1887224567
+      Dreamsprites_MapPalette_4Color_138: 1548639738
+      Dreamsprites_MapPalette_4Color_139: -677491128
+      Dreamsprites_MapPalette_4Color_14: -7244314030389240940
+      Dreamsprites_MapPalette_4Color_140: 628385878
+      Dreamsprites_MapPalette_4Color_141: -687977879
+      Dreamsprites_MapPalette_4Color_142: 1996249546
+      Dreamsprites_MapPalette_4Color_143: -801229166
+      Dreamsprites_MapPalette_4Color_144: -64452474
+      Dreamsprites_MapPalette_4Color_145: -1702368015
+      Dreamsprites_MapPalette_4Color_146: -1376305888
+      Dreamsprites_MapPalette_4Color_147: 635860079
+      Dreamsprites_MapPalette_4Color_148: 1647984505
+      Dreamsprites_MapPalette_4Color_149: 1865104018
+      Dreamsprites_MapPalette_4Color_15: -5572607491808747349
+      Dreamsprites_MapPalette_4Color_150: -2050687224
+      Dreamsprites_MapPalette_4Color_151: 1476038407
+      Dreamsprites_MapPalette_4Color_152: 829455597
+      Dreamsprites_MapPalette_4Color_153: 825014880
+      Dreamsprites_MapPalette_4Color_154: -867856602
+      Dreamsprites_MapPalette_4Color_155: 1210048044
+      Dreamsprites_MapPalette_4Color_156: -1138941127
+      Dreamsprites_MapPalette_4Color_157: 1082235389
+      Dreamsprites_MapPalette_4Color_158: 1448453328
+      Dreamsprites_MapPalette_4Color_159: 1935519393
+      Dreamsprites_MapPalette_4Color_16: -4981388842084470222
+      Dreamsprites_MapPalette_4Color_160: -1128319329
+      Dreamsprites_MapPalette_4Color_161: 1363190674
+      Dreamsprites_MapPalette_4Color_162: -1185544770
+      Dreamsprites_MapPalette_4Color_163: 1160540106
+      Dreamsprites_MapPalette_4Color_164: 1146899163
+      Dreamsprites_MapPalette_4Color_165: 2146615146
+      Dreamsprites_MapPalette_4Color_166: 1640204318
+      Dreamsprites_MapPalette_4Color_167: -200085744
+      Dreamsprites_MapPalette_4Color_168: -1969129098
+      Dreamsprites_MapPalette_4Color_169: 1867804798
+      Dreamsprites_MapPalette_4Color_17: -4214914541733828463
+      Dreamsprites_MapPalette_4Color_170: -777413291
+      Dreamsprites_MapPalette_4Color_171: -815431996
+      Dreamsprites_MapPalette_4Color_172: -1563338747
+      Dreamsprites_MapPalette_4Color_173: 69670238
+      Dreamsprites_MapPalette_4Color_174: 441137160
+      Dreamsprites_MapPalette_4Color_175: -824208030
+      Dreamsprites_MapPalette_4Color_176: -3606513
+      Dreamsprites_MapPalette_4Color_177: -1344942942
+      Dreamsprites_MapPalette_4Color_178: 435651251
+      Dreamsprites_MapPalette_4Color_179: -925465164
+      Dreamsprites_MapPalette_4Color_18: -3493397611238044909
+      Dreamsprites_MapPalette_4Color_180: 1046457176
+      Dreamsprites_MapPalette_4Color_181: 1865208796
+      Dreamsprites_MapPalette_4Color_182: -1375336678
+      Dreamsprites_MapPalette_4Color_183: -1642312695
+      Dreamsprites_MapPalette_4Color_184: 2016424266
+      Dreamsprites_MapPalette_4Color_185: 894778084
+      Dreamsprites_MapPalette_4Color_186: -808861751
+      Dreamsprites_MapPalette_4Color_187: -752317872
+      Dreamsprites_MapPalette_4Color_188: 21172655
+      Dreamsprites_MapPalette_4Color_189: -786005258
+      Dreamsprites_MapPalette_4Color_19: 1252267391158826935
+      Dreamsprites_MapPalette_4Color_190: 1633713482
+      Dreamsprites_MapPalette_4Color_191: -1681345206
+      Dreamsprites_MapPalette_4Color_192: -171628333
+      Dreamsprites_MapPalette_4Color_193: 1427366551
+      Dreamsprites_MapPalette_4Color_194: 232796322
+      Dreamsprites_MapPalette_4Color_195: 127238045
+      Dreamsprites_MapPalette_4Color_196: -231212875
+      Dreamsprites_MapPalette_4Color_197: 991460305
+      Dreamsprites_MapPalette_4Color_198: -702226381
+      Dreamsprites_MapPalette_4Color_199: 520652059
+      Dreamsprites_MapPalette_4Color_2: 7213827693235517970
+      Dreamsprites_MapPalette_4Color_20: -3693084977703960147
+      Dreamsprites_MapPalette_4Color_200: 764397359
+      Dreamsprites_MapPalette_4Color_201: 1897150594
+      Dreamsprites_MapPalette_4Color_202: -1552938851
+      Dreamsprites_MapPalette_4Color_203: 2053133537
+      Dreamsprites_MapPalette_4Color_204: -587444271
+      Dreamsprites_MapPalette_4Color_205: -1845301816
+      Dreamsprites_MapPalette_4Color_206: 877258987
+      Dreamsprites_MapPalette_4Color_207: -2077014985
+      Dreamsprites_MapPalette_4Color_208: -710946990
+      Dreamsprites_MapPalette_4Color_209: -1462310662
+      Dreamsprites_MapPalette_4Color_21: 2764673255679343780
+      Dreamsprites_MapPalette_4Color_210: 169040475
+      Dreamsprites_MapPalette_4Color_211: 1610112646
+      Dreamsprites_MapPalette_4Color_212: 549948525
+      Dreamsprites_MapPalette_4Color_213: 681702723
+      Dreamsprites_MapPalette_4Color_214: 608146861
+      Dreamsprites_MapPalette_4Color_215: 1539811540
+      Dreamsprites_MapPalette_4Color_216: -8226824
+      Dreamsprites_MapPalette_4Color_217: -814691532
+      Dreamsprites_MapPalette_4Color_218: -1094391261
+      Dreamsprites_MapPalette_4Color_219: -1846555144
+      Dreamsprites_MapPalette_4Color_22: -3618570629551369318
+      Dreamsprites_MapPalette_4Color_220: 795577202
+      Dreamsprites_MapPalette_4Color_221: -956319465
+      Dreamsprites_MapPalette_4Color_23: -4681810140371880344
+      Dreamsprites_MapPalette_4Color_24: 8528054414993284823
+      Dreamsprites_MapPalette_4Color_25: 9201041846985002896
+      Dreamsprites_MapPalette_4Color_26: 7630268403081353964
+      Dreamsprites_MapPalette_4Color_27: -7972125438031329649
+      Dreamsprites_MapPalette_4Color_28: -2879994617171951168
+      Dreamsprites_MapPalette_4Color_29: 6779184123487867188
+      Dreamsprites_MapPalette_4Color_3: 8462694851139903251
+      Dreamsprites_MapPalette_4Color_30: 2267210062364891877
+      Dreamsprites_MapPalette_4Color_31: 1540374135747073009
+      Dreamsprites_MapPalette_4Color_32: -8540369032534343341
+      Dreamsprites_MapPalette_4Color_33: 1965618465673448915
+      Dreamsprites_MapPalette_4Color_34: -6518928702827856711
+      Dreamsprites_MapPalette_4Color_35: 6074679901926884259
+      Dreamsprites_MapPalette_4Color_36: -1546621169874702124
+      Dreamsprites_MapPalette_4Color_37: -8188378799055803940
+      Dreamsprites_MapPalette_4Color_38: -8587937921828542666
+      Dreamsprites_MapPalette_4Color_39: 1147414515467307778
+      Dreamsprites_MapPalette_4Color_4: 9211347830950823488
+      Dreamsprites_MapPalette_4Color_40: -5510543027498976812
+      Dreamsprites_MapPalette_4Color_41: 1355724871851312219
+      Dreamsprites_MapPalette_4Color_42: -7371728449557088943
+      Dreamsprites_MapPalette_4Color_43: 7060715792344837061
+      Dreamsprites_MapPalette_4Color_44: -1006552018702972040
+      Dreamsprites_MapPalette_4Color_45: -3955865247041257492
+      Dreamsprites_MapPalette_4Color_46: -1304593583356187947
+      Dreamsprites_MapPalette_4Color_47: 3012427317782499765
+      Dreamsprites_MapPalette_4Color_48: 4829239289294335209
+      Dreamsprites_MapPalette_4Color_49: 7326570338279168971
+      Dreamsprites_MapPalette_4Color_5: -8716146615754779896
+      Dreamsprites_MapPalette_4Color_50: -544285621452116421
+      Dreamsprites_MapPalette_4Color_51: -5141636803383491301
+      Dreamsprites_MapPalette_4Color_52: 8469460831395036976
+      Dreamsprites_MapPalette_4Color_53: 554046432022378188
+      Dreamsprites_MapPalette_4Color_54: 736142501
+      Dreamsprites_MapPalette_4Color_55: -1382603532
+      Dreamsprites_MapPalette_4Color_56: -1557181599
+      Dreamsprites_MapPalette_4Color_57: -833924252
+      Dreamsprites_MapPalette_4Color_58: 1699184835
+      Dreamsprites_MapPalette_4Color_59: 160043279
+      Dreamsprites_MapPalette_4Color_6: 2458105321606539611
+      Dreamsprites_MapPalette_4Color_60: 515658931
+      Dreamsprites_MapPalette_4Color_61: 1608878361
+      Dreamsprites_MapPalette_4Color_62: -1392496658
+      Dreamsprites_MapPalette_4Color_63: 644943988
+      Dreamsprites_MapPalette_4Color_64: 34797734
+      Dreamsprites_MapPalette_4Color_65: -319210272
+      Dreamsprites_MapPalette_4Color_66: 1144838527
+      Dreamsprites_MapPalette_4Color_67: 669915213
+      Dreamsprites_MapPalette_4Color_68: 1561208408
+      Dreamsprites_MapPalette_4Color_69: -830917303
+      Dreamsprites_MapPalette_4Color_7: 4951936677078007680
+      Dreamsprites_MapPalette_4Color_70: -1181674188
+      Dreamsprites_MapPalette_4Color_71: 164865905
+      Dreamsprites_MapPalette_4Color_72: -594057315
+      Dreamsprites_MapPalette_4Color_73: 12006585
+      Dreamsprites_MapPalette_4Color_74: -1280187405
+      Dreamsprites_MapPalette_4Color_75: 1158435402
+      Dreamsprites_MapPalette_4Color_76: 1637878624
+      Dreamsprites_MapPalette_4Color_77: -1498106711
+      Dreamsprites_MapPalette_4Color_78: 837340167
+      Dreamsprites_MapPalette_4Color_79: 1334628268
+      Dreamsprites_MapPalette_4Color_8: 6330517096811378760
+      Dreamsprites_MapPalette_4Color_80: -1448593535
+      Dreamsprites_MapPalette_4Color_81: -811106997
+      Dreamsprites_MapPalette_4Color_82: 1137516878
+      Dreamsprites_MapPalette_4Color_83: 1463865701
+      Dreamsprites_MapPalette_4Color_84: 1657723498
+      Dreamsprites_MapPalette_4Color_85: 469250870
+      Dreamsprites_MapPalette_4Color_86: -1125116634
+      Dreamsprites_MapPalette_4Color_87: -296196774
+      Dreamsprites_MapPalette_4Color_88: -2023543967
+      Dreamsprites_MapPalette_4Color_89: -518573294
+      Dreamsprites_MapPalette_4Color_9: 8345168855709979856
+      Dreamsprites_MapPalette_4Color_90: 547257272
+      Dreamsprites_MapPalette_4Color_91: 1014492901
+      Dreamsprites_MapPalette_4Color_92: -213834657
+      Dreamsprites_MapPalette_4Color_93: -832549818
+      Dreamsprites_MapPalette_4Color_94: 827748797
+      Dreamsprites_MapPalette_4Color_95: -1217775682
+      Dreamsprites_MapPalette_4Color_96: 1930402456
+      Dreamsprites_MapPalette_4Color_97: -681668981
+      Dreamsprites_MapPalette_4Color_98: -1111167628
+      Dreamsprites_MapPalette_4Color_99: 1634662619
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

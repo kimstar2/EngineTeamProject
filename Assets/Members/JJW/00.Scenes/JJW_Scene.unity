@@ -355,7 +355,7 @@ PrefabInstance:
       objectReference: {fileID: 1533444598}
     - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: defaultEntryList.Array.size
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: 'defaultEntryList.Array.data[2]'
@@ -365,6 +365,10 @@ PrefabInstance:
       propertyPath: 'defaultEntryList.Array.data[3]'
       value: 
       objectReference: {fileID: 11400000, guid: 20ac598c6ceef6642b5051205b76b331, type: 2}
+    - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
+      propertyPath: 'defaultEntryList.Array.data[4]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 2d1632b1a4de4c1d96169dbf79936c82, type: 2}
     - target: {fileID: 5843589153176843334, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: m_Name
       value: ==== [ Game System ] ====
