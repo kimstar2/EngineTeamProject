@@ -1,3 +1,4 @@
+using System;
 using _TevLib.ServiceLocatorSystem;
 using Members.KJY.Scripts.Core.Services;
 using Members.KJY.Scripts.Program;
@@ -12,6 +13,7 @@ using UnityEngine.UI;
 
 namespace Members.JJW._01.Code
 {
+    // KJY가 수정햇음
     public class FuncMapWindow : ProgramFunc
     {
         [SerializeField] private RawImage mapView;
@@ -22,6 +24,7 @@ namespace Members.JJW._01.Code
         private static int _nextMapIndex;
         private WorldMap _worldMap;
         private Bounds _mapBounds;
+        private Bounds _maxMapBounds;
         private RenderTexture _renderTexture;
         private PlayerWindowBoundsJJW _playerBounds;
         private RectTransform _panel;
@@ -35,7 +38,12 @@ namespace Members.JJW._01.Code
         private static PlayerWindowBoundsJJW _activePlayer;
         
         private IMapManager _mapManager;
+
+        private ProgramResize _resize;
         
+        private Vector3 _dragStartCameraPosition;
+        private Vector2 _dragStartViewSize;
+
         public int RoadCount => _roads == null ? 0 : _roads.Length;
         
         public void InitManager()
@@ -43,9 +51,27 @@ namespace Members.JJW._01.Code
             _mapManager = ServiceLocator.GetService<IMapManager>();
         }
 
+        private void OnDestroy()
+        {
+            if (_resize != null)
+                _resize.OnBeginDragEvent -= HandleBeginDrag;
+        }
+
         public void MakeWorldMap(MapEntry mapEntry , ProgramController pC)
         {
             PC = pC;
+            if (_resize != null)
+                _resize.OnBeginDragEvent -= HandleBeginDrag;
+
+            _resize = null;
+            if (mapEntry.UsePivot && PC != null &&
+                PC.ProgramReadonlyDict.TryGetValue(ProgramState.Resize, out var system) &&
+                system is ProgramResize resize)
+            {
+                _resize = resize;
+                _resize.OnBeginDragEvent += HandleBeginDrag;
+            }
+
             Vector3 mapPosition = new(1000f + _nextMapIndex * 100f, 1000f, 0f);
 
             if (_mapManager.TryGet(mapEntry, out var worldMap))
@@ -101,10 +127,39 @@ namespace Members.JJW._01.Code
             FitWindowToMap();
         }
 
+        private void HandleBeginDrag()
+        {
+            Canvas.ForceUpdateCanvases();
+            _dragStartViewSize = mapView.rectTransform.rect.size;
+            _dragStartCameraPosition = _worldMap.MapCamera.transform.position;
+
+            if (_maxMapBounds.size.x <= 0f || _maxMapBounds.size.y <= 0f) return;
+
+            Rect view = GetVisibleArea(_dragStartViewSize);
+            Vector2Int dir = _resize.DragDirection;
+            Vector2 room = Vector2.zero;
+
+            room.x = dir.x switch
+            {
+                > 0 => _maxMapBounds.max.x - view.xMax,
+                < 0 => view.xMin - _maxMapBounds.min.x,
+                _ => room.x
+            };
+            room.y = dir.y switch
+            {
+                > 0 => _maxMapBounds.max.y - view.yMax,
+                < 0 => view.yMin - _maxMapBounds.min.y,
+                _ => room.y
+            };
+
+            Vector2 extraUiSize = Vector2.Max(room, Vector2.zero) * uiUnitsPerWorldUnit;
+            _resize.LimitDragSize(_resize.StartSize + extraUiSize);
+        }
+
         private void FitWindowToMap()
         {
-            if (_panel == null || !_worldMap.TryGetBackgroundBounds(out Bounds bounds)) return;
-
+            if (_panel == null || !_worldMap.TryGetBackgroundBounds(_worldMap.BackGround, out Bounds bounds)) return;
+            _worldMap.TryGetBackgroundBounds(_worldMap.MaxSizeBackGround, out _maxMapBounds);
             _mapBounds = bounds;
             Transform cameraTransform = _worldMap.MapCamera.transform;
             cameraTransform.position = new Vector3(bounds.center.x, bounds.center.y, cameraTransform.position.z);
@@ -160,14 +215,22 @@ namespace Members.JJW._01.Code
 
         private void UpdateCamera(Vector2 size)
         {
-            _worldMap.MapCamera.aspect = size.x / size.y;
-            _worldMap.MapCamera.orthographicSize = size.y / (uiUnitsPerWorldUnit * 2f);
-            _worldMap.MapCamera.enabled = true;
+            Camera camera = _worldMap.MapCamera;
+            camera.aspect = size.x / size.y;
+            camera.orthographicSize = size.y / (2f * uiUnitsPerWorldUnit);
+            camera.enabled = true;
+
+            if (_resize == null || !_resize.ResizedThisFrame) return;
+
+            Vector2 worldSizeChange = (size - _dragStartViewSize) / uiUnitsPerWorldUnit;
+            Vector2 offset = Vector2.Scale(worldSizeChange, _resize.DragDirection) * 0.5f;
+            camera.transform.position = _dragStartCameraPosition + (Vector3)offset;
         }
 
         private Rect GetVisibleArea(Vector2 size)
         {
             Vector2 worldSize = size / uiUnitsPerWorldUnit;
+            
             Vector2 center = _worldMap.MapCamera.transform.position;
             return new Rect(center - worldSize * 0.5f, worldSize);
         }

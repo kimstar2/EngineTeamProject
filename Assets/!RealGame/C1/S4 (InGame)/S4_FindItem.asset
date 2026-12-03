@@ -17,8 +17,9 @@ MonoBehaviour:
   - <UseCharacter>k__BackingField: 0
     <AnimHash>k__BackingField: {fileID: 11400000, guid: 6da273a9b48c6ae4cac0c0a7df09b7c8, type: 2}
     <Name>k__BackingField: "\uBCA4\uCCD0"
-    <Message>k__BackingField: "\uB2F9\uC2E0\uC740 \uC7A0\uACA8\uC788\uB294 \uC791\uC740
-      \uC0C1\uC790\uC640 \uBA54\uBAA8\uC9C0 \uD558\uB098\uB97C \uC8FC\uC6E0\uB2E4."
+    <Message>k__BackingField: "\uB2F9\uC2E0\uC740 \uC0AC\uC9C4\uC774 \uBD99\uC5B4\uC788\uB294
+      \uC7A0\uACA8\uC788\uB294 \uC791\uC740 \uC0C1\uC790\uC640 \uBA54\uBAA8\uC9C0
+      \uD558\uB098\uB97C \uC8FC\uC6E0\uB2E4."
     <UseEvent>k__BackingField: 0
     <Event>k__BackingField: {fileID: 11400000, guid: 6546aadb1ced14d49b479eff0415ccb1, type: 2}
     <UseEndEvent>k__BackingField: 1

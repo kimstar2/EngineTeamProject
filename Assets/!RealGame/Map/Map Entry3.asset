@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Map Entry3
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Entry.MapEntry
   <BaseProgram>k__BackingField: 8
-  <ProgramName>k__BackingField: WorldMap2
+  <ProgramName>k__BackingField: Map3
   <AwakeOpen>k__BackingField: 0
-  <IsLocked>k__BackingField: 0
+  <InitiallyLocked>k__BackingField: 0
   <Password>k__BackingField: 
   <UseMyPos>k__BackingField: 0
   <SpawnPos>k__BackingField: {x: 0, y: 0}

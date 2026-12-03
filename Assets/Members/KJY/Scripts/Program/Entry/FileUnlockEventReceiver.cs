@@ -6,7 +6,7 @@ namespace Members.KJY.Scripts.Program.Entry
     public class FileUnlockEventReceiver : MonoBehaviour
     {
         [SerializeField] private ProgramEntry targetEntry;
-        [SerializeField] private UnityEvent onUnlocked = new();
+        [SerializeField] private UnityEvent onUnlocked;
 
         private ProgramEntry _subscribedEntry;
 

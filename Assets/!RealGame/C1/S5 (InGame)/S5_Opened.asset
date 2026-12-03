@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 589ae785f42847b191d8f57ed9f1e44a, type: 3}
+  m_Name: S5_Opened
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message.MessageListSO
+  renderOrder: 0
+  <MessageList>k__BackingField:
+  - <UseCharacter>k__BackingField: 0
+    <AnimHash>k__BackingField: {fileID: 11400000, guid: 6da273a9b48c6ae4cac0c0a7df09b7c8, type: 2}
+    <Name>k__BackingField: "\uBCA4\uCCD0"
+    <Message>k__BackingField: "\uB2F9\uC2E0\uC740 \uC5F4\uC1E0\uB97C \uC774\uC6A9\uD574\uC11C
+      \uC7A5\uB871\uC744 \uC5F4\uC5C8\uB2E4."
+    <UseEvent>k__BackingField: 0
+    <Event>k__BackingField: {fileID: 11400000, guid: 6546aadb1ced14d49b479eff0415ccb1, type: 2}
+    <UseEndEvent>k__BackingField: 1
+    <EndEvent>k__BackingField: {fileID: 11400000, guid: c2547a398b4f3814c9d7cd0cff5ace01, type: 2}
+    <UseAdvanceEvent>k__BackingField: 0
+    <AdvanceEvent>k__BackingField: {fileID: 0}
