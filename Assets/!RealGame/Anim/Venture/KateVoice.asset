@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: KateVoice
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message.VoiceClipListSO
   voiceClips:
-  - {fileID: 11400000, guid: 2753dbf8f3ef6a242868b7046a7adfc6, type: 2}
-  - {fileID: 11400000, guid: f547362217926904a8cd0623efe861e9, type: 2}
-  - {fileID: 11400000, guid: 2f9cb3792b1de044c83816d8e6437ca1, type: 2}
-  - {fileID: 11400000, guid: 649fea492acd64042b123a647b360e26, type: 2}
+  - {fileID: 11400000, guid: 77f8ddb962b608f4ca912fdd85fdc3ea, type: 2}
+  - {fileID: 11400000, guid: b9757c5cb7437ed4c91e92e33362d4b0, type: 2}
+  - {fileID: 11400000, guid: 20075c495309a7a448b66be4c71891e6, type: 2}
+  - {fileID: 11400000, guid: 642cbf5521e0aa84fa99b7a59d9abb3e, type: 2}
