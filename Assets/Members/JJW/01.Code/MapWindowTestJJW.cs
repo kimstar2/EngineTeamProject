@@ -1,5 +1,6 @@
 using Members.KJY.Scripts.Core.Services;
 using Members.KJY.Scripts.Program;
+using Members.KJY.Scripts.Program.Entry;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -9,20 +10,15 @@ namespace Members.JJW._01.Code
     {
         [SerializeField] private ProgramManager programManager;
         [SerializeField] private ProgramInfoSO secondMapData;
+        [SerializeField] private MapEntry rainMapEntry;
 
         private void Update()
         {
-            if (Keyboard.current == null
-                || programManager == null
-                || secondMapData == null)
-            {
+            if (programManager == null || secondMapData == null || rainMapEntry == null)
                 return;
-            }
 
-            if (Keyboard.current.nKey.wasPressedThisFrame)
-            {
-                programManager.MakeChain(secondMapData);
-            }
+            if (Keyboard.current?.nKey.wasPressedThisFrame == true)
+                programManager.MakeChain(secondMapData, rainMapEntry);
         }
     }
 }
