@@ -1,0 +1,397 @@
+fileFormatVersion: 2
+guid: ba9da2f7b13b8104d8b5d1f9c307b2fc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7300769677976967922
+    second: NPC_Sheet 1_0
+  - first:
+      213: -7029618785841960486
+    second: NPC_Sheet 1_1
+  - first:
+      213: -127515996539595031
+    second: NPC_Sheet 1_2
+  - first:
+      213: -6511267981207249469
+    second: NPC_Sheet 1_3
+  - first:
+      213: 5723565455009229982
+    second: NPC_Sheet 1_4
+  - first:
+      213: -8733528541160682683
+    second: NPC_Sheet 1_5
+  - first:
+      213: -881691031492151154
+    second: NPC_Sheet 1_6
+  - first:
+      213: -1635286457589359846
+    second: NPC_Sheet 1_7
+  - first:
+      213: 3754136606680406278
+    second: NPC_Sheet 1_8
+  - first:
+      213: -2543977763407406339
+    second: NPC_Sheet 1_9
+  - first:
+      213: -4298845599574234785
+    second: NPC_Sheet 1_10
+  - first:
+      213: 4591730189407893163
+    second: NPC_Sheet 1_11
+  - first:
+      213: -1398856334240899725
+    second: NPC_Sheet 1_12
+  - first:
+      213: 6719757483866220356
+    second: NPC_Sheet 1_13
+  - first:
+      213: 1836903497336148049
+    second: NPC_Sheet 1_14
+  - first:
+      213: 1257997510836747601
+    second: NPC_Sheet 1_15
+  - first:
+      213: -3656657621971240900
+    second: NPC_Sheet 1_16
+  - first:
+      213: 417020876512744107
+    second: NPC_Sheet 1_17
+  - first:
+      213: 5303182383185451739
+    second: NPC_Sheet 1_18
+  - first:
+      213: -878915201063351102
+    second: NPC_Sheet 1_19
+  - first:
+      213: -3813514829866890563
+    second: NPC_Sheet 1_20
+  - first:
+      213: 5734200286467562893
+    second: NPC_Sheet 1_21
+  - first:
+      213: 939799803844541005
+    second: NPC_Sheet 1_22
+  - first:
+      213: -63383273742336980
+    second: NPC_Sheet 1_23
+  - first:
+      213: 9150112556626415138
+    second: NPC_Sheet 1_24
+  - first:
+      213: 4590523233765128515
+    second: NPC_Sheet 1_25
+  - first:
+      213: -3783010051222127575
+    second: NPC_Sheet 1_26
+  - first:
+      213: -6514965371739689466
+    second: NPC_Sheet 1_27
+  - first:
+      213: -5225335280335250925
+    second: NPC_Sheet 1_28
+  - first:
+      213: -7814673480252847723
+    second: NPC_Sheet 1_29
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 16
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: NPC_Sheet 1_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22e0f8014eabbfe70800000000000000
+      internalID: 9150112556626415138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Sheet 1_25
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3497fb93f80d4bf30800000000000000
+      internalID: 4590523233765128515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Sheet 1_26
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92c3c23d66c008bc0800000000000000
+      internalID: -3783010051222127575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Sheet 1_27
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60e2c7d13813695a0800000000000000
+      internalID: -6514965371739689466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Sheet 1_28
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31a1d4f5f31eb77b0800000000000000
+      internalID: -5225335280335250925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: NPC_Sheet 1_29
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5990dd5afd3bc8390800000000000000
+      internalID: -7814673480252847723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 619a19124e1c2624b91400f2f7253426
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      NPC_Sheet 1_0: -7300769677976967922
+      NPC_Sheet 1_1: -7029618785841960486
+      NPC_Sheet 1_10: -4298845599574234785
+      NPC_Sheet 1_11: 4591730189407893163
+      NPC_Sheet 1_12: -1398856334240899725
+      NPC_Sheet 1_13: 6719757483866220356
+      NPC_Sheet 1_14: 1836903497336148049
+      NPC_Sheet 1_15: 1257997510836747601
+      NPC_Sheet 1_16: -3656657621971240900
+      NPC_Sheet 1_17: 417020876512744107
+      NPC_Sheet 1_18: 5303182383185451739
+      NPC_Sheet 1_19: -878915201063351102
+      NPC_Sheet 1_2: -127515996539595031
+      NPC_Sheet 1_20: -3813514829866890563
+      NPC_Sheet 1_21: 5734200286467562893
+      NPC_Sheet 1_22: 939799803844541005
+      NPC_Sheet 1_23: -63383273742336980
+      NPC_Sheet 1_24: 9150112556626415138
+      NPC_Sheet 1_25: 4590523233765128515
+      NPC_Sheet 1_26: -3783010051222127575
+      NPC_Sheet 1_27: -6514965371739689466
+      NPC_Sheet 1_28: -5225335280335250925
+      NPC_Sheet 1_29: -7814673480252847723
+      NPC_Sheet 1_3: -6511267981207249469
+      NPC_Sheet 1_4: 5723565455009229982
+      NPC_Sheet 1_5: -8733528541160682683
+      NPC_Sheet 1_6: -881691031492151154
+      NPC_Sheet 1_7: -1635286457589359846
+      NPC_Sheet 1_8: 3754136606680406278
+      NPC_Sheet 1_9: -2543977763407406339
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

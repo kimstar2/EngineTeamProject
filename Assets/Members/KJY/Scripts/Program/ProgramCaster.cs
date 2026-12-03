@@ -32,7 +32,6 @@ namespace Members.KJY.Scripts.Program
                 case ProgramType.AdventureOS:
                 {
                     var t = Get<FuncAdventureOS,AdventureOSEntry>(func,entry);
-                    t.func.FuncMapWindow.InitManager();
                     t.func.FuncMapWindow.MakeWorldMap(t.entry.FirstMap, pc);
                     break;
                 }
@@ -52,7 +51,6 @@ namespace Members.KJY.Scripts.Program
                 case ProgramType.WorldMap:
                 {
                     var t = Get<FuncMapWindow,MapEntry>(func,entry);
-                    t.func.InitManager();
                     t.func.MakeWorldMap(t.entry,pc);
                     break;
                 }

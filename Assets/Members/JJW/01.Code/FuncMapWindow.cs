@@ -1,107 +1,89 @@
-using System;
 using _TevLib.ServiceLocatorSystem;
 using Members.KJY.Scripts.Core.Services;
 using Members.KJY.Scripts.Program;
 using Members.KJY.Scripts.Program.Entry;
-using Members.KJY.Scripts.Program.Error;
 using Members.KJY.Scripts.Program.Func;
 using Members.KJY.Scripts.Program.System;
 using Members.KJY.Scripts.World;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Members.JJW._01.Code
 {
-    // KJY가 수정햇음
     public class FuncMapWindow : ProgramFunc
     {
         [SerializeField] private RawImage mapView;
         [SerializeField, Min(1f)] private float uiUnitsPerWorldUnit = 100f;
 
         public ProgramController PC { get; private set; }
-            
+        internal MapWindowSnapJJW Snap { get; private set; }
+        public int RoadCount => _worldMap?.Loads?.Length ?? 0;
+
         private static int _nextMapIndex;
         private WorldMap _worldMap;
-        private Bounds _mapBounds;
-        private Bounds _maxMapBounds;
-        private RenderTexture _renderTexture;
-        private PlayerWindowBoundsJJW _playerBounds;
-        private RectTransform _panel;
-        private Vector2 _acceptedSize;
-        private Vector2 _acceptedPosition;
-        private bool _hasAcceptedSize;
-        
-        private MapRoadArea[] _roads;
-        private Collider2D[] _mapColliders;
-        internal MapWindowSnapJJW Snap { get; private set; }
-        private static PlayerWindowBoundsJJW _activePlayer;
-        
         private IMapManager _mapManager;
-
+        private PlayerWindowBoundsJJW _playerBounds;
+        private RectTransform _viewport;
+        private Rect _mapArea;
         private ProgramResize _resize;
-        
-        private Vector3 _dragStartCameraPosition;
-        private Vector2 _dragStartViewSize;
+        private bool _useDragPivot;
+        private bool _displayingMap;
+        private Camera UICamera => mapView.canvas.rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay
+            ? null : mapView.canvas.rootCanvas.worldCamera;
 
-        public int RoadCount => _roads == null ? 0 : _roads.Length;
-        
-        public void InitManager()
+        private void OnEnable()
         {
-            _mapManager = ServiceLocator.GetService<IMapManager>();
+            mapView.onCullStateChanged.AddListener(OnMapCulled);
+            OnMapCulled(mapView.canvasRenderer.cull);
+        }
+
+        private void OnDisable()
+        {
+            mapView.onCullStateChanged.RemoveListener(OnMapCulled);
+            OnMapCulled(true);
+        }
+
+        private void OnMapCulled(bool culled)
+        {
+            bool displaying = !culled && _viewport != null;
+            if (displaying == _displayingMap) return;
+            _displayingMap = displaying;
+            if (_worldMap != null) _worldMap.SetWindowVisible(displaying);
         }
 
         private void OnDestroy()
         {
-            if (_resize != null)
-                _resize.OnBeginDragEvent -= HandleBeginDrag;
+            if (_resize != null) _resize.ConstrainDrag -= ConstrainMaskResize;
         }
 
-        public void MakeWorldMap(MapEntry mapEntry , ProgramController pC)
+        public void MakeWorldMap(MapEntry entry, ProgramController pc)
         {
-            PC = pC;
-            if (_resize != null)
-                _resize.OnBeginDragEvent -= HandleBeginDrag;
-
-            _resize = null;
-            if (mapEntry.UsePivot && PC != null &&
-                PC.ProgramReadonlyDict.TryGetValue(ProgramState.Resize, out var system) &&
-                system is ProgramResize resize)
+            OnMapCulled(true);
+            _viewport = null;
+            PC = pc;
+            _mapManager = ServiceLocator.GetService<IMapManager>();
+            if (!_mapManager.TryGet(entry, out _worldMap))
             {
-                _resize = resize;
-                _resize.OnBeginDragEvent += HandleBeginDrag;
+                Vector3 position = new(1000f + _nextMapIndex++ * 100f, 1000f, 0f);
+                _worldMap = Instantiate(entry.WorldMap, position, Quaternion.identity);
+                _mapManager.Add(entry, _worldMap);
             }
 
-            Vector3 mapPosition = new(1000f + _nextMapIndex * 100f, 1000f, 0f);
-
-            if (_mapManager.TryGet(mapEntry, out var worldMap))
-                _worldMap = worldMap;
-            else
-            {
-                _worldMap = Instantiate(mapEntry.WorldMap, mapPosition, Quaternion.identity);
-                _mapManager.Add(mapEntry,_worldMap);
-            }
-            _worldMap.SetActive(true);
-
-            if (PC != null)
-                _panel = PC.ProgramRect.Rect;
-
-            if (_worldMap.MapCamera == null)
-                return;
-            
-            _nextMapIndex++;
-            _roads = _worldMap.Loads;
-            _mapColliders = _worldMap.MapColliders;
+            if (_resize != null) _resize.ConstrainDrag -= ConstrainMaskResize;
+            pc.ProgramReadonlyDict.TryGetValue(ProgramState.Resize, out var system);
+            _resize = system as ProgramResize;
+            _useDragPivot = entry.UsePivot;
+            if (_resize != null) _resize.ConstrainDrag += ConstrainMaskResize;
 
             Snap = GetComponent<MapWindowSnapJJW>();
-
             var spawnPlayer = _worldMap.GetComponentInChildren<PlayerWindowBoundsJJW>();
             if (spawnPlayer != null)
             {
-                if (_mapManager.ActivePlayer == null)
+                if (_mapManager.ActivePlayer == null || _mapManager.ActivePlayer == spawnPlayer)
                 {
-                    _activePlayer = _playerBounds = spawnPlayer;
-                    _playerBounds.Initialize(this, _mapColliders);
+                    _mapManager.SetPlayer(spawnPlayer);
+                    _playerBounds = spawnPlayer;
+                    _playerBounds.Initialize(this);
                 }
                 else
                 {
@@ -109,307 +91,161 @@ namespace Members.JJW._01.Code
                     Destroy(spawnPlayer.gameObject);
                 }
             }
-
-            
-            if (!_worldMap.IsSetTexture)
-            {
-                _renderTexture = new RenderTexture(1024, 1024, 24);
-                _renderTexture.Create();
-                _worldMap.MapCamera.clearFlags = CameraClearFlags.SolidColor;
-                _worldMap.MapCamera.backgroundColor = Color.black;
-                _worldMap.MapCamera.targetTexture = _renderTexture;
-                mapView.texture = _renderTexture;
-                _worldMap.SetTexture(_renderTexture);
-            }
-            else
-                mapView.texture = _worldMap.CameraTexture;
-
             FitWindowToMap();
-        }
-
-        private void HandleBeginDrag()
-        {
-            Canvas.ForceUpdateCanvases();
-            _dragStartViewSize = mapView.rectTransform.rect.size;
-            _dragStartCameraPosition = _worldMap.MapCamera.transform.position;
-
-            if (_maxMapBounds.size.x <= 0f || _maxMapBounds.size.y <= 0f) return;
-
-            Rect view = GetVisibleArea(_dragStartViewSize);
-            Vector2Int dir = _resize.DragDirection;
-            Vector2 room = Vector2.zero;
-
-            room.x = dir.x switch
-            {
-                > 0 => _maxMapBounds.max.x - view.xMax,
-                < 0 => view.xMin - _maxMapBounds.min.x,
-                _ => room.x
-            };
-            room.y = dir.y switch
-            {
-                > 0 => _maxMapBounds.max.y - view.yMax,
-                < 0 => view.yMin - _maxMapBounds.min.y,
-                _ => room.y
-            };
-
-            Vector2 extraUiSize = Vector2.Max(room, Vector2.zero) * uiUnitsPerWorldUnit;
-            _resize.LimitDragSize(_resize.StartSize + extraUiSize);
         }
 
         private void FitWindowToMap()
         {
-            if (_panel == null || !_worldMap.TryGetBackgroundBounds(_worldMap.BackGround, out Bounds bounds)) return;
-            _worldMap.TryGetBackgroundBounds(_worldMap.MaxSizeBackGround, out _maxMapBounds);
-            _mapBounds = bounds;
-            Transform cameraTransform = _worldMap.MapCamera.transform;
-            cameraTransform.position = new Vector3(bounds.center.x, bounds.center.y, cameraTransform.position.z);
-            Vector2 mapViewSize = (Vector2)bounds.size * uiUnitsPerWorldUnit;
+            if (_worldMap.MapCamera == null ||
+                !_worldMap.TryGetBackgroundBounds(_worldMap.BackGround, out Bounds initial)) return;
+            if (!_worldMap.TryGetBackgroundBounds(_worldMap.MaxSizeBackGround, out Bounds full))
+                full = initial;
 
-            Vector2 initialSizeDelta = _panel.sizeDelta;
-            PC.ProgramRect.SetSizeDeltaWithCurrentAnchors(Vector2.Max(mapViewSize, PC.LastSize));
+            RectTransform image = mapView.rectTransform;
+            _viewport = (RectTransform)image.parent;
+            _mapArea = new Rect(full.min, full.size);
+            mapView.texture = _worldMap.FrameCamera(full);
+
+            Vector2 viewSize = initial.size;
+            Vector2 viewCenter = initial.center;
+            if (_playerBounds != null)
+            {
+                // The player may have walked beyond the original crop before closing this window.
+                Vector2 margin = _playerBounds.Margin;
+                viewSize = Vector2.Min(_mapArea.size, Vector2.Max(viewSize, 2f * margin));
+                Vector2 half = viewSize * 0.5f;
+                Vector2 slack = half - margin;
+                Vector2 player = _playerBounds.Center;
+                viewCenter = Vector2.Max(player - slack, Vector2.Min(viewCenter, player + slack));
+                viewCenter = Vector2.Max(_mapArea.min + half, Vector2.Min(viewCenter, _mapArea.max - half));
+            }
+            Vector2 initialView = viewSize * uiUnitsPerWorldUnit;
+            RectTransform panel = PC.ProgramRect.Rect;
+            Vector2 originalSize = panel.sizeDelta;
+            PC.ProgramRect.SetSizeDeltaWithCurrentAnchors(Vector2.Max(initialView, PC.LastSize));
             Canvas.ForceUpdateCanvases();
-            Vector2 frameSize = _panel.rect.size - mapView.rectTransform.rect.size;
-            _panel.sizeDelta = initialSizeDelta;
-            PC.SetLastSize(mapViewSize + frameSize);
+            Vector2 frame = panel.rect.size - _viewport.rect.size;
+            panel.sizeDelta = originalSize;
+            PC.SetLastSize(initialView + frame);
+
+            image.anchorMin = image.anchorMax = image.pivot = Vector2.one * 0.5f;
+            image.sizeDelta = _mapArea.size * uiUnitsPerWorldUnit;
+            image.anchoredPosition = (_mapArea.center - viewCenter) * uiUnitsPerWorldUnit;
+            OnMapCulled(!isActiveAndEnabled || mapView.canvasRenderer.cull);
         }
 
-        private void LateUpdate()
+        private void ConstrainMaskResize(Vector2Int direction, ref Vector2 minimum, ref Vector2 maximum)
         {
-            Canvas.ForceUpdateCanvases();
-            Vector2 size = mapView.rectTransform.rect.size;
-            if (size.x <= 1f || size.y <= 1f)
+            if (_viewport == null) return;
+            RectTransform panel = PC.ProgramRect.Rect;
+            LayoutRebuilder.ForceRebuildLayoutImmediate(panel);
+            RectTransform image = mapView.rectTransform;
+            Vector2 anchor = (Vector2.one - (Vector2)direction) * 0.5f;
+            if (_useDragPivot && image.anchorMin != anchor)
             {
-                _worldMap.MapCamera.enabled = false;
-                _playerBounds?.Pause();
-                return;
+                Vector3 position = image.localPosition;
+                image.anchorMin = image.anchorMax = anchor;
+                image.localPosition = position;
             }
 
-            UpdateCamera(size);
-            if (_playerBounds == null) return;
-
-            if (IsWindowTransitioning())
+            Rect view = VisibleMapArea();
+            Vector2 size = panel.rect.size;
+            Vector2 grow = DragRoom(direction, view.min - _mapArea.min, _mapArea.max - view.max);
+            maximum = Vector2.Min(maximum, size + grow * uiUnitsPerWorldUnit);
+            if (_playerBounds != null)
             {
-                _playerBounds.Pause();
-                return;
+                Vector2 center = _playerBounds.Center;
+                Vector2 margin = _playerBounds.Margin;
+                Vector2 shrink = DragRoom(direction, center - margin - view.min, view.max - (center + margin));
+                minimum = Vector2.Max(minimum, size - shrink * uiUnitsPerWorldUnit);
             }
-
-            if (_playerBounds.TrySetVisibleArea(GetVisibleArea(size)))
-            {
-                RememberWindowSize();
-                return;
-            }
-
-            _playerBounds.Pause();
-            if (_hasAcceptedSize && _panel != null)
-            {
-                _panel.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, _acceptedSize.x);
-                _panel.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, _acceptedSize.y);
-                _panel.anchoredPosition = _acceptedPosition;
-                Canvas.ForceUpdateCanvases();
-                size = mapView.rectTransform.rect.size;
-                UpdateCamera(size);
-                if (_playerBounds.TrySetVisibleArea(GetVisibleArea(size))) return;
-            }
-
         }
 
-        private void UpdateCamera(Vector2 size)
+        private Vector2 DragRoom(Vector2Int direction, Vector2 negative, Vector2 positive)
         {
-            Camera camera = _worldMap.MapCamera;
-            camera.aspect = size.x / size.y;
-            camera.orthographicSize = size.y / (2f * uiUnitsPerWorldUnit);
-            camera.enabled = true;
-
-            if (_resize == null || !_resize.ResizedThisFrame) return;
-
-            Vector2 worldSizeChange = (size - _dragStartViewSize) / uiUnitsPerWorldUnit;
-            Vector2 offset = Vector2.Scale(worldSizeChange, _resize.DragDirection) * 0.5f;
-            camera.transform.position = _dragStartCameraPosition + (Vector3)offset;
+            Vector2 room = _useDragPivot
+                ? new Vector2(direction.x < 0 ? negative.x : positive.x, direction.y < 0 ? negative.y : positive.y)
+                : Vector2.Min(negative, positive) * 2f;
+            return Vector2.Max(room, Vector2.zero);
         }
 
-        private Rect GetVisibleArea(Vector2 size)
+        internal Vector2 LimitPlayerStep(Vector2 center, Vector2 margin, Vector2 step)
         {
-            Vector2 worldSize = size / uiUnitsPerWorldUnit;
-            
-            Vector2 center = _worldMap.MapCamera.transform.position;
-            return new Rect(center - worldSize * 0.5f, worldSize);
+            if (_viewport == null) return Vector2.zero;
+            Rect view = VisibleMapArea();
+            Vector2 min = Vector2.Min(Vector2.zero, view.min + margin - center);
+            Vector2 max = Vector2.Max(Vector2.zero, view.max - margin - center);
+            return Vector2.Max(min, Vector2.Min(step, max));
+        }
+
+        private Rect VisibleMapArea()
+        {
+            Rect mask = _viewport.rect;
+            Vector2 min = _mapArea.center + (mask.min - (Vector2)mapView.rectTransform.localPosition) / uiUnitsPerWorldUnit;
+            return new Rect(min, mask.size / uiUnitsPerWorldUnit);
+        }
+
+        internal Vector2 MapWorldToScreen(Vector2 worldPosition)
+        {
+            Vector2 local = (worldPosition - _mapArea.center) * uiUnitsPerWorldUnit;
+            return RectTransformUtility.WorldToScreenPoint(UICamera, mapView.rectTransform.TransformPoint(local));
         }
 
         private bool IsWindowTransitioning()
         {
-            if (PC == null) return false;
             ProgramState state = PC.SystemStateMachine.CurrentProgramState;
             return PC.IsStateChanging || state == ProgramState.Minimized || state == ProgramState.Closed;
         }
 
-        private void RememberWindowSize()
-        {
-            if (_panel == null) return;
-            _acceptedSize = _panel.rect.size;
-            _acceptedPosition = _panel.anchoredPosition;
-            _hasAcceptedSize = true;
-        }
-        
-        internal Vector2 MapWorldToScreen(Vector2 worldPosition)
-        {
-            RectTransform viewRect = mapView.rectTransform;
-            Rect visibleArea = GetVisibleArea(viewRect.rect.size);
-        
-            Vector2 normalized = new Vector2(
-                (worldPosition.x - visibleArea.xMin) / visibleArea.width,
-                (worldPosition.y - visibleArea.yMin) / visibleArea.height
-            );
-        
-            Vector3 localPosition = new Vector3(
-                viewRect.rect.xMin + normalized.x * viewRect.rect.width,
-                viewRect.rect.yMin + normalized.y * viewRect.rect.height,
-                0f
-            );
-        
-            Vector3 uiWorldPosition = viewRect.TransformPoint(localPosition);
-        
-            Canvas canvas = mapView.canvas;
-            Camera uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-        
-            return RectTransformUtility.WorldToScreenPoint( uiCamera, uiWorldPosition);
-        }
-        public bool TryGetVisibleRoadRect(int index, out Rect screenRect)
-        {
-            screenRect = default;
-
-            if (_worldMap == null || _worldMap.MapCamera == null
-                || mapView == null
-                || !isActiveAndEnabled
-                || !mapView.isActiveAndEnabled
-                || IsWindowTransitioning()
-                || index < 0
-                || index >= RoadCount)
-            {
-                return false;
-            }
-
-            MapRoadArea road = _roads[index];
-
-            if (road == null || !road.isActiveAndEnabled || road.AreaCollider == null || !road.AreaCollider.enabled)
-            {
-                return false;
-            }
-
-            Vector2 size = mapView.rectTransform.rect.size;
-
-            if (size.x <= 1f || size.y <= 1f) return false;
-
-            Bounds bounds = road.WorldBounds;
-            Rect visibleArea = GetVisibleArea(size);
-
-            float left = Mathf.Max(bounds.min.x, visibleArea.xMin);
-            float right = Mathf.Min(bounds.max.x, visibleArea.xMax);
-            float bottom = Mathf.Max(bounds.min.y, visibleArea.yMin);
-            float top = Mathf.Min(bounds.max.y, visibleArea.yMax);
-
-            if (left >= right || bottom >= top) return false;
-
-            Vector2 min = MapWorldToScreen(new Vector2(left, bottom));
-            Vector2 max = MapWorldToScreen(new Vector2(right, top));
-
-            screenRect = Rect.MinMaxRect(
-                Mathf.Min(min.x, max.x),
-                Mathf.Min(min.y, max.y),
-                Mathf.Max(min.x, max.x),
-                Mathf.Max(min.y, max.y)
-            );
-
-            return true;
-        }
         public bool TryMoveByScreenOffset(Vector2 screenOffset)
         {
-            if (_panel == null
-                || mapView == null
-                || !isActiveAndEnabled
-                || IsWindowTransitioning())
-            {
+            if (PC == null || !isActiveAndEnabled || IsWindowTransitioning()) return false;
+            RectTransform panel = PC.ProgramRect.Rect;
+            if (panel.parent is not RectTransform parent) return false;
+            Camera camera = UICamera;
+            Vector2 start = RectTransformUtility.WorldToScreenPoint(camera, panel.position);
+            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, start, camera, out Vector2 from) ||
+                !RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, start + screenOffset, camera, out Vector2 to))
                 return false;
-            }
 
-            RectTransform parentRect = _panel.parent as RectTransform;
-            Canvas canvas = mapView.canvas;
-
-            if (parentRect == null || canvas == null) return false;
-
-            Camera uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-
-            Vector2 currentScreenPosition = RectTransformUtility.WorldToScreenPoint(uiCamera, _panel.position);
-
-            Vector2 targetScreenPosition = currentScreenPosition + screenOffset;
-
-            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(parentRect, currentScreenPosition, uiCamera, out Vector2 currentLocal))
-            {
-                return false;
-            }
-
-            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(parentRect, targetScreenPosition, uiCamera, out Vector2 targetLocal))
-            {
-                return false;
-            }
-
-            _panel.anchoredPosition += targetLocal - currentLocal;
-
-            return true;
-        }
-        public bool TryGetRoadSnapData(int index, out Rect screenRect, out Vector2 center, out bool horizontal)
-        {
-            center = default;
-            horizontal = false;
-
-            if (!TryGetVisibleRoadRect(index, out screenRect)) return false;
-
-            Bounds bounds = _roads[index].WorldBounds;
-
-            center = MapWorldToScreen(bounds.center);
-            horizontal = bounds.size.x >= bounds.size.y;
-
+            panel.anchoredPosition += to - from;
             return true;
         }
 
         internal bool TryGetRoadEnd(int index, Vector2Int direction, out MapRoadEnd end)
         {
             end = default;
-            if (!TryGetVisibleRoadRect(index, out _)) return false;
-            Rect view = GetVisibleArea(mapView.rectTransform.rect.size);
-            if (_mapBounds.size.x > 0f)
-            {
-                view.min = Vector2.Max(view.min, _mapBounds.min);
-                view.max = Vector2.Min(view.max, _mapBounds.max);
-            }
-            if (!_roads[index].TryGetOpening(view, direction, out Rect opening)) return false;
+            if (_viewport == null || !mapView.isActiveAndEnabled || !isActiveAndEnabled ||
+                IsWindowTransitioning() || index < 0 || index >= RoadCount) return false;
+            var road = _worldMap.Loads[index];
+            if (road == null || !road.isActiveAndEnabled || road.AreaCollider == null || !road.AreaCollider.enabled ||
+                !road.TryGetOpening(VisibleMapArea(), direction, out Rect opening)) return false;
+
             Vector2 min = MapWorldToScreen(opening.min);
             Vector2 max = MapWorldToScreen(opening.max);
-            Rect road = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
-            end = new MapRoadEnd(road, road.center, direction.x != 0, direction.x + direction.y);
+            Rect screen = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+            end = new MapRoadEnd(screen, screen.center, direction.x != 0, direction.x + direction.y);
             return true;
         }
 
         internal Vector2 PlayerScreenMargin()
         {
-            if (_activePlayer == null || _worldMap == null || _worldMap.MapCamera == null)
-                return Vector2.zero;
-            Vector2 origin = _worldMap.MapCamera.transform.position;
-            return MapWorldToScreen(origin + _activePlayer.Margin) - MapWorldToScreen(origin);
+            var player = _mapManager?.ActivePlayer;
+            if (player == null || _viewport == null) return Vector2.zero;
+            return MapWorldToScreen(_mapArea.center + player.Margin) - MapWorldToScreen(_mapArea.center);
         }
 
         internal bool TryGetLanding(PlayerWindowBoundsJJW player, Vector2 screen, out Vector2 center)
         {
             center = default;
-            if (_playerBounds != null) return false;
-            RectTransform view = mapView.rectTransform;
-            Canvas canvas = mapView.canvas.rootCanvas;
-            Camera cam = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-            if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(view, screen, cam, out Vector2 local))
+            if (_playerBounds != null || _viewport == null ||
+                !RectTransformUtility.ScreenPointToLocalPointInRectangle(mapView.rectTransform, screen, UICamera, out Vector2 local))
                 return false;
-
-            Rect visible = GetVisibleArea(view.rect.size);
-            center = Rect.NormalizedToPoint(visible, Rect.PointToNormalized(view.rect, local));
-            return player.CanStandAt(center, visible, _mapColliders);
+            center = _mapArea.center + local / uiUnitsPerWorldUnit;
+            Rect visible = VisibleMapArea();
+            visible.min = Vector2.Max(visible.min, _mapArea.min);
+            visible.max = Vector2.Min(visible.max, _mapArea.max);
+            return player.CanStandAt(center, visible, _worldMap.MapColliders);
         }
 
         internal void TransferPlayerTo(FuncMapWindow destination, Vector2 center)
@@ -418,10 +254,8 @@ namespace Members.JJW._01.Code
             _playerBounds = null;
             destination._playerBounds = player;
             player.transform.SetParent(destination._worldMap.transform, true);
-            player.Initialize(destination, destination._mapColliders);
+            player.Initialize(destination);
             player.PlaceAt(center);
-            destination._playerBounds.TrySetVisibleArea(destination.GetVisibleArea(destination.mapView.rectTransform.rect.size));
-            destination.RememberWindowSize();
             if (destination.PC != null)
                 destination.PC.ChangeState(SystemInvoker.ProgramController, ProgramState.Enabled);
         }
