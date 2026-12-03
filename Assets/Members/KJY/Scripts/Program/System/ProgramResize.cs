@@ -1,3 +1,4 @@
+using System;
 using Members.KJY.Scripts.Utils;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -8,14 +9,21 @@ namespace Members.KJY.Scripts.Program.System
     [RequireComponent(typeof(Image))]
     public class ProgramResize : ProgramSystemBase, ICanvasRaycastFilter, IBeginDragHandler, IDragHandler, IEndDragHandler
     {
+
         private const float EdgeWidth = 15f;
-        private Vector2Int _dragDirection;
         private Vector2 _minSize;
         private Vector2 _maxSize;
         private Vector2 _startPointer;
-        private Vector2 _startSize;
         private Vector2 _startPosition;
         private int? _pointerId;
+        private int _lastResizeFrame = -1;
+
+        private Vector2 _dragMaxSize;
+
+        public event Action OnBeginDragEvent;
+        public Vector2Int DragDirection { get; private set; }
+        public Vector2 StartSize { get; private set; }
+        public bool ResizedThisFrame => _lastResizeFrame == Time.frameCount;
 
         public override void Initialize(ProgramController programCon, ProgramData programData)
         {
@@ -59,14 +67,17 @@ namespace Members.KJY.Scripts.Program.System
                 ProgramCon.SystemStateMachine.CurrentProgramState == ProgramState.Minimized)
                 return;
 
-            _dragDirection = GetDirection(eventData.pressPosition, eventData.pressEventCamera);
-            if (_dragDirection == Vector2Int.zero || !TryGetPointer(eventData.pressPosition, eventData, out _startPointer)) return;
-
+            DragDirection = GetDirection(eventData.pressPosition, eventData.pressEventCamera);
+            if (DragDirection == Vector2Int.zero || !TryGetPointer(eventData.pressPosition, eventData, out _startPointer)) return;
             ProgramCon.ChangeState(SystemInvoker.ProgramController, ProgramState.Enabled);
-            _startSize = Rect.Rect.rect.size;
+            StartSize = Rect.Rect.rect.size;
             _startPosition = Rect.Rect.anchoredPosition;
             _pointerId = eventData.pointerId;
+
             ProgramCon.ChangeState(SystemInvoker.ProgramController, ProgramState.Resize);
+
+            _dragMaxSize = _maxSize;
+            OnBeginDragEvent?.Invoke();
         }
 
         public void OnDrag(PointerEventData eventData)
@@ -75,17 +86,19 @@ namespace Members.KJY.Scripts.Program.System
                 !TryGetPointer(eventData.position, eventData, out Vector2 pointer)) return;
 
             Vector2 delta = pointer - _startPointer;
-            Vector2 size = _startSize;
-            if (_dragDirection.x != 0)
-                size.x = Mathf.Clamp(_startSize.x + delta.x * _dragDirection.x, _minSize.x, _maxSize.x);
-            if (_dragDirection.y != 0)
-                size.y = Mathf.Clamp(_startSize.y + delta.y * _dragDirection.y, _minSize.y, _maxSize.y);
+            Vector2 size = StartSize;
+            Vector2 minSize = Vector2.Min(_minSize, _dragMaxSize);
+            if (DragDirection.x != 0)
+                size.x = Mathf.Clamp(StartSize.x + delta.x * DragDirection.x, minSize.x, _dragMaxSize.x);
+            if (DragDirection.y != 0)
+                size.y = Mathf.Clamp(StartSize.y + delta.y * DragDirection.y, minSize.y, _dragMaxSize.y);
 
             Vector2 pivotOffset = Rect.Rect.pivot;
-            if (_dragDirection.x < 0) pivotOffset.x -= 1f;
-            if (_dragDirection.y < 0) pivotOffset.y -= 1f;
+            if (DragDirection.x < 0) pivotOffset.x -= 1f;
+            if (DragDirection.y < 0) pivotOffset.y -= 1f;
             Rect.SetSizeDeltaWithCurrentAnchors(size);
-            Rect.SetAnchoredPos(_startPosition + Vector2.Scale(size - _startSize, pivotOffset));
+            Rect.SetAnchoredPos(_startPosition + Vector2.Scale(size - StartSize, pivotOffset));
+            _lastResizeFrame = Time.frameCount;
         }
 
         public void OnEndDrag(PointerEventData eventData)
@@ -107,6 +120,11 @@ namespace Members.KJY.Scripts.Program.System
             if (!_pointerId.HasValue) return;
             _pointerId = null;
             ExitSystem();
+        }
+
+        public void LimitDragSize(Vector2 limit)
+        {
+            _dragMaxSize = Vector2.Min(_dragMaxSize, limit);
         }
     }
 }

@@ -20,10 +20,10 @@ MonoBehaviour:
   <UseMyPos>k__BackingField: 0
   <SpawnPos>k__BackingField: {x: 0, y: 0}
   <RenderOrder>k__BackingField: 0
-  overrideSize: 0
-  startSize: {x: 400, y: 300}
-  minSize: {x: 400, y: 300}
-  maxSize: {x: 800, y: 500}
+  overrideSize: 1
+  startSize: {x: 325, y: 432}
+  minSize: {x: 325, y: 432}
+  maxSize: {x: 1525.5, y: 1032.25}
   <IsSystemOverride>k__BackingField: 1
   programSystems:
   - <ProgramState>k__BackingField: 4
@@ -52,4 +52,5 @@ MonoBehaviour:
   <FileSize>k__BackingField: 126
   <SizeType>k__BackingField: 0
   <WorldMap>k__BackingField: {fileID: 8787171250651386493, guid: b77dceab883fc8c4c9165a12ddc8daa9, type: 3}
-  <Position>k__BackingField: {x: 0, y: 0}
+  <Position>k__BackingField: {x: 0, y: 1}
+  <UsePivot>k__BackingField: 1
