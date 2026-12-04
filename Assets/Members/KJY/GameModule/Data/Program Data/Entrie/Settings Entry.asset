@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47dbefe46f7f459b9e2a883b09792158, type: 3}
+  m_Name: Settings Entry
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Entry.DefaultEntry
+  <BaseProgram>k__BackingField: 0
+  <ProgramName>k__BackingField: "\uC124\uC815"
+  <AwakeOpen>k__BackingField: 0
+  <InitiallyLocked>k__BackingField: 0
+  <Password>k__BackingField: 
+  <UseMyPos>k__BackingField: 0
+  <SpawnPos>k__BackingField: {x: 0, y: 0}
+  <RenderOrder>k__BackingField: 0
+  overrideSize: 0
+  startSize: {x: 400, y: 300}
+  minSize: {x: 400, y: 300}
+  maxSize: {x: 800, y: 500}
+  <IsSystemOverride>k__BackingField: 0
+  programSystems: []
+  overrideInstanceLimit: 0
+  onlyOneProgram: 0
+  <UseProgramEvent>k__BackingField: 0
+  <Event>k__BackingField: []
+  <MakeDate>k__BackingField: 
+  <FileSize>k__BackingField: 0
+  <SizeType>k__BackingField: 0

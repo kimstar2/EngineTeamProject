@@ -65,6 +65,8 @@ ShaderVariantCollection:
         passType: 0
       - keywords: COLOR_FILTER TRANSITION_CUTOFF
         passType: 0
+      - keywords: COLOR_FILTER TRANSITION_PATTERN
+        passType: 0
       - keywords: DETAIL_MASKING
         passType: 0
       - keywords: DETAIL_MULTIPLY_ADDITIVE

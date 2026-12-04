@@ -5874,6 +5874,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1015468996}
+  - component: {fileID: 1015468997}
   m_Layer: 5
   m_Name: Menu
   m_TagString: Untagged
@@ -5881,6 +5882,21 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1015468997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1015468995}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffdf7bc290d67614cbb5cbc2e80fd040, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Func.DesktopDisplaySettings
+  targetVolume: {fileID: 1004287535}
+  fullscreenToggle: {fileID: 193636735}
+  crtToggle: {fileID: 1508547150}
 --- !u!224 &1015468996
 RectTransform:
   m_ObjectHideFlags: 0
