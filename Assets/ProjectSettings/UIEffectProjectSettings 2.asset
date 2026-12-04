@@ -41,7 +41,37 @@ ShaderVariantCollection:
         passType: 0
       - keywords: COLOR_FILTER EDGE_PLAIN
         passType: 0
+      - keywords: COLOR_FILTER EDGE_SHINY
+        passType: 0
       - keywords: COLOR_FILTER SAMPLING_BLUR_DETAIL
+        passType: 0
+      - keywords: COLOR_FILTER SAMPLING_BLUR_FAST
+        passType: 0
+      - keywords: COLOR_FILTER SAMPLING_BLUR_MEDIUM
+        passType: 0
+      - keywords: COLOR_FILTER SAMPLING_EDGE_ALPHA
+        passType: 0
+      - keywords: COLOR_FILTER SAMPLING_EDGE_ALPHA TARGET_HUE
+        passType: 0
+      - keywords: COLOR_FILTER SAMPLING_EDGE_LUMINANCE
+        passType: 0
+      - keywords: COLOR_FILTER SAMPLING_PIXELATION
+        passType: 0
+      - keywords: COLOR_FILTER SAMPLING_RGB_SHIFT
+        passType: 0
+      - keywords: COLOR_FILTER TARGET_HUE
+        passType: 0
+      - keywords: COLOR_FILTER TONE_SEPIA
+        passType: 0
+      - keywords: COLOR_FILTER TRANSITION_CUTOFF
+        passType: 0
+      - keywords: DETAIL_MASKING
+        passType: 0
+      - keywords: DETAIL_MULTIPLY_ADDITIVE
+        passType: 0
+      - keywords: EDGE_PLAIN
+        passType: 0
+      - keywords: EDGE_SHINY
         passType: 0
       - keywords: SAMPLING_BLUR_DETAIL
         passType: 0
