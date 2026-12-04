@@ -54,10 +54,25 @@ namespace Members.JJW._01.Code
 
         private void Disconnect()
         {
-            foreach (var link in _links)
-                if (link.other != null)
-                    link.other._links.RemoveAll(reverse => reverse.other == this);
-            _links.Clear();
+            for (int i = _links.Count - 1; i >= 0; i--)
+                RemoveLink(i);
+        }
+
+        private void RemoveLink(int index)
+        {
+            var link = _links[index];
+            _links.RemoveAt(index);
+            if (link.other == null) return;
+
+            link.other._links.RemoveAll(reverse => reverse.other == this &&
+                reverse.road == link.otherRoad && reverse.direction == -link.direction && reverse.otherRoad == link.road);
+            NotifyConnection(link.other, false);
+        }
+
+        private void NotifyConnection(MapWindowSnapJJW other, bool connected)
+        {
+            _funcMapWindow.SetConnectedTo(other._funcMapWindow, connected);
+            other._funcMapWindow.SetConnectedTo(_funcMapWindow, connected);
         }
 
         private void LateUpdate()
@@ -66,9 +81,7 @@ namespace Members.JJW._01.Code
             {
                 var link = _links[i];
                 if (TryGetConnectedEnds(link, out _, out _, out _)) continue;
-                if (link.other != null)
-                    link.other._links.RemoveAll(reverse => reverse.other == this);
-                _links.RemoveAt(i);
+                RemoveLink(i);
             }
 
             if (!_dragStarted || _dragger == null || _dragger.IsDragging)
@@ -137,6 +150,7 @@ namespace Members.JJW._01.Code
             {
                 _links.Add((myRoad, myDirection, partner, theirRoad));
                 partner._links.Add((theirRoad, -myDirection, this, myRoad));
+                NotifyConnection(partner, true);
             }
         }
 

@@ -12,12 +12,14 @@ namespace Members.JJW._01.Code
         private ParticleSystem _rain;
         private ParticleSystemRenderer _renderer;
         private Vector2 _viewportSize;
+        private float _prefabStartLifetime;
 
         private void Awake()
         {
             _mapCamera = GetComponentInParent<Camera>();
             _rain = GetComponent<ParticleSystem>();
             _renderer = GetComponent<ParticleSystemRenderer>();
+            _prefabStartLifetime = _rain.main.startLifetime.constant;
         }
 
         private void LateUpdate()
@@ -40,11 +42,15 @@ namespace Members.JJW._01.Code
             float horizontalTravel = velocity.x.constant * travelTime;
 
             var shape = _rain.shape;
-            shape.position = new Vector3(-horizontalTravel * 0.5f, height * 0.5f + margin, 0f);
+            Vector3 cameraCenter = transform.InverseTransformPoint(_mapCamera.transform.position);
+            shape.position = new Vector3(
+                cameraCenter.x - horizontalTravel * 0.5f,
+                cameraCenter.y + height * 0.5f + margin,
+                0f);
             shape.scale = new Vector3(viewportSize.x + Mathf.Abs(horizontalTravel) + margin * 2f, 0.1f, 0.01f);
 
             var main = _rain.main;
-            main.startLifetime = travelTime;
+            main.startLifetime = Mathf.Max(_prefabStartLifetime, travelTime);
 
             var emission = _rain.emission;
             emission.rateOverTime = shape.scale.x * dropsPerUnit;

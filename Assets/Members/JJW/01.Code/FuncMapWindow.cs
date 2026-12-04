@@ -21,6 +21,7 @@ namespace Members.JJW._01.Code
 
         private static int _nextMapIndex;
         private WorldMap _worldMap;
+        private MapEntry _entry;
         private IMapManager _mapManager;
         private PlayerWindowBoundsJJW _playerBounds;
         private RectTransform _viewport;
@@ -59,6 +60,7 @@ namespace Members.JJW._01.Code
         public void MakeWorldMap(MapEntry entry, ProgramController pc)
         {
             OnMapCulled(true);
+            _entry = entry;
             _viewport = null;
             PC = pc;
             _mapManager = ServiceLocator.GetService<IMapManager>();
@@ -263,6 +265,12 @@ namespace Members.JJW._01.Code
         public void StateEnable()
         {
             PC.ChangeState(SystemInvoker.ProgramController, ProgramState.Enabled);
+        }
+
+        internal void SetConnectedTo(FuncMapWindow other, bool connected)
+        {
+            if (_worldMap != null && _worldMap.TryGetComponent(out RainWellJJW well))
+                well.SetRainConnection(other._entry, connected);
         }
     }
 }
