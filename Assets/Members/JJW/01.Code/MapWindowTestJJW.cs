@@ -1,24 +1,23 @@
-using Members.KJY.Scripts.Core.Services;
-using Members.KJY.Scripts.Program;
 using Members.KJY.Scripts.Program.Entry;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using DesktopApplication = Members.KJY.Scripts.Program.ApplicationSystem.Application;
 
 namespace Members.JJW._01.Code
 {
     public class MapWindowTestJJW : MonoBehaviour
     {
-        [SerializeField] private ProgramManager programManager;
-        [SerializeField] private ProgramInfoSO secondMapData;
+        [SerializeField] private Transform desktop;
         [SerializeField] private MapEntry rainMapEntry;
 
         private void Update()
         {
-            if (programManager == null || secondMapData == null || rainMapEntry == null)
-                return;
+            if (Keyboard.current?.nKey.wasPressedThisFrame != true) return;
+            if (desktop == null || rainMapEntry == null) return;
 
-            if (Keyboard.current?.nKey.wasPressedThisFrame == true)
-                programManager.MakeChain(secondMapData, rainMapEntry);
+            var icon = desktop.Find(rainMapEntry.name);
+            if (icon != null && icon.TryGetComponent(out DesktopApplication application))
+                application.Opener.OpenProgram();
         }
     }
 }

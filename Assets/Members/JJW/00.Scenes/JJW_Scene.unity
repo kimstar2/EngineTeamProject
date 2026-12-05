@@ -355,20 +355,12 @@ PrefabInstance:
       objectReference: {fileID: 1533444598}
     - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: defaultEntryList.Array.size
-      value: 5
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: 'defaultEntryList.Array.data[2]'
       value: 
       objectReference: {fileID: 11400000, guid: 40d4b885d0524386a63aa8e1b1b6b75e, type: 2}
-    - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
-      propertyPath: 'defaultEntryList.Array.data[3]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 20ac598c6ceef6642b5051205b76b331, type: 2}
-    - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
-      propertyPath: 'defaultEntryList.Array.data[4]'
-      value: 
-      objectReference: {fileID: 11400000, guid: 2d1632b1a4de4c1d96169dbf79936c82, type: 2}
     - target: {fileID: 5843589153176843334, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: m_Name
       value: ==== [ Game System ] ====
@@ -787,6 +779,7 @@ GameObject:
   - component: {fileID: 1533444604}
   - component: {fileID: 1533444603}
   - component: {fileID: 1533444606}
+  - component: {fileID: 1533444618}
   m_Layer: 5
   m_Name: Desktop
   m_TagString: Untagged
@@ -947,6 +940,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.JJW._01.Code.MailDesktopIcon
   mail: {fileID: 11400000, guid: cd3d4280cc137524bb4347a31c909024, type: 2}
   mailEntry: {fileID: 11400000, guid: 40d4b885d0524386a63aa8e1b1b6b75e, type: 2}
+--- !u!114 &1533444618
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1533444597}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc386a488a7d49e396ce13c9c01c5248, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.JJW._01.Code.DesktopMapWindowsJJW
+  placeAfter: {fileID: 11400000, guid: 40d4b885d0524386a63aa8e1b1b6b75e, type: 2}
+  maps:
+  - {fileID: 11400000, guid: 20ac598c6ceef6642b5051205b76b331, type: 2}
+  - {fileID: 11400000, guid: 2d1632b1a4de4c1d96169dbf79936c82, type: 2}
 --- !u!1 &1835729552
 GameObject:
   m_ObjectHideFlags: 0
@@ -976,8 +985,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32359ff4425fec646856e634e2390163, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.JJW._01.Code.MapWindowTestJJW
-  programManager: {fileID: 406116374}
-  secondMapData: {fileID: 11400000, guid: 357ebcdbd8781e148bff6a7f19e95476, type: 2}
+  desktop: {fileID: 1533444598}
   rainMapEntry: {fileID: 11400000, guid: 20ac598c6ceef6642b5051205b76b331, type: 2}
 --- !u!4 &1835729554
 Transform:

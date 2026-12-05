@@ -9,11 +9,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 052501a685e148e3a636b0603383f2d8, type: 3}
+  m_Script: {fileID: 11500000, guid: 1f2eb39463794af9b33ea3160fa12df2, type: 3}
   m_Name: WellMap Entry
-  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Entry.MapEntry
+  m_EditorClassIdentifier: Assembly-CSharp::Members.JJW._01.Code.MapWindowEntryJJW
   <BaseProgram>k__BackingField: 8
-  <ProgramName>k__BackingField: Well Map
+  <ProgramName>k__BackingField: 
   <AwakeOpen>k__BackingField: 0
   <InitiallyLocked>k__BackingField: 0
   <Password>k__BackingField: 
@@ -26,7 +26,7 @@ MonoBehaviour:
   maxSize: {x: 800, y: 500}
   <IsSystemOverride>k__BackingField: 0
   programSystems: []
-  overrideInstanceLimit: 1
+  overrideInstanceLimit: 0
   onlyOneProgram: 1
   <UseProgramEvent>k__BackingField: 0
   <Event>k__BackingField: []
@@ -35,3 +35,4 @@ MonoBehaviour:
   <SizeType>k__BackingField: 0
   <WorldMap>k__BackingField: {fileID: 8787171250651386493, guid: 687bf74867bd0e644bdca69e3f2b295d, type: 3}
   <Position>k__BackingField: {x: 0, y: 0}
+  <WindowSettings>k__BackingField: {fileID: 11400000, guid: 0f9fbf556cf34131b8ba74b38e23cd09, type: 2}

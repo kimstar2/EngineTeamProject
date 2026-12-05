@@ -3262,24 +3262,6 @@ Transform:
   - {fileID: 6627123795960444208}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7704612903472605108
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5162343475033198944}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b8de06bcc2fc40e4a75f3788a67bd457, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Members.JJW._01.Code.RainWellJJW
-  rainMap: {fileID: 11400000, guid: 20ac598c6ceef6642b5051205b76b331, type: 2}
-  well: {fileID: 7041220646709167858}
-  waterStages:
-  - {fileID: 771677553877796345, guid: e8d722bea59fc794ab2ed6a05a0d5303, type: 3}
-  - {fileID: -6169392599716524168, guid: e8d722bea59fc794ab2ed6a05a0d5303, type: 3}
-  - {fileID: -7579701708858039559, guid: e8d722bea59fc794ab2ed6a05a0d5303, type: 3}
 --- !u!114 &8787171250651386493
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3302,6 +3284,24 @@ MonoBehaviour:
   - {fileID: 3810580573362973945}
   <BackGround>k__BackingField: {fileID: 7803588555110224972}
   <MaxSizeBackGround>k__BackingField: {fileID: 0}
+--- !u!114 &7704612903472605108
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5162343475033198944}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8de06bcc2fc40e4a75f3788a67bd457, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.JJW._01.Code.RainWellJJW
+  rainMap: {fileID: 11400000, guid: 20ac598c6ceef6642b5051205b76b331, type: 2}
+  well: {fileID: 7041220646709167858}
+  waterStages:
+  - {fileID: 771677553877796345, guid: e8d722bea59fc794ab2ed6a05a0d5303, type: 3}
+  - {fileID: -6169392599716524168, guid: e8d722bea59fc794ab2ed6a05a0d5303, type: 3}
+  - {fileID: -7579701708858039559, guid: e8d722bea59fc794ab2ed6a05a0d5303, type: 3}
 --- !u!1 &5225959596993924827
 GameObject:
   m_ObjectHideFlags: 0
@@ -5839,6 +5839,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6627123795960444208}
   - component: {fileID: 7041220646709167858}
+  - component: {fileID: 8734027327293626771}
   m_Layer: 0
   m_Name: Well_Empty_Stone_0
   m_TagString: Untagged
@@ -5921,6 +5922,43 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!70 &8734027327293626771
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7619697792461294416}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.0033600335, y: -0.0000002976227}
+  m_Size: {x: 0.8904629, y: 0.72290516}
+  m_Direction: 1
 --- !u!1 &8088839248420403312
 GameObject:
   m_ObjectHideFlags: 0
