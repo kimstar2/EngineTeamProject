@@ -96,6 +96,7 @@ namespace Members.KJY.Scripts.Program
             }
             foreach (ProgramFunc func in programInfo.FuncPrefabs)
                 MakeFunc(func,entry,programInfo);
+            CreateUVLensTargets(entry);
             ProgramControllerBarDataBinder.SetData(programInfo,entry);
             ProgramDataBinder.SetData(programInfo);
             
@@ -140,6 +141,19 @@ namespace Members.KJY.Scripts.Program
             ProgramCaster.CastAndSetData(f, entry, this);
             f.Init();
             _funcList.Add(f);
+        }
+
+        private void CreateUVLensTargets(ProgramEntry entry)
+        {
+            if (entry.UVLensTargets == null || entry.UVLensTargets.Count == 0) return;
+
+            ProgramFunc host = _funcList.Find(func => func.UVLensTargetParent != null);
+            Transform parent = host != null ? host.UVLensTargetParent : FuncParent;
+            foreach (UVLensTarget target in entry.UVLensTargets)
+            {
+                if (target != null)
+                    Instantiate(target, parent, false);
+            }
         }
         
         #endregion

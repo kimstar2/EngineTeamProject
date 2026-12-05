@@ -52,6 +52,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 587a4b044c0c01d4e891728921a74944, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.JJW._01.Code.MapWindowFunc
+  <UVLensTargetParent>k__BackingField: {fileID: 0}
   mapView: {fileID: 6440092381569227734}
   uiUnitsPerWorldUnit: 75
 --- !u!114 &-4102131302059560098

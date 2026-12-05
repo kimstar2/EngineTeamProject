@@ -21,9 +21,26 @@ MonoBehaviour:
     m_OptionalShaders:
     - key: Hidden/UI/Default (SoftMaskable)
       value: Hidden/UI/Default (UIEffect)
+    - key: Hidden/TextMeshPro/Bitmap (SoftMaskable)
+      value: Hidden/TextMeshPro/Bitmap (UIEffect)
+    - key: Hidden/TextMeshPro/Distance Field (SoftMaskable)
+      value: Hidden/TextMeshPro/Distance Field (UIEffect)
+    - key: Hidden/TextMeshPro/Distance Field Overlay (SoftMaskable)
+      value: Hidden/TextMeshPro/Distance Field Overlay (UIEffect)
+    - key: Hidden/TextMeshPro/Distance Field SSD (SoftMaskable)
+      value: Hidden/TextMeshPro/Distance Field SSD (UIEffect)
+    - key: Hidden/TextMeshPro/Mobile/Bitmap (SoftMaskable)
+      value: Hidden/TextMeshPro/Mobile/Bitmap (UIEffect)
+    - key: Hidden/TextMeshPro/Mobile/Distance Field (SoftMaskable)
+      value: Hidden/TextMeshPro/Mobile/Distance Field (UIEffect)
+    - key: Hidden/TextMeshPro/Mobile/Distance Field Overlay (SoftMaskable)
+      value: Hidden/TextMeshPro/Mobile/Distance Field Overlay (UIEffect)
+    - key: Hidden/TextMeshPro/Mobile/Distance Field SSD (SoftMaskable)
+      value: Hidden/TextMeshPro/Mobile/Distance Field SSD (UIEffect)
     m_Asset: {fileID: 70253115009295479}
     m_RegisteredShaders:
     - {fileID: 4800000, guid: 96246b1ead49a4c5a996fd477bc5a117, type: 3}
+    - {fileID: 4800000, guid: d1cb940e3804b4adcaf9b22083fadfad, type: 3}
     m_ErrorOnUnregisteredVariant: 0
     m_UnregisteredVariants: []
 --- !u!200 &70253115009295479
@@ -65,6 +82,8 @@ ShaderVariantCollection:
         passType: 0
       - keywords: COLOR_FILTER TRANSITION_CUTOFF
         passType: 0
+      - keywords: COLOR_FILTER TRANSITION_DISSOLVE
+        passType: 0
       - keywords: COLOR_FILTER TRANSITION_PATTERN
         passType: 0
       - keywords: DETAIL_MASKING
@@ -91,6 +110,8 @@ ShaderVariantCollection:
         passType: 0
       - keywords: SAMPLING_RGB_SHIFT
         passType: 0
+      - keywords: TONE_GRAYSCALE
+        passType: 0
       - keywords: TRANSITION_BLAZE
         passType: 0
       - keywords: TRANSITION_BURN
@@ -100,6 +121,39 @@ ShaderVariantCollection:
       - keywords: TRANSITION_DISSOLVE
         passType: 0
       - keywords: TRANSITION_FADE
+        passType: 0
+      - keywords: TRANSITION_PATTERN
+        passType: 0
+  - first: {fileID: 4800000, guid: d1cb940e3804b4adcaf9b22083fadfad, type: 3}
+    second:
+      variants:
+      - keywords: COLOR_FILTER SAMPLING_BLUR_DETAIL
+        passType: 0
+      - keywords: DETAIL_MASKING
+        passType: 0
+      - keywords: EDGE_PLAIN
+        passType: 0
+      - keywords: EDGE_PLAIN SAMPLING_BLUR_DETAIL
+        passType: 0
+      - keywords: GRADATION_COLOR2 SAMPLING_BLUR_DETAIL
+        passType: 0
+      - keywords: SAMPLING_BLUR_DETAIL
+        passType: 0
+      - keywords: SAMPLING_BLUR_DETAIL TONE_GRAYSCALE
+        passType: 0
+      - keywords: SAMPLING_BLUR_DETAIL TONE_NEGATIVE
+        passType: 0
+      - keywords: SAMPLING_BLUR_DETAIL TONE_RETRO
+        passType: 0
+      - keywords: SAMPLING_BLUR_FAST
+        passType: 0
+      - keywords: SAMPLING_BLUR_MEDIUM
+        passType: 0
+      - keywords: SAMPLING_EDGE_ALPHA
+        passType: 0
+      - keywords: SAMPLING_EDGE_LUMINANCE
+        passType: 0
+      - keywords: SAMPLING_PIXELATION
         passType: 0
       - keywords: TRANSITION_PATTERN
         passType: 0

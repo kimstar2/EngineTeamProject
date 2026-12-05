@@ -10,17 +10,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3ee3be0c3d5f4b458b1619de804e5e06, type: 3}
-  m_Name: ColorLensInfo
+  m_Name: UV Lens Info
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.ProgramInfoSO
   <FuncPrefabs>k__BackingField:
   - {fileID: 6567904635323403538, guid: 31ef55853f17b0a489530315c5bc74f3, type: 3}
-  <ProgramIcon>k__BackingField: {fileID: 5464981291874273224, guid: d6f7c574b8257bd4fb27057993cf63c8, type: 3}
+  <ProgramIcon>k__BackingField: {fileID: -8923180511023904003, guid: e53c85cf4557a4d4e89d30d81b2309da, type: 3}
   <IconColor>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
   <ProgramConBar>k__BackingField: {fileID: 7482667652216324306, guid: 87b160a867b9a6d4d9908c454766d7b5, type: 3}
   <ProgramConBarColor>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
   <ProgramConBarBg>k__BackingField: {fileID: 7482667652216324306, guid: 87b160a867b9a6d4d9908c454766d7b5, type: 3}
   <BarBgColor>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
-  <ProgramName>k__BackingField: FuncColorLens
+  <ProgramName>k__BackingField: UV Lens
   <ProgramConBarNameColor>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
   <ProgramBarNameColor>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
   <ProgramConBg>k__BackingField: {fileID: 0}

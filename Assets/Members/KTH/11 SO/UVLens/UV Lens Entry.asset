@@ -9,29 +9,27 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 052501a685e148e3a636b0603383f2d8, type: 3}
-  m_Name: WellMap Entry
-  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Entry.MapEntry
-  <BaseProgram>k__BackingField: 8
-  <ProgramName>k__BackingField: Well Map
+  m_Script: {fileID: 11500000, guid: 47dbefe46f7f459b9e2a883b09792158, type: 3}
+  m_Name: UV Lens Entry
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Entry.DefaultEntry
+  <BaseProgram>k__BackingField: 12
+  <ProgramName>k__BackingField: UV Lens
   <AwakeOpen>k__BackingField: 0
   <InitiallyLocked>k__BackingField: 0
   <Password>k__BackingField: 
   <UseMyPos>k__BackingField: 0
   <SpawnPos>k__BackingField: {x: 0, y: 0}
-  <RenderOrder>k__BackingField: 0
+  <RenderOrder>k__BackingField: 1
   overrideSize: 0
   startSize: {x: 400, y: 300}
   minSize: {x: 400, y: 300}
   maxSize: {x: 800, y: 500}
   <IsSystemOverride>k__BackingField: 0
   programSystems: []
-  overrideInstanceLimit: 1
-  onlyOneProgram: 1
+  overrideInstanceLimit: 0
+  onlyOneProgram: 0
   <UseProgramEvent>k__BackingField: 0
   <Event>k__BackingField: []
   <MakeDate>k__BackingField: 
   <FileSize>k__BackingField: 0
   <SizeType>k__BackingField: 0
-  <WorldMap>k__BackingField: {fileID: 8787171250651386493, guid: 687bf74867bd0e644bdca69e3f2b295d, type: 3}
-  <Position>k__BackingField: {x: 0, y: 0}

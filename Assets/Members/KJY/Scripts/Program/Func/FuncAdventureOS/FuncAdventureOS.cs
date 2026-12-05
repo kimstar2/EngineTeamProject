@@ -22,8 +22,9 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS
         [SerializeField] private List<ProgramSystems> overrideSystems;
         private IMessageRaiser _messageRaiser;
         private ProgramSystemBase _closeToken;
+        private bool _gameStarted;
 
-        public override bool CanClose => _messageRaiser.TutorialCompleted;
+        public override bool CanClose => _messageRaiser.TutorialCompleted || !_gameStarted;
 
         public override void Init()
         {
@@ -53,12 +54,12 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS
         
         private void OnDestroy()
         {
-
             start.OnEndFade -= HandleEndFade;
         }
 
         private void HandleEndFade()
         {
+            _gameStarted = true;
             _messageRaiser.PlayerRaise(startMessage, new Vector2(-950f,-320f), overrideSystems);
         }
     }

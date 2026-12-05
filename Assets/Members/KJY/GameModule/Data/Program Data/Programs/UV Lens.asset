@@ -10,24 +10,24 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3ee3be0c3d5f4b458b1619de804e5e06, type: 3}
-  m_Name: Safe
-  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.ProgramInfoSO
+  m_Name: UV Lens
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.TaskBar.ProgramBarDataSO
   <FuncPrefabs>k__BackingField:
-  - {fileID: 8101000480233136382, guid: cfe9ba51e86a881428e187aac0b5d03f, type: 3}
-  <ProgramIcon>k__BackingField: {fileID: -8634857526398391097, guid: 15e61d379757c3542960102b1f45cfb0, type: 3}
+  - {fileID: 6567904635323403538, guid: 31ef55853f17b0a489530315c5bc74f3, type: 3}
+  <ProgramIcon>k__BackingField: {fileID: -5147105499046149902, guid: fe296541efa406548a03d1ef43b98cf0, type: 3}
   <IconColor>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
-  <ProgramConBar>k__BackingField: {fileID: 7482667652216324306, guid: 87b160a867b9a6d4d9908c454766d7b5, type: 3}
-  <ProgramConBarColor>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
-  <ProgramConBarBg>k__BackingField: {fileID: 7482667652216324306, guid: 87b160a867b9a6d4d9908c454766d7b5, type: 3}
-  <BarBgColor>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
-  <ProgramName>k__BackingField: Safe
+  <ProgramConBar>k__BackingField: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  <ProgramConBarColor>k__BackingField: {r: 0.78431374, g: 0.29411766, b: 0.61409044, a: 1}
+  <ProgramConBarBg>k__BackingField: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  <BarBgColor>k__BackingField: {r: 0.72156864, g: 0.70980394, b: 0.72156864, a: 1}
+  <ProgramName>k__BackingField: UV Lens
   <ProgramConBarNameColor>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
-  <ProgramBarNameColor>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+  <ProgramBarNameColor>k__BackingField: {r: 0, g: 0, b: 0, a: 1}
   <ProgramConBg>k__BackingField: {fileID: 0}
-  <ProgramConBgColor>k__BackingField: {r: 1, g: 1, b: 1, a: 0.11764706}
+  <ProgramConBgColor>k__BackingField: {r: 0.72156864, g: 0.70980394, b: 0.72156864, a: 0}
   <OnlyOneProgram>k__BackingField: 1
   <StartPosition>k__BackingField: {x: 0, y: 0}
-  <StartSize>k__BackingField: {x: 600, y: 400}
+  <StartSize>k__BackingField: {x: 500, y: 300}
   <ProgramSystems>k__BackingField:
   - <ProgramState>k__BackingField: 0
     <System>k__BackingField: {fileID: 11400000, guid: 2460307c6cee2c648b8d47deeef6de5d, type: 2}
@@ -44,5 +44,5 @@ MonoBehaviour:
   - <ProgramState>k__BackingField: 4
     <System>k__BackingField: {fileID: 11400000, guid: 8ab3441a4ceba9e418d872415888242d, type: 2}
     <HideButton>k__BackingField: 0
-  <MinSize>k__BackingField: {x: 400, y: 300}
-  <MaxSize>k__BackingField: {x: 800, y: 500}
+  <MinSize>k__BackingField: {x: 0, y: 0}
+  <MaxSize>k__BackingField: {x: 0, y: 0}

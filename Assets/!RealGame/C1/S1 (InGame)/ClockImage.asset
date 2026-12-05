@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ClockImage
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Entry.ImageEntry
   <BaseProgram>k__BackingField: 10
-  <ProgramName>k__BackingField: MacDonald_Duck
+  <ProgramName>k__BackingField: Clock
   <AwakeOpen>k__BackingField: 0
   <InitiallyLocked>k__BackingField: 0
   <Password>k__BackingField: 
@@ -33,6 +33,8 @@ MonoBehaviour:
   <MakeDate>k__BackingField: 
   <FileSize>k__BackingField: 60
   <SizeType>k__BackingField: 0
+  <UVLensTargets>k__BackingField:
+  - {fileID: 4327471774999043084, guid: 5285d4d75ea72ab4cbd46890caf660b1, type: 3}
   <SpriteImage>k__BackingField: {fileID: 4214149858688995037, guid: 589b85212bbe7fc49a599f5014a3abf3, type: 3}
   <ImageType>k__BackingField: 0
   <PreserveAspect>k__BackingField: 0

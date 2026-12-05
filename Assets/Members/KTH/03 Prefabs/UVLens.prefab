@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5873603582832274662}
   - component: {fileID: 938537881221160945}
   m_Layer: 5
-  m_Name: ColorLen
+  m_Name: UVLens
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -35,8 +35,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 335, y: 65}
-  m_SizeDelta: {x: 201.203, y: 189.7518}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4449093891232435040
 CanvasRenderer:
@@ -58,15 +58,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 0.04568636, g: 0.11434179, b: 0.9685534, a: 0.1764706}
-  m_RaycastTarget: 1
+  m_Material: {fileID: 2100000, guid: a2babbe2977746f1b888468cfada2684, type: 2}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -87,4 +87,4 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 27b5d0919b23fb643aee32879a724eaf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ColorLens
+  m_EditorClassIdentifier: Assembly-CSharp::UVLens
