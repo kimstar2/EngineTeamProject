@@ -503,55 +503,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &2563682233127064177
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3271578654040976248}
-  - component: {fileID: 3293572562182297623}
-  m_Layer: 5
-  m_Name: StartFeedback
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &3271578654040976248
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2563682233127064177}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 5414833396233735462}
-  m_Father: {fileID: 575967623571024477}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &3293572562182297623
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2563682233127064177}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: da6403b95883480282530f05d53cb00d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: FeedbackSystem_assembly::_TevLib.FeedbackSystem.FeedbackPlayer
 --- !u!1 &2640524414797643051
 GameObject:
   m_ObjectHideFlags: 0
@@ -1465,56 +1416,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!1 &4156901997918585980
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5414833396233735462}
-  - component: {fileID: 8710754770016663540}
-  m_Layer: 5
-  m_Name: SoundFeedback
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &5414833396233735462
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4156901997918585980}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 3271578654040976248}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &8710754770016663540
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4156901997918585980}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d466cd423704c828ed4e50dac5bf1c7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: FeedbackSystem_assembly::_TevLib.FeedbackSystem.Feedbacks.SoundFeedback
-  soundClip: {fileID: 11400000, guid: 34d32cb848dd4184fa9313396cb927c6, type: 2}
-  channel: 0
 --- !u!1 &4647499938479528432
 GameObject:
   m_ObjectHideFlags: 0
@@ -2346,7 +2247,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 982734245008350666}
-  - {fileID: 3271578654040976248}
   - {fileID: 3148308286776272331}
   m_Father: {fileID: 1885027170111881256}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2407,9 +2307,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 3293572562182297623}
-        m_TargetAssemblyTypeName: _TevLib.FeedbackSystem.FeedbackPlayer, FeedbackSystem_assembly
-        m_MethodName: PlayAllFeedback
+      - m_Target: {fileID: 4687302086139944742}
+        m_TargetAssemblyTypeName: Members.KJY.Scripts.Program.Func.FuncAdventureOS.FuncAdventureOS,
+          Assembly-CSharp
+        m_MethodName: BeginMapMusic
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2904,7 +2805,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d466cd423704c828ed4e50dac5bf1c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: FeedbackSystem_assembly::_TevLib.FeedbackSystem.Feedbacks.SoundFeedback
-  soundClip: {fileID: 11400000, guid: b11c2e28b439b0a48828f0fb843293e4, type: 2}
+  soundClip: {fileID: 11400000, guid: 34d32cb848dd4184fa9313396cb927c6, type: 2}
   channel: 0
 --- !u!1 &8829288979644639640
 GameObject:

@@ -259,6 +259,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ba9dd95ecde436bb297883b30884890, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Core.Services.MapManager
+  backgroundMusic: {fileID: 11400000, guid: 34d32cb848dd4184fa9313396cb927c6, type: 2}
+  rainLoop: {fileID: 11400000, guid: 9a0df6cb9f494f5d82d22fadc6bb6b95, type: 2}
 --- !u!1 &1704304029210197666
 GameObject:
   m_ObjectHideFlags: 0
@@ -646,6 +648,10 @@ MonoBehaviour:
   eventChannel: {fileID: 11400000, guid: c4432efd6894104428ddf234aa4d80e8, type: 2}
   playerData: {fileID: 9100000, guid: 1d85d07e39c00084f93856082e8ce9f0, type: 2}
   playerSoundClips: {fileID: 11400000, guid: a0197223cffee224a9dd1e6a289e4846, type: 2}
+  tutorialHandoff:
+  - {fileID: 11400000, guid: a871b925817c3e64987dbaf584a2a362, type: 2}
+  - {fileID: 11400000, guid: acf814dc7d0bcb040bdd76af54203599, type: 2}
+  - {fileID: 11400000, guid: 11f05f0cc754bfd40845d6b6ace168ce, type: 2}
 --- !u!114 &2538261810495334158
 MonoBehaviour:
   m_ObjectHideFlags: 0

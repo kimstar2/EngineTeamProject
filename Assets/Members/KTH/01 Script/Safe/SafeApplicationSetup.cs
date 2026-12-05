@@ -10,6 +10,7 @@ public class SafeApplicationSetup : MonoBehaviour
 {
     [Header("Safe")]
     [SerializeField] private ProgramInfoSO safeInfo;
+    [SerializeField] private string dialCode;
 
     [Header("Safe Image")]
     [SerializeField] private SpriteRenderer safeRenderer;
@@ -27,7 +28,7 @@ public class SafeApplicationSetup : MonoBehaviour
         _applicationOpener = GetComponent<ApplicationOpener>();
 
         _safeEntry = ScriptableObject.CreateInstance<SafeEntry>();
-        _safeEntry.Init(ProgramRenderOrder.BackProgramTask);
+        _safeEntry.Init(ProgramRenderOrder.BackProgramTask, dialCode);
         _safeEntry.OnPasswordSuccess += OpenSafe;
 
         _applicationOpener.Init(safeInfo, _safeEntry);

@@ -102,7 +102,7 @@ AudioMixerController:
   - guid: c0800df32b4c923459d61c2997ffb9f3
     name: FadeDB
   - guid: 97eac7bbd2dcf2e499d06f8a6e3b2a24
-    name: FadeDB
+    name: FadeSfxDB
   - guid: 1c5de7d2b7cfcb146a11027a11b30299
     name: Master
   - guid: 5e922bb4afa4a4442af0bf768048898d

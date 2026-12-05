@@ -37,9 +37,15 @@ namespace Members.KJY.Scripts.Program.TaskBar
             IsToggled = !IsToggled;
 
             if (IsToggled)
+            {
                 ApplicationStart.Open(StartBarEntry != null ? StartBarEntry.GetStartSize(StartInfo) : StartInfo.StartSize);
+                OnEnter?.Invoke();
+            }
             else
+            {
                 ApplicationStart.Close();
+                OnExit?.Invoke();
+            }
         }
     }
 }

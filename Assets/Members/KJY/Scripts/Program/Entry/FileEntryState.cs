@@ -10,7 +10,7 @@ namespace Members.KJY.Scripts.Program.Entry
         public static FileEntryState Current { get; private set; } = new();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void StartSession() => Current = new FileEntryState();
+        public static void StartSession() => Current = new FileEntryState();
 
         private readonly HashSet<ProgramEntry> _unlocked = new();
         private readonly Dictionary<FileEntry, List<ProgramEntry>> _contents = new();

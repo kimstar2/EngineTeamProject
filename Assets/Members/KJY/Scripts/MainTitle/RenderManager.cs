@@ -1,8 +1,8 @@
 ﻿using Cysharp.Threading.Tasks;
 using DG.Tweening;
+using Members.KJY.Scripts.Program.Entry;
 using Members.KJY.Scripts.Utils.TweenUtils;
 using NaughtyAttributes;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -11,6 +11,7 @@ namespace Members.KJY.Scripts.MainTitle
 {
     public class RenderManager : MonoBehaviour
     {
+        public const string TitleScene = "GameMainScene";
         [SerializeField] private Camera fadeCamera;
         [SerializeField] private RawImage fadeImage;
         
@@ -20,6 +21,7 @@ namespace Members.KJY.Scripts.MainTitle
         [SerializeField] private TweenMotion tweenMotion;
         private Sequence _fadeSeq;
         private RenderTexture _fadeTexture;
+        private bool _returning;
 
         public static RenderManager Inst;
         
@@ -27,14 +29,15 @@ namespace Members.KJY.Scripts.MainTitle
         {
             if (Inst == null)
                 Inst = this;
-            else
+            else if (Inst != this)
                 Destroy(gameObject);
         }
         
         public void OnStartGame()
         {
-            if (_fadeTexture != null) return;
+            if (_returning || _fadeTexture != null) return;
 
+            FileEntryState.StartSession();
             ApplyTexture();
             canvasGroup.blocksRaycasts = true;
             
@@ -66,6 +69,28 @@ namespace Members.KJY.Scripts.MainTitle
         {
             canvasGroup.blocksRaycasts = false;
             ReleaseFadeTexture();
+            fadeImage.color = Color.white;
+            _returning = false;
+        }
+
+        public void OnReturnToTitle()
+        {
+            if (_returning) return;
+            _returning = true;
+            _fadeSeq?.Kill();
+            ReleaseFadeTexture();
+            fadeImage.color = Color.black;
+            canvasGroup.blocksRaycasts = true;
+            _fadeSeq = DOTween.Sequence().SetUpdate(true);
+            _fadeSeq.Append(canvasGroup.DOFade(1f, tweenMotion.duration).SetEase(tweenMotion.ease));
+            _fadeSeq.OnComplete(() => LoadTitle().Forget());
+        }
+
+        private async UniTask LoadTitle()
+        {
+            await SceneManager.LoadSceneAsync(TitleScene);
+            Time.timeScale = 1f;
+            InGameScene();
         }
 
         private void ReleaseFadeTexture()
@@ -94,6 +119,7 @@ namespace Members.KJY.Scripts.MainTitle
 
         public void OnQuitGame()
         {
+            if (_returning || _fadeTexture != null) return;
             canvasGroup.blocksRaycasts = true;
             ApplyTexture();
             _fadeSeq = DOTween.Sequence();

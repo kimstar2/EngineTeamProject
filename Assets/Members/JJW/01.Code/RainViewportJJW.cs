@@ -1,3 +1,5 @@
+using _TevLib.ServiceLocatorSystem;
+using Members.KJY.Scripts.Core.Services;
 using UnityEngine;
 
 namespace Members.JJW._01.Code
@@ -13,6 +15,8 @@ namespace Members.JJW._01.Code
         private ParticleSystemRenderer _renderer;
         private Vector2 _viewportSize;
         private float _prefabStartLifetime;
+        private IMapManager _mapManager;
+        private bool _audible;
 
         private void Awake()
         {
@@ -25,6 +29,7 @@ namespace Members.JJW._01.Code
         private void LateUpdate()
         {
             bool hasMapView = _mapCamera != null && _mapCamera.enabled && _mapCamera.targetTexture != null;
+            SetAudible(hasMapView);
             _renderer.forceRenderingOff = !hasMapView;
             if (!hasMapView)
                 return;
@@ -57,6 +62,17 @@ namespace Members.JJW._01.Code
 
             if (firstView)
                 _rain.Play();
+        }
+
+        private void OnDisable() => SetAudible(false);
+
+        private void SetAudible(bool audible)
+        {
+            if (_audible == audible) return;
+            _mapManager ??= ServiceLocator.GetService<IMapManager>();
+            if (_mapManager is not Object manager || !manager) return;
+            _audible = audible;
+            _mapManager.SetRainWindowVisible(audible);
         }
     }
 }

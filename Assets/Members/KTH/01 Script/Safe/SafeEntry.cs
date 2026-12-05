@@ -8,15 +8,19 @@ namespace Members.KJY.Scripts.Program.Entry
         public event Action OnPasswordSuccess;
         public event Action OnClose;
         public event Action OnEnable;
+        private bool _opened;
 
-        public void Init(ProgramRenderOrder renderOrder)
+        public void Init(ProgramRenderOrder renderOrder, string dialCode = null)
         {
             RenderOrder = renderOrder;
             BaseProgram = ProgramType.Safe;
+            Password = dialCode;
         }
 
         public void Open()
         {
+            if (_opened) return;
+            _opened = true;
             OnPasswordSuccess?.Invoke();
         }
 

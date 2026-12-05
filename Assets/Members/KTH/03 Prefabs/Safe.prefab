@@ -2119,7 +2119,7 @@ MonoBehaviour:
     downButton: {fileID: 3472535451827665425}
     value: 1
   confirmButton: {fileID: 8515848036174453103}
-  correctCode: 123
+  correctCode: 930
   onCorrect:
     m_PersistentCalls:
       m_Calls: []

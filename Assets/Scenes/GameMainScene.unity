@@ -3362,7 +3362,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e383ebd976ec9743a55c24ca8732449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_TevLib.CoreLib.DontDestroyObject
-  <IsDontDestroyOnLoad>k__BackingField: 1
+  <IsDontDestroyOnLoad>k__BackingField: 0
 --- !u!1 &595093286
 GameObject:
   m_ObjectHideFlags: 0
@@ -9981,6 +9981,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 7666022069705010226, guid: c48d4afe4b69a074191a28ec0fb70a96, type: 3}
+      propertyPath: <IsDontDestroyOnLoad>k__BackingField
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3160074791261016500, guid: c48d4afe4b69a074191a28ec0fb70a96, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

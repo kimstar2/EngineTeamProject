@@ -21,6 +21,7 @@ namespace Members.KJY.Scripts.Program.Func
             if (dialController == null)
                 return;
 
+            dialController.SetCodeOverride(entry.Password);
             dialController.OnCorrect -= HandleCorrect;
             dialController.OnCorrect += HandleCorrect;
 
@@ -36,8 +37,9 @@ namespace Members.KJY.Scripts.Program.Func
             if (_safeEntry == null)
                 return;
 
-            _safeEntry.Open();
+            dialController.OnCorrect -= HandleCorrect;
             _closeToken?.ExecuteSystem();
+            _safeEntry.Open();
         }
 
         private void HandleClose(ProgramSystemBase system)

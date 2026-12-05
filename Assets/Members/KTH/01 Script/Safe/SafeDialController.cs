@@ -19,7 +19,7 @@ public class SafeDialController : MonoBehaviour
 
     [Header("Password")]
     [SerializeField] private Button confirmButton;
-    [SerializeField] private string correctCode = "123";
+    [SerializeField] private string correctCode = "930";
 
     [Header("Events")]
     [SerializeField] private UnityEvent onCorrect;
@@ -28,6 +28,9 @@ public class SafeDialController : MonoBehaviour
     public event Action OnCorrect;
     private UnityEngine.Events.UnityAction[] _upActions;
     private UnityEngine.Events.UnityAction[] _downActions;
+    private string _codeOverride;
+
+    public void SetCodeOverride(string code) => _codeOverride = string.IsNullOrEmpty(code) ? null : code;
 
     private void Awake()
     {
@@ -69,10 +72,14 @@ public class SafeDialController : MonoBehaviour
         foreach (Dial dial in dials)
             currentCode += dial.value.ToString();
 
-        if (currentCode == correctCode)
+        if (currentCode == (_codeOverride ?? correctCode))
         {
             onCorrect?.Invoke();
             OnCorrect?.Invoke();
+        }
+        else
+        {
+            onWrong?.Invoke();
         }
     }
 

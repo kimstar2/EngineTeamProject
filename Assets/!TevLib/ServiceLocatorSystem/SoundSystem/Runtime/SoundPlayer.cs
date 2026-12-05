@@ -52,7 +52,7 @@ namespace _TevLib.SoundSystem.Runtime
 
         private async UniTaskVoid DisableSoundTimer(float duration)
         {
-            await UniTask.Delay(TimeSpan.FromSeconds(duration));
+            await UniTask.Delay(TimeSpan.FromSeconds(duration), cancellationToken: destroyCancellationToken);
             _audioSource.Stop();
             OnSoundFinished?.Invoke(this);
         }

@@ -6,7 +6,6 @@ using _TevLib.ServiceLocatorSystem;
 using _TevLib.SoundSystem.Runtime;
 using Members.KJY.Scripts.Utils;
 using NaughtyAttributes;
-using UnityEditor.Animations;
 using UnityEngine;
 
 namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
@@ -14,7 +13,7 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
     public class MessageRaiser : MonoBehaviour
     {
         [SerializeField] private EventChannelSO eventChannel;
-        [SerializeField] private AnimatorController ac;
+        [SerializeField] private RuntimeAnimatorController ac;
         
         [SerializeField] MessageListSO[] defaultMessage;
         [SerializeField] MessageNode[] changeMessageArr;

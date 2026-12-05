@@ -15,12 +15,11 @@ MonoBehaviour:
   renderOrder: 0
   <MessageList>k__BackingField:
   - <UseCharacter>k__BackingField: 0
-    <AnimHash>k__BackingField: {fileID: 11400000, guid: 6da273a9b48c6ae4cac0c0a7df09b7c8, type: 2}
-    <Name>k__BackingField: "\uBCA4\uCCD0"
-    <Message>k__BackingField: "\uB2F9\uC2E0\uC740 \uAE08\uACE0 \uC18D\uC5D0\uC11C
-      \uBE5B\uB098\uB294 \uBB34\uC5B8\uAC00\uB97C \uC8FC\uC6E0\uB2E4."
+    <AnimHash>k__BackingField: {fileID: 0}
+    <Name>k__BackingField: ""
+    <Message>k__BackingField: "\ucc45\uc0c1 \uc11c\ub78d\uc5d0\uc11c \ubcf4\ub78f\ube5b \ub80c\uc988\ub97c \uaebc\ub0c8\ub2e4. \ub80c\uc988 \ubc11\uc5d0\ub294 \uc811\ud78c \uc218\ub9ac \ucabd\uc9c0\uac00 \ud55c \uc7a5 \uae54\ub824 \uc788\uc5c8\ub2e4."
     <UseEvent>k__BackingField: 0
-    <Event>k__BackingField: {fileID: 11400000, guid: 6546aadb1ced14d49b479eff0415ccb1, type: 2}
+    <Event>k__BackingField: {fileID: 0}
     <UseEndEvent>k__BackingField: 1
     <EndEvent>k__BackingField: {fileID: 11400000, guid: 590035ee190df6446a9fc55828bddbb3, type: 2}
     <UseAdvanceEvent>k__BackingField: 0

@@ -17,35 +17,34 @@ namespace Members.KJY.Scripts.Player
         [SerializeField] private SoundClipSO[] keyBackSpaceSound;
         [SerializeField] private SoundClipSO[] keyEnterSound;
         
-        private IAudioService _audioService;
-
-        private void Start()
+        private void PlayInputSound(SoundClipSO[] clips)
         {
-            _audioService = ServiceLocator.GetService<IAudioService>();
+            if (AudioListener.pause) return;
+            ServiceLocator.GetService<IAudioService>()?.PlaySfx(clips.AllRandom());
         }
 
         public void MouseClick()
         {
-            _audioService.PlaySfx(mouseClickSound.AllRandom());
+            PlayInputSound(mouseClickSound);
         }
 
         public void AnyKey()
         {
-            _audioService.PlaySfx(anyKeySound.AllRandom());
+            PlayInputSound(anyKeySound);
         }   
         public void KeySpaceBar()
         {
-            _audioService.PlaySfx(keySpaceBarSound.AllRandom());
+            PlayInputSound(keySpaceBarSound);
         }
 
         public void KeyBackSpaceBar()
         {
-            _audioService.PlaySfx(keyBackSpaceSound.AllRandom());
+            PlayInputSound(keyBackSpaceSound);
         }
 
         public void KeyEnter()
         {
-            _audioService.PlaySfx(keyEnterSound.AllRandom());
+            PlayInputSound(keyEnterSound);
         }
     }
 }

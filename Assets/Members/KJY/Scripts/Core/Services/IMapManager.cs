@@ -14,5 +14,8 @@ namespace Members.KJY.Scripts.Core.Services
         public IReadOnlyDictionary<MapEntry, WorldMap> MapDict { get; }
         PlayerWindowBoundsJJW ActivePlayer { get;  }
         public void SetPlayer(PlayerWindowBoundsJJW player);
+        public void SetRainWindowVisible(bool visible);
+        public void BeginMapMusic();
+        public void EndMapMusic();
     }
 }

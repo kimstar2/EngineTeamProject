@@ -258,6 +258,7 @@ namespace Members.JJW._01.Code
             player.transform.SetParent(destination._worldMap.transform, true);
             player.Initialize(destination);
             player.PlaceAt(center);
+            _mapManager.SetPlayer(player);
             if (destination.PC != null)
                 destination.PC.ChangeState(SystemInvoker.ProgramController, ProgramState.Enabled);
         }

@@ -1025,6 +1025,17 @@ MonoBehaviour:
   m_FlexibleWidth: 1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &115956056 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 237123515, guid: 93bda97a725f403c9bbe45da31ec126f, type: 3}
+  m_PrefabInstance: {fileID: 1223395611}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1 &123267280
 GameObject:
   m_ObjectHideFlags: 0
@@ -1780,6 +1791,21 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &289560363
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1783151402490864728}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc5ea93ae60d40bda674a04bd821a81f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InvestigationPower
+  startMenu: {fileID: 7328486338976919271}
+  power: {fileID: 115956056}
+  login: {fileID: 921420579}
 --- !u!1 &299710303 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4903248423327898349, guid: 1eebf2053b319fc4ab1acfcf7a274163, type: 3}
@@ -4105,6 +4131,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7666022069705010226, guid: c48d4afe4b69a074191a28ec0fb70a96, type: 3}
+      propertyPath: <IsDontDestroyOnLoad>k__BackingField
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8880762206665619144, guid: c48d4afe4b69a074191a28ec0fb70a96, type: 3}
       propertyPath: m_Name
       value: ==== [ Service ] ====
@@ -4585,7 +4615,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: onTestMode
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: parentTransform
@@ -4593,16 +4623,12 @@ PrefabInstance:
       objectReference: {fileID: 7343764200928730284}
     - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: testEntryList.Array.size
-      value: 10
+      value: 9
       objectReference: {fileID: 0}
-    - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
-      propertyPath: 'testEntryList.Array.data[9]'
-      value: 
-      objectReference: {fileID: 11400000, guid: bdbeffa518b5e144781d84453a19a43f, type: 2}
-    - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
-      propertyPath: 'testEntryList.Array.data[10]'
-      value: 
-      objectReference: {fileID: 11400000, guid: bdbeffa518b5e144781d84453a19a43f, type: 2}
+    - target: {fileID: 3786729314175329452, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
+      propertyPath: <IsDontDestroyOnLoad>k__BackingField
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5375826118841369536, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: addedParent
       value: 
@@ -5114,6 +5140,18 @@ MonoBehaviour:
   targetEntry: {fileID: 11400000, guid: da953d37b8af25944905cb36fc1c9696, type: 2}
   action: 0
   item: {fileID: 0}
+--- !u!225 &892319428
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7315014382636527124}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!224 &901427088 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5897148513510611378, guid: 441d62608ac3e474eb7013b222c48b12, type: 3}
@@ -5138,7 +5176,6 @@ GameObject:
   - component: {fileID: 921420574}
   - component: {fileID: 921420578}
   - component: {fileID: 921420579}
-  - component: {fileID: 921420580}
   m_Layer: 5
   m_Name: Login UI
   m_TagString: Untagged
@@ -5257,24 +5294,13 @@ MonoBehaviour:
   canvasGroup: {fileID: 921420578}
   loginButton: {fileID: 1431700674}
   loginTmp: {fileID: 748397981}
+  desktop: {fileID: 892319428}
+  foreground: {fileID: 8762307180046125004}
   waitTime: 1
   loginWaitTime: 0.7
   fadeEase: 20
   fadeDuration: 0.5
   loginInterval: 0.25
---- !u!114 &921420580
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 921420573}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e79f408ce1e5434bb045bbf2e08ec04e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Utils.OffJoinToMainTitle
-  isNull: 1
 --- !u!1 &952009551
 GameObject:
   m_ObjectHideFlags: 0
@@ -5988,7 +6014,7 @@ GameObject:
   - component: {fileID: 1123025547}
   - component: {fileID: 1123025548}
   m_Layer: 0
-  m_Name: MessageEventReceiver
+  m_Name: DeskDrawerRewards
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6049,6 +6075,20 @@ MonoBehaviour:
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 11400000, guid: bdbeffa518b5e144781d84453a19a43f, type: 2}
+          m_ObjectArgumentAssemblyTypeName: Members.KJY.Scripts.Program.Entry.ProgramEntry,
+            Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1898754736}
+        m_TargetAssemblyTypeName: Members.KJY.Scripts.Program.Entry.FileEntryEventSender,
+          Assembly-CSharp
+        m_MethodName: RaiseWithItem
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 11400000, guid: 8d111e093ab04b929775ddb23701b27e, type: 2}
           m_ObjectArgumentAssemblyTypeName: Members.KJY.Scripts.Program.Entry.ProgramEntry,
             Assembly-CSharp
           m_IntArgument: 0
@@ -6699,6 +6739,48 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1191679000}
   m_CullTransparentMesh: 1
+--- !u!1001 &1223395611
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 571636280221702322}
+    m_Modifications:
+    - target: {fileID: 237123514, guid: 93bda97a725f403c9bbe45da31ec126f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 237123514, guid: 93bda97a725f403c9bbe45da31ec126f, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 237123514, guid: 93bda97a725f403c9bbe45da31ec126f, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 237123514, guid: 93bda97a725f403c9bbe45da31ec126f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 237123514, guid: 93bda97a725f403c9bbe45da31ec126f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1191679002, guid: 93bda97a725f403c9bbe45da31ec126f, type: 3}
+      propertyPath: m_fontSize
+      value: 18
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 93bda97a725f403c9bbe45da31ec126f, type: 3}
+--- !u!224 &1234340205 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 237123514, guid: 93bda97a725f403c9bbe45da31ec126f, type: 3}
+  m_PrefabInstance: {fileID: 1223395611}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1235657795
 GameObject:
   m_ObjectHideFlags: 0
@@ -10182,6 +10264,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Entry.FileUnlockEventReceiver
   targetEntry: {fileID: 11400000, guid: efd5d41ea61b8954dafa1a69098ba7c6, type: 2}
+  invokeIfAlreadyUnlocked: 0
   onUnlocked:
     m_PersistentCalls:
       m_Calls:
@@ -12321,6 +12404,7 @@ RectTransform:
   - {fileID: 7801845340088339838}
   - {fileID: 31172002}
   - {fileID: 237123514}
+  - {fileID: 1234340205}
   m_Father: {fileID: 2575790559034366884}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -12947,6 +13031,7 @@ GameObject:
   - component: {fileID: 2448099900018619869}
   - component: {fileID: 2604147570224253383}
   - component: {fileID: 6558133627724861242}
+  - component: {fileID: 289560363}
   m_Layer: 5
   m_Name: ProgramListBar
   m_TagString: Untagged
@@ -17292,6 +17377,7 @@ GameObject:
   - component: {fileID: 4834436243769440855}
   - component: {fileID: 3166824680026064972}
   - component: {fileID: 6887347425972291216}
+  - component: {fileID: 892319428}
   m_Layer: 5
   m_Name: Main UI
   m_TagString: Untagged

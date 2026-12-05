@@ -9,6 +9,8 @@ namespace Members.KJY.Scripts.Utils
     {
         [SerializeField] private WaitSequenceGroup[] group;
         private CancellationTokenSource _cts;
+
+        private void OnDestroy() => KillTask();
         
         public void Play()
         {
