@@ -79,7 +79,13 @@ namespace Members.KJY.Scripts.Program
                     t.func.SetColorLensEntry(t.entry, pc.ProgramReadonlyDict);
                     break;
                 }
-            
+                case ProgramType.Safe:
+                {
+                    var t = Get<FuncSafe, SafeEntry>(func, entry);
+                    t.func.SetSafeEntry(t.entry, pc.ProgramReadonlyDict);
+                    break;
+                }
+
                     // 필요한 애들은 추가해서 쓰기
             }
         }
