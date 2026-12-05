@@ -47,7 +47,7 @@ namespace Members.KJY.Scripts.Program
 
         public void CloseProgram()
         {
-            if (MyProgram == null) return;
+            if (MyProgram == null || !MyProgram.CanClose) return;
             
             if (MyProgram.ProgramReadonlyDict.TryGetValue(ProgramState.Closed, out ProgramSystemBase close))
             {

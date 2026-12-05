@@ -54,6 +54,7 @@ namespace Members.KJY.Scripts.Program
         public Sequence ProgramTween { get; set; }
         public bool IsStateChanging => ProgramTween.IsActive();
         public bool IsClosing {get; private set;}
+        public bool CanClose => _funcList.TrueForAll(func => func.CanClose);
 
         public Vector2 LastPosition {get; private set;}
         public Vector2 LastSize { get; private set; }

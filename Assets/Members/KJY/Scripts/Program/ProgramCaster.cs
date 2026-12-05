@@ -32,6 +32,8 @@ namespace Members.KJY.Scripts.Program
                 case ProgramType.AdventureOS:
                 {
                     var t = Get<FuncAdventureOS,AdventureOSEntry>(func,entry);
+                    pc.ProgramReadonlyDict.TryGetValue(ProgramState.Closed, out var closeToken);
+                    t.func.SetCloseToken(closeToken);
                     t.func.FuncMapWindow.MakeWorldMap(t.entry.FirstMap, pc);
                     break;
                 }

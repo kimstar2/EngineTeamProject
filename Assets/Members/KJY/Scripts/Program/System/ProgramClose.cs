@@ -18,7 +18,7 @@ namespace Members.KJY.Scripts.Program.System
         {
             try
             {
-                if (ProgramCon.IsStateChanging) return;
+                if (ProgramCon.IsStateChanging || !ProgramCon.CanClose) return;
                 SetAnchorAndPivot();
                 ProgramCon.OnClosing();
                 await Close();

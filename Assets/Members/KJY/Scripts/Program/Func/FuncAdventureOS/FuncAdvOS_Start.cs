@@ -37,6 +37,15 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS
             startButton.onClick.AddListener(HandleClick);
         }
 
+        public void EnterImmediately()
+        {
+            _isStart = true;
+            bgGroup.alpha = 0f;
+            fadeGroup.alpha = 0f;
+            fadeGroup.blocksRaycasts = false;
+            onMotion.Invoke();
+        }
+
         private void OnDestroy()
         {
             startButton.onClick.RemoveListener(HandleClick);

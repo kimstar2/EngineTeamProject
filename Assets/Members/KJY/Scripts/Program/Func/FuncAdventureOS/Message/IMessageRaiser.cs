@@ -8,6 +8,8 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
 {
     public interface IMessageRaiser
     {
+        bool TutorialCompleted { get; }
+
         public void Raise(AnimatorController data, MessageListSO message, Vector2 pos, List<ProgramSystems> systems,SoundClipSO[] soundClips);
         public void Raise(AnimatorController data, MessageListSO message, Vector2 pos, SoundClipSO[] soundClips);
 

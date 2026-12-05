@@ -604,6 +604,7 @@ GameObject:
   m_Component:
   - component: {fileID: 665315180799164187}
   - component: {fileID: 2538261810495334157}
+  - component: {fileID: 2538261810495334158}
   m_Layer: 0
   m_Name: MessageRaiser
   m_TagString: Untagged
@@ -645,6 +646,34 @@ MonoBehaviour:
   eventChannel: {fileID: 11400000, guid: c4432efd6894104428ddf234aa4d80e8, type: 2}
   playerData: {fileID: 9100000, guid: 1d85d07e39c00084f93856082e8ce9f0, type: 2}
   playerSoundClips: {fileID: 11400000, guid: a0197223cffee224a9dd1e6a289e4846, type: 2}
+--- !u!114 &2538261810495334158
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4515782689380514901}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 871266c57b54406b989e4cfe6aff4d87, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message.MessageEventReceiver.MessageEvt
+  <MessageEvent>k__BackingField: {fileID: 11400000, guid: 11f05f0cc754bfd40845d6b6ace168ce, type: 2}
+  <OnMessageInvoked>k__BackingField:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2538261810495334157}
+        m_TargetAssemblyTypeName: Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message.AdvOS_MessageRaiser, Assembly-CSharp
+        m_MethodName: CompleteTutorial
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &4542454013811175117
 GameObject:
   m_ObjectHideFlags: 0

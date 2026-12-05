@@ -2,6 +2,7 @@
 using _TevLib.ServiceLocatorSystem;
 using Members.JJW._01.Code;
 using Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message;
+using Members.KJY.Scripts.Program.System;
 using NaughtyAttributes;
 using UnityEngine;
 using NotImplementedException = System.NotImplementedException;
@@ -20,19 +21,36 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS
         [SerializeField] private MessageListSO startMessage;
         [SerializeField] private List<ProgramSystems> overrideSystems;
         private IMessageRaiser _messageRaiser;
+        private ProgramSystemBase _closeToken;
 
+        public override bool CanClose => _messageRaiser.TutorialCompleted;
 
         public override void Init()
         {
             base.Init();
+            _messageRaiser = ServiceLocator.GetService<IMessageRaiser>();
+            if (_messageRaiser.TutorialCompleted)
+            {
+                intro.gameObject.SetActive(false);
+                start.EnterImmediately();
+                return;
+            }
+
             intro.StartIntro();
             start.Init();
-
-            _messageRaiser = ServiceLocator.GetService<IMessageRaiser>();
-            
             start.OnEndFade += HandleEndFade;
         }
 
+        public void SetCloseToken(ProgramSystemBase closeToken)
+        {
+            _closeToken = closeToken;
+        }
+
+        public void UseCloseToken()
+        {
+            _closeToken.ExecuteSystem();
+        }
+        
         private void OnDestroy()
         {
 

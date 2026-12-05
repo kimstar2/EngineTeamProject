@@ -11,21 +11,14 @@ namespace Members.KJY.Scripts.Utils
         [SerializeField] private float decibel;
         [SerializeField] private float duration;
         [SerializeField] private AudioType audioType;
-        private IAudioService _audioService;
-
-        private void Start()
-        {
-            _audioService = ServiceLocator.GetService<IAudioService>();
-        }
-
         public void Set()
         {
-            _audioService.SetFadeDecibel(audioType,decibel, duration);
+            Set(decibel);
         }
         
         public void Set(float db)
         {
-            _audioService.SetFadeDecibel(audioType,db, duration);
+            ServiceLocator.GetService<IAudioService>().SetFadeDecibel(audioType, db, duration);
         }
     }
 }

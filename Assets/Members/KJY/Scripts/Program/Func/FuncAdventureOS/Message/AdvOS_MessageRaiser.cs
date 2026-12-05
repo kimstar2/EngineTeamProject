@@ -15,6 +15,10 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
         [SerializeField] private VoiceClipListSO playerSoundClips;
         private readonly Dictionary<MessageEventSO,List<Action<ProgramController>>> _messageDict = new();
 
+        public bool TutorialCompleted { get; private set; }
+
+        public void CompleteTutorial() => TutorialCompleted = true;
+
         public void Raise(AnimatorController data, MessageListSO message, Vector2 pos,SoundClipSO[] soundClips)
         {
             eventChannel.Raise(new OnMessage(data, message, pos, _messageDict, soundClips,false));
