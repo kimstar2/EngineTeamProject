@@ -12,11 +12,6 @@ namespace Members.KJY.Scripts.Program.Func
         private SafeEntry _safeEntry;
         private ProgramSystemBase _closeToken;
 
-        public override void Init()
-        {
-            transform.SetAsFirstSibling();
-        }
-
         public void SetSafeEntry(SafeEntry entry, IReadOnlyDictionary<ProgramState, ProgramSystemBase> systemDict)
         {
             _safeEntry = entry;
@@ -26,10 +21,14 @@ namespace Members.KJY.Scripts.Program.Func
             if (dialController == null)
                 return;
 
+            dialController.OnCorrect -= HandleCorrect;
             dialController.OnCorrect += HandleCorrect;
 
             if (_closeToken != null)
+            {
+                _closeToken.OnExecute -= HandleClose;
                 _closeToken.OnExecute += HandleClose;
+            }
         }
 
         private void HandleCorrect()
@@ -43,22 +42,22 @@ namespace Members.KJY.Scripts.Program.Func
 
         private void HandleClose(ProgramSystemBase system)
         {
-            if (dialController != null)
-                dialController.OnCorrect -= HandleCorrect;
-
-            if (_closeToken != null)
-                _closeToken.OnExecute -= HandleClose;
-
+            UnsubscribeEvents();
             _safeEntry?.Close();
         }
 
-        private void OnDestroy()
+        private void UnsubscribeEvents()
         {
             if (dialController != null)
                 dialController.OnCorrect -= HandleCorrect;
 
             if (_closeToken != null)
                 _closeToken.OnExecute -= HandleClose;
+        }
+
+        private void OnDestroy()
+        {
+            UnsubscribeEvents();
         }
     }
 }
