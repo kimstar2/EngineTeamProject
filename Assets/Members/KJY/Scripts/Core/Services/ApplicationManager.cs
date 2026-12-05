@@ -61,7 +61,7 @@ namespace Members.KJY.Scripts.Core.Services
                     Make(info , entry);
             }
 
-            if (onTestMode)
+            if (UnityEngine.Application.isEditor && onTestMode)
             {
                 foreach (ProgramEntry entry in testEntryList)
                 {

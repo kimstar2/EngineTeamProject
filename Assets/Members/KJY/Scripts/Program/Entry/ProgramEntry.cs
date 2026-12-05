@@ -44,9 +44,14 @@ namespace Members.KJY.Scripts.Program.Entry
         [field:SerializeField] public ProgramEventSO[] Event { get; protected set; }
         
         [field:Header("Data Setting")]
+        [field:HorizontalLine(color:EColor.Gray)]
         [field:SerializeField] public string MakeDate {get; private set;}
         [field:SerializeField] public int FileSize {get; private set;}
         [field:SerializeField] public SizeType SizeType {get; private set;}
+        
+        [field:Header("Outer  Setting")]
+        [field:HorizontalLine(color:EColor.Gray)]
+        [field:SerializeField] public List<UVLensTarget> UVLensTargets { get; protected set; } = new();
 
         public bool CheckPassword(string input) => Password == input;
         public event Action Unlocked;

@@ -14,6 +14,7 @@
         FileProp,
         Image,
         Mail,
-        ColorLens
+        UVLens,
+        Safe
     }
 }

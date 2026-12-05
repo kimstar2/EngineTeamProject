@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using _TevLib.CoreLib.EventSystem;
 using _TevLib.SoundSystem.Runtime;
 using Members.KJY.Scripts.Player;
-using UnityEditor.Animations;
 using UnityEngine;
 
 namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
@@ -11,16 +10,40 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
     public class AdvOS_MessageRaiser : MonoBehaviour , IMessageRaiser
     {
         [SerializeField] private EventChannelSO eventChannel;
-        [SerializeField] private AnimatorController playerData;
+        [SerializeField] private RuntimeAnimatorController playerData;
         [SerializeField] private VoiceClipListSO playerSoundClips;
+        [SerializeField] private MessageEventSO[] tutorialHandoff;
         private readonly Dictionary<MessageEventSO,List<Action<ProgramController>>> _messageDict = new();
 
-        public void Raise(AnimatorController data, MessageListSO message, Vector2 pos,SoundClipSO[] soundClips)
+        private static bool _tutorialCompleted;
+        private bool _handoffApplied;
+        public bool TutorialCompleted => _tutorialCompleted;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void StartPlaySession() => _tutorialCompleted = false;
+
+        public void CompleteTutorial()
+        {
+            _tutorialCompleted = true;
+            _handoffApplied = true;
+        }
+
+        public void RestoreTutorialHandoff(ProgramController program)
+        {
+            if (!_tutorialCompleted || _handoffApplied) return;
+            _handoffApplied = true;
+            foreach (var handoffEvent in tutorialHandoff)
+                if (_messageDict.TryGetValue(handoffEvent, out var listeners))
+                    foreach (var listener in listeners.ToArray())
+                        listener(program);
+        }
+
+        public void Raise(RuntimeAnimatorController data, MessageListSO message, Vector2 pos,SoundClipSO[] soundClips)
         {
             eventChannel.Raise(new OnMessage(data, message, pos, _messageDict, soundClips,false));
         }
         
-        public void Raise(AnimatorController data, MessageListSO message, Vector2 pos,List<ProgramSystems> systems,SoundClipSO[] soundClips)
+        public void Raise(RuntimeAnimatorController data, MessageListSO message, Vector2 pos,List<ProgramSystems> systems,SoundClipSO[] soundClips)
         {
             eventChannel.Raise(new OnMessage(data, message, pos, _messageDict, systems, soundClips,false));
         }

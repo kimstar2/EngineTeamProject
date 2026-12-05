@@ -1,7 +1,6 @@
 ﻿    using System;
 using System.Collections.Generic;
 using System.Linq;
-using _TevLib.Editor.PropertyAttribute;
 using _TevLib.ModuleSystem;
 using DG.Tweening;
 using Members.KJY.Scripts.Check;
@@ -54,6 +53,7 @@ namespace Members.KJY.Scripts.Program
         public Sequence ProgramTween { get; set; }
         public bool IsStateChanging => ProgramTween.IsActive();
         public bool IsClosing {get; private set;}
+        public bool CanClose => _funcList.TrueForAll(func => func.CanClose);
 
         public Vector2 LastPosition {get; private set;}
         public Vector2 LastSize { get; private set; }
@@ -95,6 +95,7 @@ namespace Members.KJY.Scripts.Program
             }
             foreach (ProgramFunc func in programInfo.FuncPrefabs)
                 MakeFunc(func,entry,programInfo);
+            CreateUVLensTargets(entry);
             ProgramControllerBarDataBinder.SetData(programInfo,entry);
             ProgramDataBinder.SetData(programInfo);
             
@@ -139,6 +140,19 @@ namespace Members.KJY.Scripts.Program
             ProgramCaster.CastAndSetData(f, entry, this);
             f.Init();
             _funcList.Add(f);
+        }
+
+        private void CreateUVLensTargets(ProgramEntry entry)
+        {
+            if (entry.UVLensTargets == null || entry.UVLensTargets.Count == 0) return;
+
+            ProgramFunc host = _funcList.Find(func => func.UVLensTargetParent != null);
+            Transform parent = host != null ? host.UVLensTargetParent : FuncParent;
+            foreach (UVLensTarget target in entry.UVLensTargets)
+            {
+                if (target != null)
+                    Instantiate(target, parent, false);
+            }
         }
         
         #endregion

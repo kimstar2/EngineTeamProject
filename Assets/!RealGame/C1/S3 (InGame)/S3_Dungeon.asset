@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: S3_Dungeon
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Func.FuncFileExplorer.FileSO
   <BaseProgram>k__BackingField: 0
-  <ProgramName>k__BackingField: Adventure_Dungeon
+  <ProgramName>k__BackingField: Chest
   <AwakeOpen>k__BackingField: 0
-  <IsLocked>k__BackingField: 0
+  <InitiallyLocked>k__BackingField: 0
   <Password>k__BackingField: Dungeon
   <UseMyPos>k__BackingField: 0
   <SpawnPos>k__BackingField: {x: 0, y: 0}
@@ -42,6 +42,10 @@ MonoBehaviour:
   onlyOneProgram: 0
   <UseProgramEvent>k__BackingField: 1
   <Event>k__BackingField: []
+  <MakeDate>k__BackingField: 
+  <FileSize>k__BackingField: 0
+  <SizeType>k__BackingField: 0
+  <UVLensTargets>k__BackingField: []
   <ProgramList>k__BackingField: []
   <HideProgramEntryList>k__BackingField: []
   <InFile>k__BackingField:

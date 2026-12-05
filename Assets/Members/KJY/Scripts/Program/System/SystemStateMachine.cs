@@ -31,6 +31,7 @@ namespace Members.KJY.Scripts.Program.System
             if (CurrentProgramState == ProgramState.Minimized && state == ProgramState.Enabled) return;
             
             if (_controller == null || _controller.IsClosing) return;
+            if (state == ProgramState.Closed && !_controller.CanClose) return;
             if (!_states.TryGetValue(state, out var systemState) && state != ProgramState.Opened) return;
             if (state == ProgramState.Resize)
             {

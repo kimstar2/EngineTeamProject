@@ -1,4 +1,4 @@
-﻿using _TevLib.ModuleSystem;
+﻿    using _TevLib.ModuleSystem;
 using DG.Tweening;
 using Members.KJY.Scripts.Utils.Mono;
 using NaughtyAttributes;
@@ -9,7 +9,8 @@ namespace Members.KJY.Scripts.Program.ApplicationSystem
 {
     public class ApplicationStart : MonoModule
     {
-        [field: SerializeField] public MonoRect StartRect {get; private set;} 
+        [field: SerializeField] public MonoRect StartRect {get; private set;}
+        [field: SerializeField] public Vector2 defaultSize;
         
         [Header("Tween Setting")]
         [HorizontalLine(color: EColor.Gray)]
@@ -19,6 +20,11 @@ namespace Members.KJY.Scripts.Program.ApplicationSystem
         {
             _motionTween?.Kill();
             _motionTween = StartRect.Rect.DOSizeDelta(size,tweenDur).SetEase(Ease.OutSine);
+        }
+
+        public void Open()
+        {
+            Open(defaultSize);
         }
 
         public void Close()

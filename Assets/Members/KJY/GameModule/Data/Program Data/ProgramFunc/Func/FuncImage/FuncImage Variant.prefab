@@ -215,6 +215,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa946d1244f94fda818aef79188c76de, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Func.FuncImage
+  <UVLensTargetParent>k__BackingField: {fileID: 6605039417243930326}
   image: {fileID: 6897014067073018390}
 --- !u!1001 &8497415397432865849
 PrefabInstance:

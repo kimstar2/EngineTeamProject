@@ -98,6 +98,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8959249683746789219}
   - component: {fileID: 8583064906473087447}
+  - component: {fileID: 5176304555786160972}
   m_Layer: 0
   m_Name: Global Volume
   m_TagString: Untagged
@@ -137,6 +138,18 @@ MonoBehaviour:
   blendDistance: 0
   weight: 1
   sharedProfile: {fileID: 11400000, guid: 2b55e084371501d499a37db883b2e3c0, type: 2}
+--- !u!114 &5176304555786160972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3376466977881012370}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e79f408ce1e5434bb045bbf2e08ec04e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Utils.OffJoinToMainTitle
 --- !u!1 &5425819454247173407
 GameObject:
   m_ObjectHideFlags: 0

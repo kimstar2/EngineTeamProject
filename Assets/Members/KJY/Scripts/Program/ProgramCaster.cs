@@ -3,7 +3,6 @@ using Members.KJY.Scripts.Program.Entry;
 using Members.KJY.Scripts.Program.Func;
 using Members.KJY.Scripts.Program.Func.FuncAdventureOS;
 using Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message;
-using Members.KJY.Scripts.Program.Func.FuncColorLens;
 using Members.KJY.Scripts.Program.Func.FuncFileExplorer;
 using Members.KJY.Scripts.Program.Func.FuncInternet;
 
@@ -32,6 +31,8 @@ namespace Members.KJY.Scripts.Program
                 case ProgramType.AdventureOS:
                 {
                     var t = Get<FuncAdventureOS,AdventureOSEntry>(func,entry);
+                    pc.ProgramReadonlyDict.TryGetValue(ProgramState.Closed, out var closeToken);
+                    t.func.SetCloseToken(closeToken);
                     t.func.FuncMapWindow.MakeWorldMap(t.entry.FirstMap, pc);
                     break;
                 }
@@ -73,13 +74,16 @@ namespace Members.KJY.Scripts.Program
                     t.func.SetImage(pc,t.entry);
                     break;
                 }
-                case ProgramType.ColorLens:
+                case ProgramType.UVLens when func is FuncUVLens lens:
+                    lens.SetController(pc);
+                    break;
+                case ProgramType.Safe:
                 {
-                    var t = Get<FuncColorLens, DefaultEntry>(func, entry);
-                    t.func.SetColorLensEntry(t.entry, pc.ProgramReadonlyDict);
+                    var t = Get<FuncSafe, SafeEntry>(func, entry);
+                    t.func.SetSafeEntry(t.entry, pc.ProgramReadonlyDict);
                     break;
                 }
-            
+
                     // 필요한 애들은 추가해서 쓰기
             }
         }

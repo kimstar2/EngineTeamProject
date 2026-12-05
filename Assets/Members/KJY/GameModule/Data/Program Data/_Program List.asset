@@ -37,3 +37,5 @@ MonoBehaviour:
     program: {fileID: 11400000, guid: 3136d2d20c69eaf4da5bbfaa1887f9d0, type: 2}
   - programType: 11
     program: {fileID: 11400000, guid: cd3d4280cc137524bb4347a31c909024, type: 2}
+  - programType: 12
+    program: {fileID: 11400000, guid: 25db962b4903e0a498293c2af910b464, type: 2}

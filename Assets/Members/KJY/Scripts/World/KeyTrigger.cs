@@ -23,7 +23,7 @@ namespace Members.KJY.Scripts.World
 
         private void Update()
         {
-            if (!IsEntered || !_canKeyInput) return;
+            if (Time.timeScale == 0f || !IsEntered || !_canKeyInput) return;
 
             if (!Keyboard.current[key].wasPressedThisFrame)
                 return;
