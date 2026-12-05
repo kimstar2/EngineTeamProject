@@ -2458,7 +2458,7 @@ PrefabInstance:
       objectReference: {fileID: 7343764200928730284}
     - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: testEntryList.Array.size
-      value: 9
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: 'testEntryList.Array.data[3]'
@@ -2484,6 +2484,10 @@ PrefabInstance:
       propertyPath: 'testEntryList.Array.data[8]'
       value: 
       objectReference: {fileID: 11400000, guid: bdbeffa518b5e144781d84453a19a43f, type: 2}
+    - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
+      propertyPath: 'testEntryList.Array.data[9]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 07199c8f7845e2848b84d976e53b421a, type: 2}
     - target: {fileID: 5375826118841369536, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: addedParent
       value: 
@@ -2792,9 +2796,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Login.LoginUI
   canvasGroup: {fileID: 921420578}
+  loginButton: {fileID: 0}
+  loginTmp: {fileID: 0}
   waitTime: 0.25
+  loginWaitTime: 0
   fadeEase: 20
   fadeDuration: 0.5
+  loginInterval: 0.1
 --- !u!1 &952009551
 GameObject:
   m_ObjectHideFlags: 0

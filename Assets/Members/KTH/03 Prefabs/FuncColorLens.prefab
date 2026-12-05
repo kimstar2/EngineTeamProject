@@ -44,5 +44,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea546355833cf0f4da6c8c663b5d28d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Func.FuncColorLens.FuncColorLens
-  _colorLensPrefab: {fileID: 938537881221160945, guid: b1ae31900c273394394a15ec708aa7eb, type: 3}
-  _lensParent: {fileID: 0}
