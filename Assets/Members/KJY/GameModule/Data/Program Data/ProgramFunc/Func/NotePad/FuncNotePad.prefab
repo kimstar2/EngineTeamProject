@@ -266,7 +266,7 @@ MonoBehaviour:
   onPointerUp:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 5727277536521215911}
         m_TargetAssemblyTypeName: Members.KJY.Scripts.Program.Func.FuncNotePad, Assembly-CSharp
         m_MethodName: UpFontSize
         m_Mode: 1
@@ -709,7 +709,7 @@ MonoBehaviour:
   onPointerUp:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 5727277536521215911}
         m_TargetAssemblyTypeName: Members.KJY.Scripts.Program.Func.FuncNotePad, Assembly-CSharp
         m_MethodName: DownFontSize
         m_Mode: 1
