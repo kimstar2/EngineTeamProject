@@ -1118,7 +1118,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -6602826268409082393, guid: 21a47f8df9c1c814daa662fa1d48debd, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1666,7 +1666,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5756131879773268007, guid: d396464bc99618b4ea22ff69a492cc4c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -0.02
       objectReference: {fileID: 0}
     - target: {fileID: 5756131879773268007, guid: d396464bc99618b4ea22ff69a492cc4c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4502,6 +4502,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1032742334}
     - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
+      propertyPath: onTestMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: parentTransform
       value: 
       objectReference: {fileID: 7343764200928730284}
@@ -6718,7 +6722,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Garvin
+  m_text: Venture
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b555d591961fc274693f2e03b00ffa6e, type: 2}
   m_sharedMaterial: {fileID: -5849316023807800792, guid: b555d591961fc274693f2e03b00ffa6e, type: 2}
@@ -12006,7 +12010,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 299.99988, y: 0}
+  m_AnchoredPosition: {x: 299.99982, y: 0}
   m_SizeDelta: {x: 300, y: 0}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!1001 &466752234794220273
@@ -15895,6 +15899,28 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5437720195680714088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5545491590961050251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2685f60ee52544f08095c43d7ea3781c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Utils.DesktopCursor
+  arrow: {fileID: 2800000, guid: dfde361d303f4331948df8b597f523f0, type: 3}
+  link: {fileID: 2800000, guid: 6bd6309e2c024b5dbec804549d8ac574, type: 3}
+  move: {fileID: 2800000, guid: e77b01c5175b4805afd2e519881b2bf2, type: 3}
+  grab: {fileID: 2800000, guid: d9c97cdf8e8a4df79c76be03edf3af9a, type: 3}
+  text: {fileID: 2800000, guid: 7e7176306d484c968c0fcaa8e2c53def, type: 3}
+  unavailable: {fileID: 2800000, guid: 33dcc36eb8ec4b5e98b02a814eb309b5, type: 3}
+  horizontal: {fileID: 2800000, guid: a61f55873bdb43eea1097473c502fa9b, type: 3}
+  vertical: {fileID: 2800000, guid: 451bab9699dd4cdfb5982099f0e20a1b, type: 3}
+  diagonalDown: {fileID: 2800000, guid: 14c2409696784cfd8457230ad663ffc1, type: 3}
+  diagonalUp: {fileID: 2800000, guid: 4f35569f75ea4316a92d052b9b2ca62d, type: 3}
 --- !u!1 &5443461709573996078
 GameObject:
   m_ObjectHideFlags: 0
@@ -15923,6 +15949,7 @@ GameObject:
   - component: {fileID: 5263365882817575196}
   - component: {fileID: 1757248560214406501}
   - component: {fileID: 8433574960077517395}
+  - component: {fileID: 5437720195680714088}
   m_Layer: 0
   m_Name: EventSystem
   m_TagString: Untagged
@@ -18760,7 +18787,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -129.99988, y: 0}
+  m_AnchoredPosition: {x: -129.99982, y: 0}
   m_SizeDelta: {x: -268, y: -8}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &8571107280261306978

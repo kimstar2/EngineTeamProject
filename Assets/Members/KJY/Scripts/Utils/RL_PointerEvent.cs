@@ -32,6 +32,8 @@ namespace Members.KJY.Scripts.Utils
         [ShowIf("useUp")]
         public UnityEvent onPointerRightUp;
 
+        internal bool HandlesPress => useDown || useUp;
+
         public void OnPointerEnter(PointerEventData eventData)
         {
             if (!useEnter) return;
