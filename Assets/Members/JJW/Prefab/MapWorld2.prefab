@@ -311,7 +311,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message.MessageRaiser
   eventChannel: {fileID: 11400000, guid: c4432efd6894104428ddf234aa4d80e8, type: 2}
-  ac: {fileID: 9100000, guid: 94b7a5820e0de1d4ca97bddd77b87350, type: 2}
+  ac: {fileID: 9100000, guid: 0c2dbf35a290c514986cc5bc566036dd, type: 2}
   defaultMessage:
   - {fileID: 11400000, guid: 9e7d7cd421dc66a47bf94a262566dbb8, type: 2}
   changeMessageArr:
@@ -1597,9 +1597,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1260047a648b4c2ca9b3e6d88505f086, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.World.WorldMap
-  savedObjects:
-  - id: object-1619098799254084931
-    target: {fileID: 1619098799254084931}
   <MapCamera>k__BackingField: {fileID: 3231306194827729420}
   <Loads>k__BackingField:
   - {fileID: 8644584847173875200}
@@ -1609,6 +1606,12 @@ MonoBehaviour:
   - {fileID: 6489830216839895841}
   - {fileID: 3810580573362973945}
   <BackGround>k__BackingField: {fileID: 7803588555110224972}
+  <MaxSizeBackGround>k__BackingField: {fileID: 0}
+  savedObjects:
+  - id: object-1619098799254084931
+    target: {fileID: 1619098799254084931}
+    rewardFolder: {fileID: 0}
+    pickupReward: {fileID: 0}
 --- !u!1 &5885430442416016395
 GameObject:
   m_ObjectHideFlags: 0
