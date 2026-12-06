@@ -27,7 +27,7 @@ MonoBehaviour:
   <ProgramConBgColor>k__BackingField: {r: 0.72156864, g: 0.70980394, b: 0.72156864, a: 1}
   <OnlyOneProgram>k__BackingField: 1
   <StartPosition>k__BackingField: {x: 0, y: 0}
-  <StartSize>k__BackingField: {x: 600, y: 500}
+  <StartSize>k__BackingField: {x: 600, y: 400}
   <ProgramSystems>k__BackingField:
   - <ProgramState>k__BackingField: 0
     <System>k__BackingField: {fileID: 11400000, guid: 2460307c6cee2c648b8d47deeef6de5d, type: 2}
