@@ -4503,12 +4503,20 @@ PrefabInstance:
       objectReference: {fileID: 1032742334}
     - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: onTestMode
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: parentTransform
       value: 
       objectReference: {fileID: 7343764200928730284}
+    - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
+      propertyPath: testEntryList.Array.size
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
+      propertyPath: 'testEntryList.Array.data[11]'
+      value: 
+      objectReference: {fileID: 11400000, guid: d522469a7a012994f9427408b18e62dc, type: 2}
     - target: {fileID: 5375826118841369536, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: addedParent
       value: 

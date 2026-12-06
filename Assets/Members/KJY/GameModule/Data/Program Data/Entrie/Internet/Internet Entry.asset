@@ -14,7 +14,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Assets.Members.KJY.Scripts.Program.Entry.InternetEntry
   <BaseProgram>k__BackingField: 1
   <ProgramName>k__BackingField: Internet
+  <ExcludeFromSave>k__BackingField: 0
+  <AwakeOpen>k__BackingField: 0
+  <InitiallyLocked>k__BackingField: 0
+  <Password>k__BackingField: 
+  <UseMyPos>k__BackingField: 0
+  <SpawnPos>k__BackingField: {x: 0, y: 0}
+  <RenderOrder>k__BackingField: 0
+  overrideSize: 0
+  startSize: {x: 400, y: 300}
+  minSize: {x: 400, y: 300}
+  maxSize: {x: 800, y: 500}
+  <IsSystemOverride>k__BackingField: 0
+  programSystems: []
+  overrideInstanceLimit: 0
+  onlyOneProgram: 0
+  <UseProgramEvent>k__BackingField: 0
+  <Event>k__BackingField: []
+  <MakeDate>k__BackingField: 
+  <FileSize>k__BackingField: 0
+  <SizeType>k__BackingField: 0
+  <UVLensTargets>k__BackingField: []
   <SearchList>k__BackingField:
   - {fileID: 11400000, guid: 347bb70765a23a74fb6f235406d4facc, type: 2}
   - {fileID: 11400000, guid: 25c3ff5a09527a24a8d8fd418806144b, type: 2}
   - {fileID: 11400000, guid: 3d5653861e2d6864585d0f689af5c7dd, type: 2}
+  - {fileID: 11400000, guid: 34c96fba6bda4b54f842369da8c4f021, type: 2}
