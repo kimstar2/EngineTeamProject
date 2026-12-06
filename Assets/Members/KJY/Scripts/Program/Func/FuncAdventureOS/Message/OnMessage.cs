@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using _TevLib.CoreLib.EventSystem;
 using _TevLib.SoundSystem.Runtime;
-using Members.KJY.Scripts.Player;
 using UnityEngine;
 
 namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
@@ -17,17 +16,9 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
         public readonly SoundClipSO[] SoundClips;
         public readonly bool IsPlayer;
         
-        public OnMessage(RuntimeAnimatorController animCon,MessageListSO msg, Vector2 pos, Dictionary<MessageEventSO,List<Action<ProgramController>>> eventDict, SoundClipSO[] soundClips , bool isPlayer)
-        {
-            AnimCon = animCon;
-            MessageGroup = msg;
-            Position = pos;
-            EventDict = eventDict;
-            SoundClips = soundClips;
-            IsPlayer = isPlayer;
-        }
-        
-        public OnMessage(RuntimeAnimatorController animCon,MessageListSO msg, Vector2 pos, Dictionary<MessageEventSO,List<Action<ProgramController>>> eventDict,List<ProgramSystems> systems, SoundClipSO[] soundClips,bool isPlayer)
+        public OnMessage(RuntimeAnimatorController animCon, MessageListSO msg, Vector2 pos,
+            Dictionary<MessageEventSO, List<Action<ProgramController>>> eventDict,
+            List<ProgramSystems> systems, SoundClipSO[] soundClips, bool isPlayer)
         {
             AnimCon = animCon;
             MessageGroup = msg;

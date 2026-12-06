@@ -826,6 +826,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Utils.Instantiator
   prefab: {fileID: 6671072227302768384, guid: 0734d3329f2f1cc498b10122798a3744, type: 3}
   parent: {fileID: 1900329011}
+  saveKey: desktop.venture
 --- !u!1 &115500943
 GameObject:
   m_ObjectHideFlags: 0
@@ -4609,6 +4610,22 @@ PrefabInstance:
       propertyPath: programBarParent
       value: 
       objectReference: {fileID: 8517903878921732444}
+    - target: {fileID: 2627347157917797190, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
+      propertyPath: enableSaving
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2627347157917797190, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
+      propertyPath: saveFeatures.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2627347157917797190, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
+      propertyPath: saveFeatures.Array.data[0]
+      value:
+      objectReference: {fileID: 94284524}
+    - target: {fileID: 2627347157917797190, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
+      propertyPath: saveFeatures.Array.data[1]
+      value:
+      objectReference: {fileID: 8754750313581076912}
     - target: {fileID: 2627347157917797190, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: startFrameRate
       value: 0
@@ -19694,6 +19711,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Utils.Instantiator
   prefab: {fileID: 6671072227302768384, guid: 0734d3329f2f1cc498b10122798a3744, type: 3}
   parent: {fileID: 571636280221702322}
+  saveKey: start-menu.venture
 --- !u!1 &8762307180046125001
 GameObject:
   m_ObjectHideFlags: 0

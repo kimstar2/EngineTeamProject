@@ -19,7 +19,7 @@ namespace Members.JJW._01.Code
         internal MapWindowSnapJJW Snap { get; private set; }
         public int RoadCount => _worldMap?.Loads?.Length ?? 0;
 
-        private static int _nextMapIndex;
+
         private WorldMap _worldMap;
         private MapEntry _entry;
         private IMapManager _mapManager;
@@ -64,12 +64,7 @@ namespace Members.JJW._01.Code
             _viewport = null;
             PC = pc;
             _mapManager = ServiceLocator.GetService<IMapManager>();
-            if (!_mapManager.TryGet(entry, out _worldMap))
-            {
-                Vector3 position = new(1000f + _nextMapIndex++ * 100f, 1000f, 0f);
-                _worldMap = Instantiate(entry.WorldMap, position, Quaternion.identity);
-                _mapManager.Add(entry, _worldMap);
-            }
+            _worldMap = _mapManager.GetOrCreate(entry);
 
             if (_resize != null) _resize.ConstrainDrag -= ConstrainMaskResize;
             pc.ProgramReadonlyDict.TryGetValue(ProgramState.Resize, out var system);
@@ -94,6 +89,19 @@ namespace Members.JJW._01.Code
                 }
             }
             FitWindowToMap();
+        }
+
+        internal void CaptureView(Members.KJY.Scripts.Core.Saving.SavedWindow state)
+        {
+            state.mapAnchor = mapView.rectTransform.anchorMin;
+            state.mapOffset = mapView.rectTransform.anchoredPosition;
+        }
+
+        internal void RestoreView(Members.KJY.Scripts.Core.Saving.SavedWindow state)
+        {
+            var image = mapView.rectTransform;
+            image.anchorMin = image.anchorMax = state.mapAnchor;
+            image.anchoredPosition = state.mapOffset;
         }
 
         private void FitWindowToMap()

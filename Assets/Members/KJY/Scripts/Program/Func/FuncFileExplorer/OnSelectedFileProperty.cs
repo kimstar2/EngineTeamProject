@@ -26,6 +26,13 @@ namespace Members.KJY.Scripts.Program.Func.FuncFileExplorer
             MakePath(path);
         }
         
+        internal OnSelectedFileProperty(ProgramEntry entry, ProgramEntry[] contents, string path)
+        {
+            SendingEntry = entry;
+            Entries = contents;
+            Path = path;
+        }
+
         private void MakePath(List<FileEntry> path)
         {
             StringBuilder sb = new StringBuilder();

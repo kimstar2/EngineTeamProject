@@ -1,4 +1,5 @@
 using Members.KJY.Scripts.Program;
+using Members.KJY.Scripts.Core.Saving;
 using Members.KJY.Scripts.Utils;
 using System.Collections.Generic;
 using UnityEngine;
@@ -152,6 +153,25 @@ namespace Members.JJW._01.Code
                 partner._links.Add((theirRoad, -myDirection, this, myRoad));
                 NotifyConnection(partner, true);
             }
+        }
+
+        internal void CaptureLinks(int index, List<MapWindowSnapJJW> windows, List<SavedRoadLink> output)
+        {
+            foreach (var link in _links)
+            {
+                int other = windows.IndexOf(link.other);
+                if (other > index) output.Add(new SavedRoadLink { road = link.road, other = other,
+                    otherRoad = link.otherRoad, direction = link.direction });
+            }
+        }
+
+        internal void RestoreLink(SavedRoadLink state, MapWindowSnapJJW other)
+        {
+            var link = (state.road, state.direction, other, state.otherRoad);
+            if (!TryGetConnectedEnds(link, out _, out _, out _)) return;
+            _links.Add(link);
+            other._links.Add((state.otherRoad, -state.direction, this, state.road));
+            NotifyConnection(other, true);
         }
 
         private bool IsEndInUse(int road, Vector2Int direction)

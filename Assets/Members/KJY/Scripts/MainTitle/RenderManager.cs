@@ -1,6 +1,6 @@
 ﻿using Cysharp.Threading.Tasks;
 using DG.Tweening;
-using Members.KJY.Scripts.Program.Entry;
+using Members.KJY.Scripts.Core.Saving;
 using Members.KJY.Scripts.Utils.TweenUtils;
 using NaughtyAttributes;
 using UnityEngine;
@@ -33,11 +33,15 @@ namespace Members.KJY.Scripts.MainTitle
                 Destroy(gameObject);
         }
         
-        public void OnStartGame()
+        public void OnStartGame() => EnterGame(false);
+        public void OnContinueGame() => EnterGame(true);
+
+        private void EnterGame(bool resume)
         {
             if (_returning || _fadeTexture != null) return;
 
-            FileEntryState.StartSession();
+            if (resume && !GameSaveSession.SelectContinue()) return;
+            if (!resume) GameSaveSession.SelectNew();
             ApplyTexture();
             canvasGroup.blocksRaycasts = true;
             

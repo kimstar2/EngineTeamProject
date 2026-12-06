@@ -1,4 +1,5 @@
 using System;
+using Members.KJY.Scripts.Core.Saving;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -45,6 +46,35 @@ namespace Members.KJY.Scripts.Program.Entry
                     return;
             }
             Changed?.Invoke(change);
+        }
+
+        public void Capture(GameSaveData data, SaveAssetCatalog assets)
+        {
+            data.unlocked.Clear();
+            foreach (var entry in _unlocked)
+                if (assets.Id(entry) is string id) data.unlocked.Add(id);
+
+            data.additions.Clear();
+            foreach (var pair in _contents)
+            {
+                string folder = assets.Id(pair.Key);
+                if (folder == null) continue;
+                foreach (var entry in pair.Value)
+                    if (!pair.Key.ProgramList.Contains(entry) && assets.Id(entry) is string item)
+                        data.additions.Add(new FolderAddition { folder = folder, item = item });
+            }
+        }
+
+        public void Restore(GameSaveData data, SaveAssetCatalog assets)
+        {
+            foreach (string id in data.unlocked)
+                if (assets.Find<ProgramEntry>(id) is ProgramEntry entry) _unlocked.Add(entry);
+            foreach (var addition in data.additions)
+            {
+                var folder = assets.Find<FileEntry>(addition.folder);
+                var item = assets.Find<ProgramEntry>(addition.item);
+                if (folder && item) Apply(new OnFileEntryChange(folder, FileEntryAction.AddEntry, item));
+            }
         }
 
         private bool ContainsFolder(FileEntry root, FileEntry target, HashSet<FileEntry> visited)

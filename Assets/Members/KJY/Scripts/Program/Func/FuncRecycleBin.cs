@@ -1,11 +1,10 @@
 ﻿using System.Collections.Generic;
-using Members.KJY.Scripts.Check;
 using NaughtyAttributes;
 using UnityEngine;
 
 namespace Members.KJY.Scripts.Program.Func
 {
-    public class FuncRecycleBin : ProgramFunc , IRequiredPooling
+    public class FuncRecycleBin : ProgramFunc
     {
         [Header("Cell Setting")] 
         [HorizontalLine(color:EColor.Gray)] 

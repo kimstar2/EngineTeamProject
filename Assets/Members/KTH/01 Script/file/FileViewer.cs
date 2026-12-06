@@ -26,7 +26,7 @@ public class FileViewer : MonoBehaviour
             if (programEntry.BaseProgram != ProgramType.File) continue;
             var file = (FileEntry)programEntry;
             FileOpen fileOpen = Instantiate(_filePrefab, _fileContent);
-            fileOpen.SetData(file, selectedFile => SelectFile(selectedFile, fileOpen));
+            fileOpen.SetData(file, this);
         }
     }
 
@@ -49,8 +49,5 @@ public class FileViewer : MonoBehaviour
     {
         _viewerPanel.SetActive(false);
     }
-    public PasswordWindow GetPasswordWindow()
-    {
-        return _passwordWindow;
-    }
+
 }

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using _TevLib.CoreLib;
 using _TevLib.CoreLib.EventSystem;
-using Members.KJY.Scripts.Check;
 using Members.KJY.Scripts.Program;
 using Members.KJY.Scripts.Program.Entry;
 using Members.KJY.Scripts.Program.Error;
@@ -14,14 +13,12 @@ using Members.KJY.Scripts.Program.TaskBar;
 using Members.KJY.Scripts.Utils.Mono;
 using NaughtyAttributes;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace Members.KJY.Scripts.Core.Services
 {
-    public class ProgramManager : MonoBehaviour , IProgramManager , IRequiredPooling
+    public class ProgramManager : MonoBehaviour , IProgramManager
     {
         [SerializeField] private EventChannelSO eventChannel;
-        [SerializeField] private Key testKey;
         [field:Header("Game Setting")]
         [field:HorizontalLine(color:EColor.Gray)]
         [field:SerializeField] public ProgramController ProgramControllerPrefab {get; private set;}
@@ -29,7 +26,6 @@ namespace Members.KJY.Scripts.Core.Services
         [SerializeField] private MonoRect backProgramTask;
         [SerializeField] private MonoRect frontProgramTask;
         [SerializeField] private Transform programBarParent;
-        [SerializeField] private ProgramInfoSO testProgramData;
 
         [Header("Error Setting")] 
         [HorizontalLine(color: EColor.Gray)]
@@ -49,6 +45,8 @@ namespace Members.KJY.Scripts.Core.Services
         private readonly List<ProgramController> _enterList = new();
         private readonly HashSet<UnityEngine.Object> _onlyOneSet = new();
         
+        internal ProgramController FocusedWindow => _crtPCon.Value;
+        internal IEnumerable<ProgramController> OpenWindows => _programChain.Keys;
         private bool _dontSetNext;
 
         private void Awake()
@@ -70,14 +68,8 @@ namespace Members.KJY.Scripts.Core.Services
         private void HandleMessage(OnMessage msgEvt)
         {
             MessageEntry messageEntry = ScriptableObject.CreateInstance<MessageEntry>();
-            messageEntry.SetAudio(msgEvt.SoundClips);
-            if (msgEvt.IsPlayer)
-                messageEntry.IsPlayer();
-            if (msgEvt.Systems.Count > 0)
-                messageEntry.SetMessageData(msgEvt.AnimCon,msgEvt.MessageGroup,msgEvt.EventDict,msgEvt.Systems);
-            else
-                messageEntry.SetMessageData(msgEvt.AnimCon,msgEvt.MessageGroup,msgEvt.EventDict);
-            
+            messageEntry.Initialize(msgEvt.AnimCon, msgEvt.MessageGroup, msgEvt.EventDict,
+                msgEvt.SoundClips, msgEvt.IsPlayer, msgEvt.Systems);
             messageEntry.SetSpawnPos(msgEvt.Position);
             MakeChain(messageInfo,messageEntry);
         }
@@ -97,20 +89,6 @@ namespace Members.KJY.Scripts.Core.Services
             eventChannel.RemoveListener<OnSelectedFileProperty>(HandleSelectedFileProp);
             eventChannel.RemoveListener<OnFileEntryChange>(FileEntryState.Current.Apply);
         }
-
-
-        private void Update()
-        {
-            if (Keyboard.current[testKey].wasPressedThisFrame)
-                Test();
-        }
-
-        [ContextMenu("Test")]
-        public void Test()
-        {
-            // MakeChain(testProgramData);
-        }
-
 
         public ProgramController MakeChain(ProgramInfoSO programData, ProgramEntry entry) // 프로그램 키는거
         {
@@ -148,7 +126,7 @@ namespace Members.KJY.Scripts.Core.Services
                 closedSystem.OnExecute += HandleProgramClose;
             
             program.ChangeState(SystemInvoker.ProgramManager, ProgramState.Opened);
-            ChangePCon(program);
+            _crtPCon.Value = program;
             
             return program;
         }
@@ -159,11 +137,6 @@ namespace Members.KJY.Scripts.Core.Services
             return program.Length > 0;
         }
 
-        public void MakeChain(ProgramInfoSO programData)
-        {
-            // TODO : TestMake
-        }
-        
         #region Handle
         
         private void HandleClicked(ProgramController obj, ProgramState state)
@@ -175,7 +148,7 @@ namespace Members.KJY.Scripts.Core.Services
                 _enterList.Add(obj);
             }
                 
-            ChangePCon(obj);
+            _crtPCon.Value = obj;
             _dontSetNext = false;
         }
 
@@ -206,7 +179,7 @@ namespace Members.KJY.Scripts.Core.Services
             _enterList.Remove(obj.ProgramCon);
             if (_enterList.Count == 0) return;
             var nextPCon = _enterList[^1];
-            ChangePCon(nextPCon);
+            _crtPCon.Value = nextPCon;
         }
 
         private void HandleProgramMinimized(ProgramSystemBase obj)
@@ -214,7 +187,7 @@ namespace Members.KJY.Scripts.Core.Services
             _enterList.Remove(obj.ProgramCon);
             if (_enterList.Count == 0) return;
             var nextPCon = _enterList[^1];
-            ChangePCon(nextPCon);
+            _crtPCon.Value = nextPCon;
         }
 
         #endregion
@@ -246,11 +219,6 @@ namespace Members.KJY.Scripts.Core.Services
             if (getState == ProgramState.None) return;
                 
             next.ChangeState(SystemInvoker.ProgramManager, getState);
-        }
-        
-        private void ChangePCon(ProgramController obj)
-        {
-            _crtPCon.Value = obj;
         }
         
         #endregion

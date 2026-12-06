@@ -1,4 +1,3 @@
-using FileExplorerFunc = Members.KJY.Scripts.Program.Func.FuncFileExplorer.FuncFileExplorer;
 using System.Collections;
 using System.Collections.Generic;
 using _TevLib.ServiceLocatorSystem;
@@ -15,10 +14,6 @@ namespace Members.KJY.Scripts.Program.Func
         [SerializeField] private DownloadItem _downloadItemPrefab;
         [SerializeField] private Transform _downloadContent;
         [SerializeField] private float _downloadDuration = 5f;
-
-        [Header("File Setting")]
-        [SerializeField] private ProgramInfoSO _fileInfoBase;
-        [SerializeField] private FileExplorerFunc _fileExplorerPrefab;
 
         private readonly List<DownloadItem> _downloadItems = new();
         private readonly List<float> _progressList = new();
@@ -86,8 +81,8 @@ namespace Members.KJY.Scripts.Program.Func
                 _progressList[i] += Time.deltaTime / Mathf.Max(0.1f, _downloadDuration);
                 item.SetProgress(_progressList[i]);
 
-                if (item.IsCompleted)
-                    CreateDesktopFile(item.FileData);
+                if (item.IsCompleted && item.FileData != null)
+                    _applicationManager?.MakeFile(item.FileData);
             }
 
             if (_downloadItems.TrueForAll(item => item == null || item.IsCompleted))
@@ -95,21 +90,6 @@ namespace Members.KJY.Scripts.Program.Func
                 _isDownloading = false;
                 StartCoroutine(CloseDownloadWindow());
             }
-        }
-
-        private void CreateDesktopFile(FileEntry fileData)
-        {
-            if (fileData == null || _applicationManager == null) return;
-            if (_fileInfoBase == null || _fileExplorerPrefab == null) return;
-
-            FileExplorerFunc explorer = Instantiate(_fileExplorerPrefab);
-            explorer.SetFileData(fileData);
-
-            ProgramInfoSO realInfo = Instantiate(_fileInfoBase);
-            realInfo.SetName(fileData.ProgramName);
-            realInfo.AddFunc(explorer);
-
-            _applicationManager.Make(realInfo, fileData);
         }
 
         private IEnumerator CloseDownloadWindow()

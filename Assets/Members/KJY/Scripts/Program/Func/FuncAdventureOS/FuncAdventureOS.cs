@@ -6,11 +6,12 @@ using Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message;
 using Members.KJY.Scripts.Program.System;
 using NaughtyAttributes;
 using UnityEngine;
+using Members.KJY.Scripts.Core.Saving;
 using NotImplementedException = System.NotImplementedException;
 
 namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS
 {
-    public class FuncAdventureOS : ProgramFunc
+    public class FuncAdventureOS : ProgramFunc, IWindowSaveFeature
     {
         [Header("AdventureOS Life Cycle")]
         [HorizontalLine(color:EColor.Gray)]
@@ -25,6 +26,16 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS
         private IMapManager _mapManager;
         private ProgramSystemBase _closeToken;
         private bool _gameStarted;
+        public void CaptureWindow(SavedWindow state, SaveAssetCatalog assets) => state.adventureStarted = _gameStarted;
+
+        public void RestoreWindow(SavedWindow state, SaveAssetCatalog assets)
+        {
+            if (!state.adventureStarted || _messageRaiser.TutorialCompleted) return;
+            intro.StopIntro();
+            intro.gameObject.SetActive(false);
+            start.EnterImmediately();
+            _gameStarted = true;
+        }
 
         public override bool CanClose => _messageRaiser.TutorialCompleted || !_gameStarted;
 

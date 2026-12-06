@@ -4407,6 +4407,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1260047a648b4c2ca9b3e6d88505f086, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.World.WorldMap
+  savedObjects:
+  - id: object-1595903198251516392
+    target: {fileID: 1595903198251516392}
+  - id: object-2994753065311594703
+    target: {fileID: 2994753065311594703}
+  - id: object-337923349039982119
+    target: {fileID: 337923349039982119}
+  - id: object-4924620240233734996
+    target: {fileID: 4924620240233734996}
+  - id: object-8100424899300456300
+    target: {fileID: 8100424899300456300}
+  - id: object-9135859862712330427
+    target: {fileID: 9135859862712330427}
+  - id: object-985338639260496309
+    target: {fileID: 985338639260496309}
   <MapCamera>k__BackingField: {fileID: 3231306194827729420}
   <Loads>k__BackingField:
   - {fileID: 8386494047540241366}

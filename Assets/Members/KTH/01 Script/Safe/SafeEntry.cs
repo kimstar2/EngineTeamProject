@@ -17,11 +17,14 @@ namespace Members.KJY.Scripts.Program.Entry
             Password = dialCode;
         }
 
+        internal void RestoreOpened() => _opened = true;
+
         public void Open()
         {
             if (_opened) return;
             _opened = true;
             OnPasswordSuccess?.Invoke();
+            Core.Saving.GameSaveSession.RequestPuzzleSave();
         }
 
         public void Close()

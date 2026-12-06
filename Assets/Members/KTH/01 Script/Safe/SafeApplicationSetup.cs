@@ -21,6 +21,8 @@ public class SafeApplicationSetup : MonoBehaviour
     
     private ApplicationOpener _applicationOpener;
     private SafeEntry _safeEntry;
+    internal SafeEntry Entry => _safeEntry;
+    internal bool Opened { get; private set; }
     
 
     private void Awake()
@@ -29,6 +31,7 @@ public class SafeApplicationSetup : MonoBehaviour
 
         _safeEntry = ScriptableObject.CreateInstance<SafeEntry>();
         _safeEntry.Init(ProgramRenderOrder.BackProgramTask, dialCode);
+        if (Opened) _safeEntry.RestoreOpened();
         _safeEntry.OnPasswordSuccess += OpenSafe;
 
         _applicationOpener.Init(safeInfo, _safeEntry);
@@ -36,9 +39,21 @@ public class SafeApplicationSetup : MonoBehaviour
 
     private void OpenSafe()
     {
-        if (safeRenderer != null && openedSprite != null)
-            safeRenderer.sprite = openedSprite;
+        ApplyOpenedSprite();
         onOpen?.Invoke();
+    }
+
+    private void ApplyOpenedSprite()
+    {
+        Opened = true;
+        if (safeRenderer != null && openedSprite != null) safeRenderer.sprite = openedSprite;
+    }
+
+    internal void RestoreOpened()
+    {
+        ApplyOpenedSprite();
+        if (TryGetComponent(out BoxCollider2D trigger)) trigger.enabled = false;
+        if (_safeEntry != null) _safeEntry.RestoreOpened();
     }
 
     private void OnDestroy()

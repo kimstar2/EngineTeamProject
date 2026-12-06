@@ -903,13 +903,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.ProgramConnector
   eventChannel: {fileID: 11400000, guid: c4432efd6894104428ddf234aa4d80e8, type: 2}
-  testKey: 27
   <ProgramControllerPrefab>k__BackingField: {fileID: 7616028829886333550, guid: b2f73947c903d81458659efc27cc54b6, type: 3}
   <ProgramBarPrefab>k__BackingField: {fileID: 1561226184655720589, guid: 9eb09aed4fbad97489800e5a4199b226, type: 3}
   backProgramTask: {fileID: 0}
   frontProgramTask: {fileID: 0}
   programBarParent: {fileID: 0}
-  testProgramData: {fileID: 11400000, guid: 357ebcdbd8781e148bff6a7f19e95476, type: 2}
   errorMessage: {fileID: 11400000, guid: dea4d8e54ffaca24aa27ce38fc6dc4fd, type: 2}
   messageInfo: {fileID: 11400000, guid: 73fb9562636d30b4096d32a3f1654ab5, type: 2}
   filePropInfo: {fileID: 11400000, guid: 1939fbdfb9007824bb293170730c927f, type: 2}

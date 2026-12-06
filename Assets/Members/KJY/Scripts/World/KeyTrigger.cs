@@ -19,6 +19,8 @@ namespace Members.KJY.Scripts.World
         [SerializeField] private UnityEvent onKeyPressed;
 
         private bool _canKeyInput = true;
+        internal bool Consumed => once && !_canKeyInput;
+        internal void RestoreConsumed(bool consumed) => _canKeyInput = !consumed;
 
 
         private void Update()

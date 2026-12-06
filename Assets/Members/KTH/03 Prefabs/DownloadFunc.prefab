@@ -48,8 +48,6 @@ MonoBehaviour:
   _downloadItemPrefab: {fileID: 6026834270158703907, guid: 38f5bdbc35f739b4b8bfece2730cb685, type: 3}
   _downloadContent: {fileID: 5696426834667628133}
   _downloadDuration: 5
-  _filePrefab: {fileID: 0}
-  _desktopContent: {fileID: 0}
 --- !u!1001 &7273028313413693171
 PrefabInstance:
   m_ObjectHideFlags: 0

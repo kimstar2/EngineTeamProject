@@ -29,7 +29,7 @@ namespace Members.KJY.Scripts.Utils.TweenUtils
         {
             base.MonoInit();
 
-            _id = transformID.GetHashCode();
+            if (usingID && transformID) _id = transformID.GetHashCode();
 
             if (TargetTransform is RectTransform rect)
                 Rect = rect;
@@ -40,7 +40,7 @@ namespace Members.KJY.Scripts.Utils.TweenUtils
 
         public void KillTween()
         {
-            if (usingID)
+            if (usingID && transformID)
                 DOTween.Kill(_id);
             else
                 CurrentTween?.Kill();
@@ -50,7 +50,8 @@ namespace Members.KJY.Scripts.Utils.TweenUtils
 
         protected void SetBase()
         {
-            CurrentTween.SetId(_id).SetEase(Ease);
+            if (usingID && transformID) CurrentTween.SetId(_id);
+            CurrentTween.SetEase(Ease);
         }
 
     }

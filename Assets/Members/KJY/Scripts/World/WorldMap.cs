@@ -1,4 +1,5 @@
 ﻿using Members.JJW._01.Code;
+using Members.KJY.Scripts.Core.Saving;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -14,6 +15,31 @@ namespace Members.KJY.Scripts.World
         [field:SerializeField] public Collider2D[] MapColliders { get; private set; }
         [field:SerializeField] public Renderer BackGround { get; private set; }
         [field:SerializeField] public Renderer MaxSizeBackGround { get; private set; }
+        [SerializeField] private MapSaveBinding[] savedObjects = global::System.Array.Empty<MapSaveBinding>();
+
+        internal MapSaveBinding BindingFor(Members.KJY.Scripts.Program.Entry.SafeEntry safe) =>
+            global::System.Array.Find(savedObjects, b => b.Safe == safe);
+
+        internal MapSaveBinding BindingFor(string id) => global::System.Array.Find(savedObjects, b => b.Id == id);
+
+        internal void Capture(SavedMap state, SaveAssetCatalog assets)
+        {
+            state.objects.Clear();
+            foreach (var binding in savedObjects)
+                if (binding.Capture(assets) is SavedMapObject item) state.objects.Add(item);
+            if (TryGetComponent(out RainWellJJW well))
+            {
+                state.waterStage = well.Stage;
+                state.wellFilling = well.Filling;
+            }
+        }
+
+        internal void Restore(SavedMap state, SaveAssetCatalog assets)
+        {
+            foreach (var binding in savedObjects) binding.Restore(state, assets);
+            if (TryGetComponent(out RainWellJJW well)) well.RestoreStage(state.waterStage, state.wellFilling);
+        }
+
         private RenderTexture _mapTexture;
         private int _visibleWindows;
         

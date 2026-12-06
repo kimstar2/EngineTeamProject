@@ -25,13 +25,13 @@ namespace Members.KJY.Scripts.Program.ApplicationSystem
 
         public void Init(ProgramInfoSO info, ProgramEntry entry, bool allowAwakeOpen)
         {
-            ProgramInfo = Instantiate(info);
+            ProgramInfo = info.Copy();
 
             DataBinder.Init(ProgramInfo, entry);
             GetModule<EntryIconView>().Bind(entry);
             Opener.Init(ProgramInfo,entry);
             
-            if (allowAwakeOpen && entry.AwakeOpen)
+            if (allowAwakeOpen && entry.AwakeOpen && !Core.Saving.GameSaveSession.RestoringWindows)
                 Opener.OpenProgram();
         }
 

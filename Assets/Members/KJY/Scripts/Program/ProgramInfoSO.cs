@@ -48,6 +48,15 @@ namespace Members.KJY.Scripts.Program
         [field: SerializeField] public Vector2 MinSize { get; private set; } = new(400f, 300f);
         [field:SerializeField] public Vector2 MaxSize { get; private set; } = new(800f, 500f);
 
+        public ProgramInfoSO Definition { get; private set; }
+
+        public ProgramInfoSO Copy()
+        {
+            var copy = Instantiate(this);
+            copy.Definition = Definition ? Definition : this;
+            return copy;
+        }
+
         public void AddFunc(ProgramFunc func)
         {
             FuncPrefabs.Add(func);

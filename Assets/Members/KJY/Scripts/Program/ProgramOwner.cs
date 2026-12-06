@@ -35,7 +35,7 @@ namespace Members.KJY.Scripts.Program
             {
                 FuncFileExplorer explorer = Instantiate(fileExplorerBase);
                 explorer.SetFileData(fileEntry);
-                ProgramInfoSO realInfo = Instantiate(fileBase);
+                ProgramInfoSO realInfo = fileBase.Copy();
                 realInfo.SetName(fileEntry.ProgramName);
                 realInfo.AddFunc(explorer);
                 MyProgram = _programManager.MakeChain(realInfo, fileEntry);

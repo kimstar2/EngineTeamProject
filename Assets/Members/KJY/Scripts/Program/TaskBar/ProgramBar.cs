@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using _TevLib.ModuleSystem;
-using Members.KJY.Scripts.Check;
 using Members.KJY.Scripts.Program.Entry;
 using Members.KJY.Scripts.Program.System;
 using Members.KJY.Scripts.Utils.Mono;
@@ -12,7 +11,7 @@ using UnityEngine.Events;
 
 namespace Members.KJY.Scripts.Program.TaskBar
 {
-    public class ProgramBar : ModuleOwner , IRequiredPooling , IProgramBar
+    public class ProgramBar : ModuleOwner , IProgramBar
     {
         [field:SerializeField] public MonoRect ClosePos {get; private set;}
         

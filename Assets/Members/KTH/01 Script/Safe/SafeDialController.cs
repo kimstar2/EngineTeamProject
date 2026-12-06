@@ -65,6 +65,18 @@ public class SafeDialController : MonoBehaviour
         dials[index].numberText.text = dials[index].value.ToString();
     }
 
+    internal int[] Capture() => Array.ConvertAll(dials, dial => dial.value);
+
+    internal void Restore(int[] values)
+    {
+        if (values == null) return;
+        for (int i = 0; i < Mathf.Min(values.Length, dials.Length); i++)
+        {
+            dials[i].value = Mathf.Clamp(values[i], 0, 9);
+            UpdateDisplay(i);
+        }
+    }
+
     private void CheckPassword()
     {
         string currentCode = "";
