@@ -6,6 +6,7 @@ using Members.KJY.Scripts.Utils;
 using System;
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 
@@ -14,9 +15,9 @@ namespace Members.KJY.Scripts.Player
     public class PlayerController : ModuleOwner
     {
         [SerializeField] private PlayerInputSO playerInputData;
-
-        public PlayerSound PlayerSound { get; private set; }
+        [SerializeField] private UnityEvent onEsc;
         
+        public PlayerSound PlayerSound { get; private set; }
         
         protected override void InitializeModules()
         {
@@ -30,6 +31,9 @@ namespace Members.KJY.Scripts.Player
             if (keyboard == null) return;
 
             bool on = false;
+            if (keyboard.escapeKey.wasPressedThisFrame)
+                onEsc?.Invoke();
+            
             if (keyboard.backspaceKey.wasPressedThisFrame)
             {
                 PlayerSound.KeyBackSpaceBar();
