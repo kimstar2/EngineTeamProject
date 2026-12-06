@@ -31,9 +31,9 @@ MonoBehaviour:
   onlyOneProgram: 0
   <UseProgramEvent>k__BackingField: 0
   <Event>k__BackingField: []
-  <MakeDate>k__BackingField: 
-  <FileSize>k__BackingField: 0
-  <SizeType>k__BackingField: 0
+  <MakeDate>k__BackingField: "2023\uB144 06\uC6D4 02\uC77C \uAE08\uC694\uC77C, \uC624\uD6C4 12:22"
+  <FileSize>k__BackingField: 8
+  <SizeType>k__BackingField: 1
   <UVLensTargets>k__BackingField: []
   <SearchList>k__BackingField:
   - {fileID: 11400000, guid: 347bb70765a23a74fb6f235406d4facc, type: 2}

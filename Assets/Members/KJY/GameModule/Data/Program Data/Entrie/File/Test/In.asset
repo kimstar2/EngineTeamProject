@@ -31,7 +31,7 @@ MonoBehaviour:
   <UseProgramEvent>k__BackingField: 0
   <Event>k__BackingField: []
   <WriteDate>k__BackingField: 
-  <FileSize>k__BackingField: 0
+  <FileSize>k__BackingField: 1
   <SizeType>k__BackingField: 0
   <ProgramList>k__BackingField:
   - {fileID: 11400000, guid: bccf0182ddb720f48b5300bba3512061, type: 2}
@@ -39,3 +39,4 @@ MonoBehaviour:
   <InFile>k__BackingField:
     m_PersistentCalls:
       m_Calls: []
+  <MakeDate>k__BackingField: "2023\uB144 06\uC6D4 02\uC77C \uAE08\uC694\uC77C, \uC624\uC804 11:45"

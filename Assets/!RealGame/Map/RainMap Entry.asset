@@ -48,8 +48,8 @@ MonoBehaviour:
   onlyOneProgram: 1
   <UseProgramEvent>k__BackingField: 0
   <Event>k__BackingField: []
-  <MakeDate>k__BackingField: 
-  <FileSize>k__BackingField: 0
+  <MakeDate>k__BackingField: "2023\uB144 06\uC6D4 02\uC77C \uAE08\uC694\uC77C, \uC624\uC804 5:35"
+  <FileSize>k__BackingField: 126
   <SizeType>k__BackingField: 0
   <UVLensTargets>k__BackingField: []
   <WorldMap>k__BackingField: {fileID: 8787171250651386493, guid: e073fc2c3d2c72f4b838ba5064572aaf, type: 3}
