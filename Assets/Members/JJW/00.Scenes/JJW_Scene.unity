@@ -405,6 +405,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7709627475553062748, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
+      propertyPath: fileEntry
+      value: 
+      objectReference: {fileID: 11400000, guid: 940a2269a5e4b764bb60d52a3cdf7104, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -953,9 +957,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.JJW._01.Code.DesktopMapWindowsJJW
   placeAfter: {fileID: 11400000, guid: 40d4b885d0524386a63aa8e1b1b6b75e, type: 2}
-  maps:
-  - {fileID: 11400000, guid: 20ac598c6ceef6642b5051205b76b331, type: 2}
-  - {fileID: 11400000, guid: 2d1632b1a4de4c1d96169dbf79936c82, type: 2}
+  shortcuts:
+  - entry: {fileID: 11400000, guid: 20ac598c6ceef6642b5051205b76b331, type: 2}
+    settings: {fileID: 11400000, guid: ba4a7d83af354e7c9b9c64d85a11ddba, type: 2}
+  - entry: {fileID: 11400000, guid: 2d1632b1a4de4c1d96169dbf79936c82, type: 2}
+    settings: {fileID: 11400000, guid: 0f9fbf556cf34131b8ba74b38e23cd09, type: 2}
+  inventory: {fileID: 11400000, guid: 940a2269a5e4b764bb60d52a3cdf7104, type: 2}
 --- !u!1 &1835729552
 GameObject:
   m_ObjectHideFlags: 0

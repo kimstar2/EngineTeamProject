@@ -10,6 +10,7 @@ namespace Members.JJW._01.Code
         [SerializeField] private MapEntry rainMap;
         [SerializeField] private SpriteRenderer well;
         [SerializeField] private Sprite[] waterStages;
+        [SerializeField] private WellNotePickupJJW notePickup;
 
         private RainViewportJJW _rain;
         private int _connections;
@@ -22,6 +23,7 @@ namespace Members.JJW._01.Code
         {
             _stage = Mathf.Clamp(stage, 0, waterStages.Length);
             if (_stage > 0) well.sprite = waterStages[_stage - 1];
+            if (notePickup != null) notePickup.SetWaterFull(_stage == waterStages.Length);
             if (filling && !_started && _stage < waterStages.Length)
             {
                 _started = true;
@@ -69,6 +71,7 @@ namespace Members.JJW._01.Code
                 well.sprite = waterStages[i];
                 _stage = i + 1;
             }
+            if (notePickup != null) notePickup.SetWaterFull(true);
             StopRainIfFinished();
             Members.KJY.Scripts.Core.Saving.GameSaveSession.RequestPuzzleSave();
         }

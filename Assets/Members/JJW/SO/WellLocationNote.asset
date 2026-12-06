@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24261602f5d24897a0d20e9952ba5b9b, type: 3}
+  m_Name: WellLocationNote
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Entry.NotepadEntry
+  <BaseProgram>k__BackingField: 3
+  <ProgramName>k__BackingField: "\uc704\uce58\uac00 \uc801\ud78c \uc885\uc774"
+  <AwakeOpen>k__BackingField: 0
+  <InitiallyLocked>k__BackingField: 0
+  <Password>k__BackingField: 
+  <UseMyPos>k__BackingField: 0
+  <SpawnPos>k__BackingField: {x: 0, y: 0}
+  <RenderOrder>k__BackingField: 0
+  overrideSize: 0
+  startSize: {x: 400, y: 300}
+  minSize: {x: 400, y: 300}
+  maxSize: {x: 800, y: 500}
+  <IsSystemOverride>k__BackingField: 0
+  programSystems: []
+  overrideInstanceLimit: 0
+  onlyOneProgram: 0
+  <UseProgramEvent>k__BackingField: 0
+  <Event>k__BackingField: []
+  <MakeDate>k__BackingField: 
+  <FileSize>k__BackingField: 1
+  <SizeType>k__BackingField: 0
+  <TextWrapMode>k__BackingField: 1
+  <DefaultContent>k__BackingField: "\ubb38 \uc55e\uc5d0 \uac78\ub9b0 \uc61b \uac04\ud310\uc5d0 \u2018\uc5ec\uc6b8 \uc18c\ub9ac\ubc29\u2019\uc774\ub77c\uace0 \uc801\ud600 \uc788\uc5b4.\n\uacc4\ub2e8\uc744 \ud55c \uce35 \uc62c\ub77c\uc654\uc5b4. \ub098 \uc5ec\uae30 \uc788\uc5b4."
