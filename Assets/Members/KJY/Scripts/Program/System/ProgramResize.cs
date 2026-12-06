@@ -36,7 +36,9 @@ namespace Members.KJY.Scripts.Program.System
         public bool IsRaycastLocationValid(Vector2 screenPoint, Camera eventCamera) =>
             GetDirection(screenPoint, eventCamera) != Vector2Int.zero;
 
-        private Vector2Int GetDirection(Vector2 screenPoint, Camera eventCamera)
+        internal Vector2Int ActiveDirection => _pointerId.HasValue ? _dragDirection : Vector2Int.zero;
+
+        internal Vector2Int GetDirection(Vector2 screenPoint, Camera eventCamera)
         {
             if (ProgramData == null || !RectTransformUtility.ScreenPointToLocalPointInRectangle(
                     Rect.Rect, screenPoint, eventCamera, out var point))

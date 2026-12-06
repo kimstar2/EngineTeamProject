@@ -19,6 +19,8 @@ namespace Members.KJY.Scripts.Utils
         [SerializeField] private bool useUp; 
         [ShowIf("useUp")] public UnityEvent onPointerUp;
         
+        internal bool HandlesPress => useDown || useUp;
+
         public void OnPointerEnter(PointerEventData eventData)
         {
             if (useEnter)

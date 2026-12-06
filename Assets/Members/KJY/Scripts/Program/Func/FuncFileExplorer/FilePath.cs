@@ -15,6 +15,7 @@ namespace Members.KJY.Scripts.Program.Func.FuncFileExplorer
         private int _myIndex;
         
         public event Action<int> OnClick;
+        internal bool CanClick => _canClick;
 
         public void SetCanClick(bool canClick)
         {
