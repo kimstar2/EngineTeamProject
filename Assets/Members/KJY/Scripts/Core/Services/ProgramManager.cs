@@ -48,6 +48,7 @@ namespace Members.KJY.Scripts.Core.Services
         
         internal ProgramController FocusedWindow => _crtPCon.Value;
         internal IEnumerable<ProgramController> OpenWindows => _programChain.Keys;
+        internal event Action<ProgramController> WindowOpened;
         private bool _dontSetNext;
 
         internal Tween PlayRestoredWindowOpen(ProgramController window, float delay)
@@ -117,7 +118,10 @@ namespace Members.KJY.Scripts.Core.Services
             eventChannel.RemoveListener<OnFileEntryChange>(FileEntryState.Current.Apply);
         }
 
-        public ProgramController MakeChain(ProgramInfoSO programData, ProgramEntry entry) // 프로그램 키는거
+        public ProgramController MakeChain(ProgramInfoSO programData, ProgramEntry entry)
+            => MakeChain(programData, entry, restoring: false);
+
+        internal ProgramController MakeChain(ProgramInfoSO programData, ProgramEntry entry, bool restoring)
         {
             var limitKey = entry.GetInstanceLimitKey(programData);
             if (limitKey != null && !_onlyOneSet.Add(limitKey))
@@ -154,6 +158,7 @@ namespace Members.KJY.Scripts.Core.Services
             
             program.ChangeState(SystemInvoker.ProgramManager, ProgramState.Opened);
             _crtPCon.Value = program;
+            if (!restoring) WindowOpened?.Invoke(program);
             
             return program;
         }

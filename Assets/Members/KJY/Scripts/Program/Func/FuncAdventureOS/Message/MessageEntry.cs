@@ -14,6 +14,7 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
         public Dictionary<MessageEventSO,List<Action<ProgramController>>> EventDict { get; private set; }
 
         public SoundClipSO[] SoundClips { get; private set; }
+        internal bool IsPlayer { get; private set; }
 
         internal void Raise(MessageEventSO evt, ProgramController window)
         {
@@ -33,6 +34,7 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
             Message = list.MessageList;
             EventDict = listeners;
             SoundClips = clips;
+            IsPlayer = player;
             overrideInstanceLimit = player;
             onlyOneProgram = player;
             IsSystemOverride = systems is { Count: > 0 };
