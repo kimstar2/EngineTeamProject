@@ -8619,28 +8619,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &5524534091472262242
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1318719334}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2685f60ee52544f08095c43d7ea3781c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Utils.DesktopCursor
-  arrow: {fileID: 2800000, guid: dfde361d303f4331948df8b597f523f0, type: 3}
-  link: {fileID: 2800000, guid: 6bd6309e2c024b5dbec804549d8ac574, type: 3}
-  move: {fileID: 2800000, guid: e77b01c5175b4805afd2e519881b2bf2, type: 3}
-  grab: {fileID: 2800000, guid: d9c97cdf8e8a4df79c76be03edf3af9a, type: 3}
-  text: {fileID: 2800000, guid: 7e7176306d484c968c0fcaa8e2c53def, type: 3}
-  unavailable: {fileID: 2800000, guid: 33dcc36eb8ec4b5e98b02a814eb309b5, type: 3}
-  horizontal: {fileID: 2800000, guid: a61f55873bdb43eea1097473c502fa9b, type: 3}
-  vertical: {fileID: 2800000, guid: 451bab9699dd4cdfb5982099f0e20a1b, type: 3}
-  diagonalDown: {fileID: 2800000, guid: 14c2409696784cfd8457230ad663ffc1, type: 3}
-  diagonalUp: {fileID: 2800000, guid: 4f35569f75ea4316a92d052b9b2ca62d, type: 3}
 --- !u!114 &1318719335
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9231,7 +9209,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: -0.00012207031, y: -86.53648}
+  m_AnchoredPosition: {x: -0.00012207031, y: -86.5365}
   m_SizeDelta: {x: 1000, y: 50}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1457973885
@@ -12830,6 +12808,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2147024896}
   m_CullTransparentMesh: 1
+--- !u!114 &5524534091472262242
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1318719334}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2685f60ee52544f08095c43d7ea3781c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Utils.DesktopCursor
+  arrow: {fileID: 2800000, guid: dfde361d303f4331948df8b597f523f0, type: 3}
+  link: {fileID: 2800000, guid: 6bd6309e2c024b5dbec804549d8ac574, type: 3}
+  move: {fileID: 2800000, guid: e77b01c5175b4805afd2e519881b2bf2, type: 3}
+  grab: {fileID: 2800000, guid: d9c97cdf8e8a4df79c76be03edf3af9a, type: 3}
+  text: {fileID: 2800000, guid: 7e7176306d484c968c0fcaa8e2c53def, type: 3}
+  unavailable: {fileID: 2800000, guid: 33dcc36eb8ec4b5e98b02a814eb309b5, type: 3}
+  horizontal: {fileID: 2800000, guid: a61f55873bdb43eea1097473c502fa9b, type: 3}
+  vertical: {fileID: 2800000, guid: 451bab9699dd4cdfb5982099f0e20a1b, type: 3}
+  diagonalDown: {fileID: 2800000, guid: 14c2409696784cfd8457230ad663ffc1, type: 3}
+  diagonalUp: {fileID: 2800000, guid: 4f35569f75ea4316a92d052b9b2ca62d, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
