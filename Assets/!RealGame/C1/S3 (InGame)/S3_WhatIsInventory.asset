@@ -42,8 +42,7 @@ MonoBehaviour:
     <AnimHash>k__BackingField: {fileID: 11400000, guid: 6da273a9b48c6ae4cac0c0a7df09b7c8, type: 2}
     <Name>k__BackingField: "\uBCA4\uCCD0"
     <Message>k__BackingField: "\uC6B0\uCE21 \uD558\uB2E8\uC5D0 <rainb>Start</rainb>
-      \uBCF4\uC774\uC2DC\uC8E0?\n\uB9DE\uC544\uC694! \uC800\uB97C \uBD80\uB97C \uC218
-      \uC788\uB294 \uACF3\uC774\uC8E0."
+      \uBCF4\uC774\uC2DC\uC8E0?"
     <UseEvent>k__BackingField: 0
     <Event>k__BackingField: {fileID: 11400000, guid: 6546aadb1ced14d49b479eff0415ccb1, type: 2}
     <UseEndEvent>k__BackingField: 0

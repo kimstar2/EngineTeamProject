@@ -196,6 +196,7 @@ MonoBehaviour:
   defaultEntryList:
   - {fileID: 11400000, guid: 63793a067c4cfa448a5f358c720e9843, type: 2}
   - {fileID: 11400000, guid: d00aa829d0e051d48bbba25e651b1f52, type: 2}
+  - {fileID: 11400000, guid: 40d4b885d0524386a63aa8e1b1b6b75e, type: 2}
   applicationList: {fileID: 11400000, guid: a8a2b3793d3efc6459eace85d55369ea, type: 2}
   fileInfoBase: {fileID: 11400000, guid: ce7ce4cb334d2ee4d8e35f3c772a1cf8, type: 2}
   fileExplorerBase: {fileID: 3233969027363277380, guid: 7c25f06c8dbcd1644a22a9d6cf5ba430, type: 3}
@@ -210,7 +211,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d7d142416ff3dca49a99bfd70a03d4dd, type: 2}
   - {fileID: 11400000, guid: 806299cf3941e7f47923d57a6113ed87, type: 2}
   - {fileID: 11400000, guid: 07199c8f7845e2848b84d976e53b421a, type: 2}
-  - {fileID: 11400000, guid: 786b06916a5b0cd499c45d3386c3008a, type: 2}
+  - {fileID: 11400000, guid: 2d1632b1a4de4c1d96169dbf79936c82, type: 2}
+  - {fileID: 11400000, guid: 20ac598c6ceef6642b5051205b76b331, type: 2}
 --- !u!1 &1284163568639968938
 GameObject:
   m_ObjectHideFlags: 0
@@ -593,8 +595,15 @@ MonoBehaviour:
   mapManager: {fileID: 2044393057244712016}
   screenManager: {fileID: 7078336606252123331}
   programAddedManager: {fileID: 5375826118841369536}
-  startFrameRate: 60
+  startFrameRate: 0
   startTimeScale: 1
+  enableSaving: 1
+  saveFeatures:
+  - {fileID: 0}
+  - {fileID: 0}
+  saveAssets:
+    ids: []
+    assets: []
 --- !u!1 &4515782689380514901
 GameObject:
   m_ObjectHideFlags: 0
@@ -661,14 +670,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 871266c57b54406b989e4cfe6aff4d87, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message.MessageEventReceiver.MessageEvt
   <MessageEvent>k__BackingField: {fileID: 11400000, guid: 11f05f0cc754bfd40845d6b6ace168ce, type: 2}
   <OnMessageInvoked>k__BackingField:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 2538261810495334157}
-        m_TargetAssemblyTypeName: Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message.AdvOS_MessageRaiser, Assembly-CSharp
+        m_TargetAssemblyTypeName: Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message.AdvOS_MessageRaiser,
+          Assembly-CSharp
         m_MethodName: CompleteTutorial
         m_Mode: 1
         m_Arguments:
@@ -676,7 +686,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument:
+          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!1 &4542454013811175117
@@ -809,7 +819,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e383ebd976ec9743a55c24ca8732449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_TevLib.CoreLib.DontDestroyObject
-  <IsDontDestroyOnLoad>k__BackingField: 1
+  <IsDontDestroyOnLoad>k__BackingField: 0
 --- !u!1 &8050607594813748086
 GameObject:
   m_ObjectHideFlags: 0
@@ -961,6 +971,30 @@ PrefabInstance:
     - target: {fileID: 3105447624138745462, guid: 4d1a22b17b5200743bcdc3b44a92af7f, type: 3}
       propertyPath: m_Name
       value: '[ PlayerController ]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 8754717587275247684, guid: 4d1a22b17b5200743bcdc3b44a92af7f, type: 3}
+      propertyPath: onEsc.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8754717587275247684, guid: 4d1a22b17b5200743bcdc3b44a92af7f, type: 3}
+      propertyPath: onEsc.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8754717587275247684, guid: 4d1a22b17b5200743bcdc3b44a92af7f, type: 3}
+      propertyPath: onEsc.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8754717587275247684, guid: 4d1a22b17b5200743bcdc3b44a92af7f, type: 3}
+      propertyPath: onEsc.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: WindowToggle
+      objectReference: {fileID: 0}
+    - target: {fileID: 8754717587275247684, guid: 4d1a22b17b5200743bcdc3b44a92af7f, type: 3}
+      propertyPath: onEsc.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Members.KJY.Scripts.Program.TaskBar.StartBar, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8754717587275247684, guid: 4d1a22b17b5200743bcdc3b44a92af7f, type: 3}
+      propertyPath: onEsc.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

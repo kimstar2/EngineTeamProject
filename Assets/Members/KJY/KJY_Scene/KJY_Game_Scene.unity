@@ -1577,67 +1577,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!1 &305574540
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 305574541}
-  - component: {fileID: 305574543}
-  m_Layer: 0
-  m_Name: S2EventReceiver
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &305574541
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 305574540}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 424727129}
-  m_Father: {fileID: 1932434039}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &305574543
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 305574540}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 871266c57b54406b989e4cfe6aff4d87, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message.MessageEventReceiver.MessageEvt
-  <MessageEvent>k__BackingField: {fileID: 11400000, guid: acf814dc7d0bcb040bdd76af54203599, type: 2}
-  <OnMessageInvoked>k__BackingField:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 424727130}
-        m_TargetAssemblyTypeName: Members.KJY.Scripts.Utils.WaitSequencer, Assembly-CSharp
-        m_MethodName: Play
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!1 &322689853
 GameObject:
   m_ObjectHideFlags: 0
@@ -1668,7 +1607,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 326779218}
-  - {fileID: 1932434039}
   - {fileID: 1497269989}
   - {fileID: 952009552}
   - {fileID: 173467098}
@@ -2294,83 +2232,6 @@ MonoBehaviour:
   addName: "\uBCA4\uCCD0"
   info: {fileID: 0}
   entry: {fileID: 0}
---- !u!1 &424727128
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 424727129}
-  - component: {fileID: 424727130}
-  m_Layer: 0
-  m_Name: S2Sequencer
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &424727129
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 424727128}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1923733167}
-  - {fileID: 1469796513}
-  m_Father: {fileID: 305574541}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &424727130
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 424727128}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8765b33138364cb8a7c50e0c8ce1d91a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Utils.WaitSequencer
-  group:
-  - time: 0
-    action:
-      m_PersistentCalls:
-        m_Calls:
-        - m_Target: {fileID: 1923733168}
-          m_TargetAssemblyTypeName: Members.KJY.Scripts.Program.ApplicationSystem.ApplicationOwner,
-            Assembly-CSharp
-          m_MethodName: Make
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
-        - m_Target: {fileID: 1469796514}
-          m_TargetAssemblyTypeName: Members.KJY.Scripts.Program.ProgramAddedRaiser,
-            Assembly-CSharp
-          m_MethodName: Raise
-          m_Mode: 1
-          m_Arguments:
-            m_ObjectArgument: {fileID: 0}
-            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-            m_IntArgument: 0
-            m_FloatArgument: 0
-            m_StringArgument: 
-            m_BoolArgument: 0
-          m_CallState: 2
 --- !u!1 &425784176
 GameObject:
   m_ObjectHideFlags: 0
@@ -2401,6 +2262,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1469796513}
   - {fileID: 123267281}
   - {fileID: 2032993977}
   - {fileID: 473724180}
@@ -2443,6 +2305,20 @@ MonoBehaviour:
         m_MethodName: RaiseWithItem
         m_Mode: 2
         m_Arguments:
+          m_ObjectArgument: {fileID: 11400000, guid: 93627dedd5de7a64ea568b76eb7083ee, type: 2}
+          m_ObjectArgumentAssemblyTypeName: Members.KJY.Scripts.Program.Entry.ProgramEntry,
+            Assembly-CSharp
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 473724181}
+        m_TargetAssemblyTypeName: Members.KJY.Scripts.Program.Entry.FileEntryEventSender,
+          Assembly-CSharp
+        m_MethodName: RaiseWithItem
+        m_Mode: 2
+        m_Arguments:
           m_ObjectArgument: {fileID: 11400000, guid: c69c2c2376ea03944aaf8dd8c4e5ed02, type: 2}
           m_ObjectArgumentAssemblyTypeName: Members.KJY.Scripts.Program.Entry.ProgramEntry,
             Assembly-CSharp
@@ -2452,6 +2328,19 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 123267282}
+        m_TargetAssemblyTypeName: Members.KJY.Scripts.Program.ProgramAddedRaiser,
+          Assembly-CSharp
+        m_MethodName: Raise
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1469796514}
         m_TargetAssemblyTypeName: Members.KJY.Scripts.Program.ProgramAddedRaiser,
           Assembly-CSharp
         m_MethodName: Raise
@@ -4581,33 +4470,9 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 864017662630829909, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
-      propertyPath: onEsc.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 864017662630829909, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
-      propertyPath: onEsc.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 864017662630829909, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: onEsc.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 7328486338976919271}
-    - target: {fileID: 864017662630829909, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
-      propertyPath: onEsc.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 864017662630829909, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
-      propertyPath: onEsc.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: WindowToggle
-      objectReference: {fileID: 0}
-    - target: {fileID: 864017662630829909, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
-      propertyPath: onEsc.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: Members.KJY.Scripts.Program.TaskBar.StartBar, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 864017662630829909, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
-      propertyPath: onEsc.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
     - target: {fileID: 1306172945949069056, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: backProgramTask
       value: 
@@ -4621,18 +4486,6 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8517903878921732444}
     - target: {fileID: 2627347157917797190, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
-      propertyPath: enableSaving
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2627347157917797190, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
-      propertyPath: startFrameRate
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2627347157917797190, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
-      propertyPath: saveFeatures.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2627347157917797190, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: 'saveFeatures.Array.data[0]'
       value: 
       objectReference: {fileID: 94284524}
@@ -4641,21 +4494,9 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8754750313581076912}
     - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
-      propertyPath: onTestMode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: parentTransform
       value: 
       objectReference: {fileID: 7343764200928730284}
-    - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
-      propertyPath: testEntryList.Array.size
-      value: 9
-      objectReference: {fileID: 0}
-    - target: {fileID: 3786729314175329452, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
-      propertyPath: <IsDontDestroyOnLoad>k__BackingField
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5375826118841369536, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: addedParent
       value: 
@@ -8237,12 +8078,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1469796512}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 424727129}
+  m_Father: {fileID: 425784177}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1469796514
 MonoBehaviour:
@@ -8260,7 +8101,7 @@ MonoBehaviour:
   programIcon: {fileID: 0}
   addName: 
   info: {fileID: 11400000, guid: ce7ce4cb334d2ee4d8e35f3c772a1cf8, type: 2}
-  entry: {fileID: 11400000, guid: 93627dedd5de7a64ea568b76eb7083ee, type: 2}
+  entry: {fileID: 11400000, guid: da953d37b8af25944905cb36fc1c9696, type: 2}
 --- !u!1 &1497269988
 GameObject:
   m_ObjectHideFlags: 0
@@ -10662,86 +10503,6 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
---- !u!1 &1923733166
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1923733167}
-  - component: {fileID: 1923733168}
-  m_Layer: 0
-  m_Name: AddFile
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1923733167
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1923733166}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 424727129}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1923733168
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1923733166}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7e4891b3920f4b2c8865dee5bdf9b62c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.ApplicationSystem.ApplicationOwner
-  isFile: 1
-  programInfo: {fileID: 0}
-  programEntry: {fileID: 0}
-  fileEntry: {fileID: 11400000, guid: 93627dedd5de7a64ea568b76eb7083ee, type: 2}
---- !u!1 &1932434038
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1932434039}
-  m_Layer: 0
-  m_Name: S2
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1932434039
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1932434038}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 305574541}
-  m_Father: {fileID: 322689854}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1946185962
 GameObject:
   m_ObjectHideFlags: 0

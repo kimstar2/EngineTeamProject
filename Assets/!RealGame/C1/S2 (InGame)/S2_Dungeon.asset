@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: S2_Dungeon
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Func.FuncFileExplorer.FileSO
   <BaseProgram>k__BackingField: 0
-  <ProgramName>k__BackingField: Adventure_Dungeon
+  <ProgramName>k__BackingField: ???
+  <ExcludeFromSave>k__BackingField: 0
   <AwakeOpen>k__BackingField: 0
-  <IsLocked>k__BackingField: 0
+  <InitiallyLocked>k__BackingField: 0
   <Password>k__BackingField: Dungeon
   <UseMyPos>k__BackingField: 0
   <SpawnPos>k__BackingField: {x: 0, y: 0}
@@ -45,8 +46,10 @@ MonoBehaviour:
   <MakeDate>k__BackingField: 
   <FileSize>k__BackingField: 0
   <SizeType>k__BackingField: 0
+  <UVLensTargets>k__BackingField: []
   <ProgramList>k__BackingField:
   - {fileID: 11400000, guid: f75ab0ef6720d2b49bad90bc72236a4b, type: 2}
+  - {fileID: 11400000, guid: 2d1632b1a4de4c1d96169dbf79936c82, type: 2}
   <HideProgramEntryList>k__BackingField: []
   <InFile>k__BackingField:
     m_PersistentCalls:
