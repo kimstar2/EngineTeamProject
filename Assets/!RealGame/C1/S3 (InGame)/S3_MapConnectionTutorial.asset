@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 589ae785f42847b191d8f57ed9f1e44a, type: 3}
+  m_Name: S3_MapConnectionTutorial
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message.MessageListSO
+  renderOrder: 0
+  <MessageList>k__BackingField:
+  - <UseCharacter>k__BackingField: 1
+    <AnimHash>k__BackingField: {fileID: 11400000, guid: 6da273a9b48c6ae4cac0c0a7df09b7c8, type: 2}
+    <Name>k__BackingField: "\uBCA4\uCCD0"
+    <Message>k__BackingField: "\uC624, \uC0C8 \uC9C0\uB3C4\uB97C \uCC3E\uC73C\uC168\uB124\uC694! "
+    <UseEvent>k__BackingField: 0
+    <Event>k__BackingField: {fileID: 0}
+    <UseEndEvent>k__BackingField: 0
+    <EndEvent>k__BackingField: {fileID: 0}
+    <UseAdvanceEvent>k__BackingField: 0
+    <AdvanceEvent>k__BackingField: {fileID: 0}
+  - <UseCharacter>k__BackingField: 1
+    <AnimHash>k__BackingField: {fileID: 11400000, guid: 6da273a9b48c6ae4cac0c0a7df09b7c8, type: 2}
+    <Name>k__BackingField: "\uBCA4\uCCD0"
+    <Message>k__BackingField: "\uADF8\uAC70 \uC544\uC138\uC694? \uCC3D\uC740 \uB530\uB85C\uC9C0\uB9CC
+      \uAE38\uC740 \uC5F0\uACB0\uC774 \uB41C\uB2E4\uB294 \uC0AC\uC2E4!"
+    <UseEvent>k__BackingField: 0
+    <Event>k__BackingField: {fileID: 0}
+    <UseEndEvent>k__BackingField: 0
+    <EndEvent>k__BackingField: {fileID: 0}
+    <UseAdvanceEvent>k__BackingField: 0
+    <AdvanceEvent>k__BackingField: {fileID: 0}
+  - <UseCharacter>k__BackingField: 1
+    <AnimHash>k__BackingField: {fileID: 11400000, guid: 6da273a9b48c6ae4cac0c0a7df09b7c8, type: 2}
+    <Name>k__BackingField: "\uBCA4\uCCD0"
+    <Message>k__BackingField: "\uCC3D \uC704\uCABD\uC744 \uC7A1\uACE0 \uB04C\uC5B4\uC11C
+      \uB450 \uC9C0\uB3C4\uC758 \uB04A\uAE34 \uAE38\uC744 \uB9DE\uCDB0 \uBCF4\uC138\uC694.
+      \uAE38\uB07C\uB9AC \uB9DE\uB2FF\uC558\uC744 \uB54C \uB9C8\uC6B0\uC2A4\uB97C
+      \uB193\uC73C\uBA74 \uB3FC\uC694."
+    <UseEvent>k__BackingField: 0
+    <Event>k__BackingField: {fileID: 0}
+    <UseEndEvent>k__BackingField: 0
+    <EndEvent>k__BackingField: {fileID: 0}
+    <UseAdvanceEvent>k__BackingField: 0
+    <AdvanceEvent>k__BackingField: {fileID: 0}
+  - <UseCharacter>k__BackingField: 1
+    <AnimHash>k__BackingField: {fileID: 11400000, guid: 6da273a9b48c6ae4cac0c0a7df09b7c8, type: 2}
+    <Name>k__BackingField: "\uBCA4\uCCD0"
+    <Message>k__BackingField: "\uAE38\uC774 \uC774\uC5B4\uC9C0\uBA74 \uC606 \uCC3D\uC5D0
+      \uAC74\uB108\uAC08 \uC218 \uC788\uC5B4\uC694!"
+    <UseEvent>k__BackingField: 0
+    <Event>k__BackingField: {fileID: 0}
+    <UseEndEvent>k__BackingField: 0
+    <EndEvent>k__BackingField: {fileID: 0}
+    <UseAdvanceEvent>k__BackingField: 0
+    <AdvanceEvent>k__BackingField: {fileID: 0}

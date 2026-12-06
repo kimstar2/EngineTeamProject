@@ -88,7 +88,7 @@ namespace Members.KJY.Scripts.Core.Saving
                     info = opener && opener.Info.Definition == info ? opener.Info : info.Copy();
                 }
             }
-            return programs.MakeChain(info, entry);
+            return programs.MakeChain(info, entry, restoring: true);
         }
 
         public IEnumerable<object> Restore(GameSaveData data)

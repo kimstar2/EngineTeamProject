@@ -4486,6 +4486,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8517903878921732444}
     - target: {fileID: 2627347157917797190, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
+      propertyPath: saveFeatures.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2627347157917797190, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: 'saveFeatures.Array.data[0]'
       value: 
       objectReference: {fileID: 94284524}
@@ -4493,6 +4497,10 @@ PrefabInstance:
       propertyPath: 'saveFeatures.Array.data[1]'
       value: 
       objectReference: {fileID: 8754750313581076912}
+    - target: {fileID: 2627347157917797190, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
+      propertyPath: 'saveFeatures.Array.data[2]'
+      value: 
+      objectReference: {fileID: 1032742334}
     - target: {fileID: 3121034285775521494, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
       propertyPath: parentTransform
       value: 
@@ -4554,6 +4562,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
+--- !u!114 &756889066 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1306172945949069056, guid: 16148c5716083d24aa5e473ec29f994a, type: 3}
+  m_PrefabInstance: {fileID: 756889065}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1583415eb114b4d9251caf4444245bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.ProgramConnector
 --- !u!1 &763063656
 GameObject:
   m_ObjectHideFlags: 0
@@ -5662,6 +5681,80 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1017184033}
   m_CullTransparentMesh: 1
+--- !u!1 &1032742332
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1032742333}
+  - component: {fileID: 1032742335}
+  - component: {fileID: 1032742334}
+  m_Layer: 0
+  m_Name: MapConnectionTutorial
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1032742333
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1032742332}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1497269989}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1032742334
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1032742332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 067bb5185a2683b469b01e567b36d7bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message.MapConnectionTutorial
+  programs: {fileID: 756889066}
+  map: {fileID: 11400000, guid: 7a6ff0175f9d9754197a82bf5fc386b1, type: 2}
+--- !u!114 &1032742335
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1032742332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e3d9b528e3c47e19745e68ca6f59f2a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message.PlayerMessageRaiser
+  message: {fileID: 11400000, guid: bcb74cf228df8cb49a88f508d32903bc, type: 2}
+  systems:
+  - <ProgramState>k__BackingField: 4
+    <System>k__BackingField: {fileID: 11400000, guid: df947daa407ac7447900470e0420f2e8, type: 2}
+    <HideButton>k__BackingField: 0
+  - <ProgramState>k__BackingField: 0
+    <System>k__BackingField: {fileID: 11400000, guid: 2460307c6cee2c648b8d47deeef6de5d, type: 2}
+    <HideButton>k__BackingField: 0
+  - <ProgramState>k__BackingField: 2
+    <System>k__BackingField: {fileID: 11400000, guid: c389928f72a20f74b96ed545eff395c4, type: 2}
+    <HideButton>k__BackingField: 1
+  - <ProgramState>k__BackingField: 3
+    <System>k__BackingField: {fileID: 11400000, guid: 71a3792aafb23744585b95b7db412a56, type: 2}
+    <HideButton>k__BackingField: 1
+  pos: {x: 0, y: 0}
 --- !u!1 &1043671403
 GameObject:
   m_ObjectHideFlags: 0
@@ -8132,6 +8225,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 425784177}
+  - {fileID: 1032742333}
   m_Father: {fileID: 322689854}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1499837379
