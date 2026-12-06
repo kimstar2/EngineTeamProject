@@ -12,3 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0decf5dde01424ca15729ecc8adbd14, type: 3}
   m_Name: S4_FindGlasses
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message.MessageEventSO
+  <CompletesPuzzle>k__BackingField: 1

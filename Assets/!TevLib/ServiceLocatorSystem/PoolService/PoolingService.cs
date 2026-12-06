@@ -52,7 +52,6 @@ namespace _TevLib.ServiceLocatorSystem.PoolService
 
         private void OnDestroy()
         {
-            _poolDict.Clear();
             ServiceLocator.UnregisterService<IPoolingService>();
         }
 

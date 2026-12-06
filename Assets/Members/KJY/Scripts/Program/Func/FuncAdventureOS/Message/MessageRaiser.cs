@@ -21,6 +21,7 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
         [SerializeField] private Vector2 pos;
         [SerializeField] private VoiceClipListSO voiceClips;
         private MessageListSO[] _currentMessage;
+        internal MessageChangeEventSO CurrentChange { get; private set; }
         private IMessageRaiser _messageRaiser;
 
         [Serializable]
@@ -40,7 +41,7 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
 
         private void Awake()
         {
-            _currentMessage = defaultMessage;
+            _currentMessage ??= defaultMessage;
         }
 
         private void Start()
@@ -59,7 +60,10 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
             foreach (MessageNode node in changeMessageArr)
             {
                 if (node.useEvent && evt == node.msgEvent)
+                {
+                    CurrentChange = evt;
                     _currentMessage = node.messageList;
+                }
             }
         }
 
@@ -70,7 +74,7 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
 
         public void Raise()
         {
-            _messageRaiser.Raise(ac,_currentMessage.AllRandom(), pos, systems,voiceClips.voiceClips);
+            _messageRaiser.Raise(ac, _currentMessage.AllRandom(), pos, voiceClips.voiceClips, systems);
         }
     }
 }

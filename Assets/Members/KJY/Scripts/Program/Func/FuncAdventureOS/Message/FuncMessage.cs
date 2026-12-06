@@ -148,8 +148,9 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
             if (opening.IsActive())
                 await UniTask.WaitUntil(() => !opening.IsActive() || opening.IsComplete(), cancellationToken: destroyCancellationToken);
             if (_pc.IsClosing) return;
-            foreach (MessageGroup msg in msgEntry.Message)
+            for (; msgEntry.Line < msgEntry.Message.Length; msgEntry.Line++)
             {
+                var msg = msgEntry.Message[msgEntry.Line];
                 _moveNext = false;
                 _textTween?.Kill();
                 _baseSize = GetBaseSize(msg);
@@ -165,9 +166,9 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
                 LayoutRebuilder.ForceRebuildLayoutImmediate(_pc.ProgramRect.Rect);
                 messageTmp.ShowText("* " + msg.Message);
 
-                if (msg.UseEvent && msgEntry.EventDict.TryGetValue(msg.Event, out List<Action<ProgramController>> actions))
-                    foreach (Action<ProgramController> ac in actions)
-                        ac.Invoke(_pc); 
+                bool showEvent = !msgEntry.Presented;
+                msgEntry.Presented = true;
+                if (showEvent && msg.UseEvent) msgEntry.Raise(msg.Event, _pc);
                 
                 if (msg.UseAdvanceEvent)
                 {
@@ -177,10 +178,9 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
                 else
                     await UniTask.WaitUntil(() => _moveNext, cancellationToken: destroyCancellationToken);
 
-                if (msg.UseEndEvent && msgEntry.EventDict.TryGetValue(msg.EndEvent, out List<Action<ProgramController>> endActions))
-                    foreach (Action<ProgramController> ac in endActions)
-                        ac.Invoke(_pc);
+                if (msg.UseEndEvent) msgEntry.Raise(msg.EndEvent, _pc);
                 
+                msgEntry.Presented = false;
                 messageTmp.TextAnimator.SetText(string.Empty);
             }
             _textTween?.Kill();

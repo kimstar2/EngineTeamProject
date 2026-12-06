@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using _TevLib.CoreLib.EventSystem;
 using _TevLib.SoundSystem.Runtime;
-using Members.KJY.Scripts.Player;
 using UnityEngine;
 
 namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
@@ -22,6 +21,12 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void StartPlaySession() => _tutorialCompleted = false;
 
+        internal void RestoreCompletion(bool completed)
+        {
+            _tutorialCompleted = completed;
+            _handoffApplied = completed;
+        }
+
         public void CompleteTutorial()
         {
             _tutorialCompleted = true;
@@ -38,25 +43,19 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
                         listener(program);
         }
 
-        public void Raise(RuntimeAnimatorController data, MessageListSO message, Vector2 pos,SoundClipSO[] soundClips)
+        public void Raise(RuntimeAnimatorController data, MessageListSO message, Vector2 pos,
+            SoundClipSO[] soundClips, List<ProgramSystems> systems = null)
         {
-            eventChannel.Raise(new OnMessage(data, message, pos, _messageDict, soundClips,false));
-        }
-        
-        public void Raise(RuntimeAnimatorController data, MessageListSO message, Vector2 pos,List<ProgramSystems> systems,SoundClipSO[] soundClips)
-        {
-            eventChannel.Raise(new OnMessage(data, message, pos, _messageDict, systems, soundClips,false));
+            eventChannel.Raise(new OnMessage(data, message, pos, _messageDict, systems, soundClips, false));
         }
 
-
-        public void PlayerRaise(MessageListSO message, Vector2 pos)
+        public void PlayerRaise(MessageListSO message, Vector2 pos, List<ProgramSystems> systems = null)
         {
-            eventChannel.Raise(new OnMessage(playerData, message, pos,_messageDict,playerSoundClips.voiceClips,true));
-        }  
-        public void PlayerRaise(MessageListSO message, Vector2 pos, List<ProgramSystems> systems)
-        {
-            eventChannel.Raise(new OnMessage(playerData, message, pos,_messageDict,systems,playerSoundClips.voiceClips,true));
+            eventChannel.Raise(new OnMessage(playerData, message, pos, _messageDict, systems, playerSoundClips.voiceClips, true));
         }
+
+        internal MessageEntry RestoreDialogue(Core.Saving.DialogueSave state, Core.Saving.SaveAssetCatalog assets) =>
+            MessageEntry.Restore(state, assets, _messageDict);
 
         public void RegisterEvent(MessageEventSO eventID, Action<ProgramController> action)
         {

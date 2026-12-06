@@ -10,12 +10,10 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
         bool TutorialCompleted { get; }
         void RestoreTutorialHandoff(ProgramController program);
 
-        public void Raise(RuntimeAnimatorController data, MessageListSO message, Vector2 pos, List<ProgramSystems> systems,SoundClipSO[] soundClips);
-        public void Raise(RuntimeAnimatorController data, MessageListSO message, Vector2 pos, SoundClipSO[] soundClips);
+        void Raise(RuntimeAnimatorController data, MessageListSO message, Vector2 pos,
+            SoundClipSO[] soundClips, List<ProgramSystems> systems = null);
+        void PlayerRaise(MessageListSO message, Vector2 pos, List<ProgramSystems> systems = null);
 
-        public void PlayerRaise(MessageListSO message, Vector2 pos, List<ProgramSystems> systems);
-        public void PlayerRaise(MessageListSO message, Vector2 pos);
-        
         public void RegisterEvent(MessageEventSO eventID, Action<ProgramController> action);
         public void UnRegisterEvent(MessageEventSO eventID, Action<ProgramController> action);
 

@@ -1,8 +1,9 @@
 ﻿using System;
+using System.Linq;
+using Members.KJY.Scripts.Core.Saving;
+using Members.KJY.Scripts.Program.System;
 using System.Collections.Generic;
 using _TevLib.SoundSystem.Runtime;
-using Cysharp.Threading.Tasks;
-using Members.KJY.Scripts.Player;
 using Members.KJY.Scripts.Program.Entry;
 using UnityEngine;
 
@@ -16,35 +17,71 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
 
         public SoundClipSO[] SoundClips { get; private set; }
 
-        public void SetAudio(SoundClipSO[] soundClips)
+        private MessageListSO _source;
+        internal int Line { get; set; }
+        internal bool Presented { get; set; }
+
+        internal void Raise(MessageEventSO evt, ProgramController window)
         {
-            SoundClips = soundClips;
+            if (!evt) return;
+            if (EventDict.TryGetValue(evt, out var listeners))
+                foreach (var listener in listeners) listener(window);
+            if (evt.CompletesPuzzle) GameSaveSession.RequestPuzzleSave();
         }
 
-        public void IsPlayer()
+        internal DialogueSave Capture(SaveAssetCatalog assets)
         {
-            overrideInstanceLimit = true;
-            onlyOneProgram = true;
+            var saved = new DialogueSave { list = assets.Id(_source), animator = assets.Id(AnimCon),
+                voices = SoundClips?.Select(clip => assets.Id(clip)).ToArray(), player = overrideInstanceLimit,
+                line = Line, presented = Presented,
+                advanceReady = Line < Message.Length && Message[Line].UseAdvanceEvent && Message[Line].AdvanceEvent.CanMoveNext };
+            if (IsSystemOverride)
+                foreach (var system in programSystems)
+                    saved.systems.Add(new SavedSystem { state = system.ProgramState,
+                        definition = assets.Id(system.System), hideButton = system.HideButton });
+            return saved;
         }
 
+        internal static MessageEntry Restore(DialogueSave saved, SaveAssetCatalog assets,
+            Dictionary<MessageEventSO, List<Action<ProgramController>>> listeners)
+        {
+            var list = assets.Find<MessageListSO>(saved.list);
+            if (!list || saved.line < 0 || saved.line >= list.MessageList.Length) return null;
+            var result = CreateInstance<MessageEntry>();
+            foreach (var system in saved.systems)
+            {
+                var definition = assets.Find<SystemStateSO>(system.definition);
+                if (definition) result.programSystems.Add(new ProgramSystems(system.state, definition, system.hideButton));
+            }
+            result.Initialize(assets.Find<RuntimeAnimatorController>(saved.animator), list, listeners,
+                saved.voices?.Select(assets.Find<SoundClipSO>).Where(clip => clip).ToArray(),
+                saved.player, result.programSystems);
+            result.Line = saved.line;
+            result.Presented = saved.presented;
+            var line = result.Message[result.Line];
+            if (line.UseAdvanceEvent)
+            {
+                if (saved.advanceReady) line.AdvanceEvent.On();
+                else line.AdvanceEvent.Reset();
+            }
+            return result;
+        }
 
-        public void SetMessageData(RuntimeAnimatorController pcData, MessageListSO msgList,  Dictionary<MessageEventSO,List<Action<ProgramController>>> eventDict)
+        internal void Initialize(RuntimeAnimatorController animator, MessageListSO list,
+            Dictionary<MessageEventSO, List<Action<ProgramController>>> listeners,
+            SoundClipSO[] clips, bool player, List<ProgramSystems> systems)
         {
-            RenderOrder = msgList.renderOrder;
+            _source = list;
+            RenderOrder = list.renderOrder;
             BaseProgram = ProgramType.Message;
-            AnimCon = pcData;
-            Message = msgList.MessageList;
-            EventDict = eventDict;
-        }    
-        public void SetMessageData(RuntimeAnimatorController pcData, MessageListSO msgList,  Dictionary<MessageEventSO,List<Action<ProgramController>>> eventDict,List<ProgramSystems> systems)
-        {
-            IsSystemOverride = true;
-            programSystems = systems;
-            RenderOrder = msgList.renderOrder;
-            BaseProgram = ProgramType.Message;
-            AnimCon = pcData;
-            Message = msgList.MessageList;
-            EventDict = eventDict;
+            AnimCon = animator;
+            Message = list.MessageList;
+            EventDict = listeners;
+            SoundClips = clips;
+            overrideInstanceLimit = player;
+            onlyOneProgram = player;
+            IsSystemOverride = systems is { Count: > 0 };
+            if (IsSystemOverride) programSystems = systems;
         }
     }
 }

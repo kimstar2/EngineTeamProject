@@ -10,6 +10,10 @@ namespace Members.KJY.Scripts.Utils
         [SerializeField] private WaitSequenceGroup[] group;
         private CancellationTokenSource _cts;
 
+        internal static int RunningCount { get; private set; }
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetCount() => RunningCount = 0;
+
         private void OnDestroy() => KillTask();
         
         public void Play()
@@ -21,11 +25,18 @@ namespace Members.KJY.Scripts.Utils
         
         private async UniTaskVoid PlayAsync(CancellationToken ct)
         {
-            foreach (WaitSequenceGroup wsg in group)
+            RunningCount++;
+            try
             {
-                await UniTask.Delay(TimeSpan.FromSeconds(wsg.time), cancellationToken: ct);
-                wsg.action?.Invoke();
+                foreach (WaitSequenceGroup wsg in group)
+                {
+                    if (wsg.time > 0)
+                        await UniTask.Delay(TimeSpan.FromSeconds(wsg.time), cancellationToken: ct);
+                    ct.ThrowIfCancellationRequested();
+                    wsg.action?.Invoke();
+                }
             }
+            finally { RunningCount--; }
         }
         
         private void KillTask()

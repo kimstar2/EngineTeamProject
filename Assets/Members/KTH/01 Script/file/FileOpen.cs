@@ -1,8 +1,6 @@
-using System;
 using TMPro;
 using UnityEngine;
 using Members.KJY.Scripts.Program.Entry;
-using Members.KJY.Scripts.Program.Func.FuncFileExplorer;
 
 public class FileOpen : MonoBehaviour
 {
@@ -10,49 +8,19 @@ public class FileOpen : MonoBehaviour
     [SerializeField] private FileEntry _fileData;
     [SerializeField] private FileViewer _fileViewer;
 
-    private FileOpener _fileOpener;
-    private Action<FileEntry> _onClick;
+    private void Awake() => RefreshName();
 
-    private void Awake()
-    {
-        _fileOpener = GetComponentInChildren<FileOpener>();
-
-        if (_fileData != null)
-        {
-            _fileName.SetText(_fileData.ProgramName);
-            SetupOpener();
-        }
-    }
-
-    public void SetData(FileEntry data, Action<FileEntry> onClick)
+    public void SetData(FileEntry data, FileViewer viewer)
     {
         _fileData = data;
-        _onClick = onClick;
-        _fileName.SetText(data.ProgramName);
-        SetupOpener();
+        _fileViewer = viewer;
+        RefreshName();
     }
 
-    private void SetupOpener()
+    public void Open()
     {
-        if (_fileOpener == null)
-            _fileOpener = GetComponentInChildren<FileOpener>();
-
-        if (_fileOpener == null)
-        {
-            return;
-        }
-
-        _fileOpener.OnInFile -= HandleOpen;
-        _fileOpener.Init(_fileData, _fileViewer.GetPasswordWindow());
-        _fileOpener.OnInFile += HandleOpen;
-    }
-
-    private void HandleOpen(FileEntry file)
-    {
-        if (_onClick != null)
-            _onClick.Invoke(file);
-        else
-            _fileViewer.SelectFile(file, this);
+        if (_fileData && _fileViewer)
+            _fileViewer.SelectFile(_fileData, this);
     }
 
     public void RefreshName()
@@ -61,9 +29,4 @@ public class FileOpen : MonoBehaviour
             _fileName.SetText(_fileData.ProgramName);
     }
 
-    private void OnDestroy()
-    {
-        if (_fileOpener != null)
-            _fileOpener.OnInFile -= HandleOpen;
-    }
 }

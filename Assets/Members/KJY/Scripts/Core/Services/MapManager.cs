@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Members.KJY.Scripts.Core.Saving;
 using _TevLib.ServiceLocatorSystem;
 using _TevLib.ServiceLocatorSystem.AudioService;
 using _TevLib.SoundSystem.Runtime;
@@ -17,22 +18,59 @@ namespace Members.KJY.Scripts.Core.Services
         private readonly Dictionary<MapEntry, WorldMap> _mapDict = new();
         private const int RainChannel = 10;
         private int _visibleRainWindows;
-        public IReadOnlyDictionary<MapEntry, WorldMap> MapDict => _mapDict;
+        internal IReadOnlyDictionary<MapEntry, WorldMap> MapDict => _mapDict;
         public PlayerWindowBoundsJJW ActivePlayer { get; private set; }
 
-        public bool TryGet(MapEntry mapEntry, out WorldMap worldMap)
+        private int _nextMapIndex;
+        private MapEntry _spawnMap;
+
+        public WorldMap GetOrCreate(MapEntry entry)
         {
-            return MapDict.TryGetValue(mapEntry, out worldMap);
+            if (_mapDict.TryGetValue(entry, out var world)) return world;
+            var position = new Vector3(1000f + 100f * _nextMapIndex++, 1000f, 0f);
+            world = Instantiate(entry.WorldMap, position, Quaternion.identity);
+            _mapDict.Add(entry, world);
+            if (!_spawnMap && world.GetComponentInChildren<PlayerWindowBoundsJJW>()) _spawnMap = entry;
+            return world;
         }
 
-        public void Add(MapEntry mapEntry, WorldMap worldMap)
+        internal void Capture(GameSaveData data, SaveAssetCatalog assets)
         {
-            _mapDict.Add(mapEntry,worldMap);
+            data.maps.Clear();
+            data.player = null;
+            foreach (var pair in _mapDict)
+            {
+                var id = assets.Id(pair.Key);
+                if (id == null) continue;
+                var map = new SavedMap { entry = id };
+                pair.Value.Capture(map, assets);
+                data.maps.Add(map);
+                if (ActivePlayer && ActivePlayer.transform.IsChildOf(pair.Value.transform))
+                    data.player = new SavedPlayer { map = id, spawnMap = assets.Id(_spawnMap),
+                        localCenter = pair.Value.transform.InverseTransformPoint(ActivePlayer.Center) };
+            }
         }
 
-        public void Remove(MapEntry mapEntry)
+        internal void Restore(GameSaveData data, SaveAssetCatalog assets)
         {
-            _mapDict.Remove(mapEntry);
+            var player = data.player;
+            var source = assets.Find<MapEntry>(player?.spawnMap);
+            var destination = assets.Find<MapEntry>(player?.map);
+            if (source && destination)
+            {
+                var spawned = GetOrCreate(source).GetComponentInChildren<PlayerWindowBoundsJJW>();
+                if (spawned)
+                {
+                    var parent = GetOrCreate(destination).transform;
+                    spawned.transform.SetParent(parent, true);
+                    spawned.Initialize(null);
+                    spawned.PlaceAt(parent.TransformPoint(player.localCenter));
+                    ActivePlayer = spawned;
+                }
+            }
+            foreach (var map in data.maps)
+                if (assets.Find<MapEntry>(map.entry) is MapEntry entry)
+                    GetOrCreate(entry).Restore(map, assets);
         }
 
         public void SetPlayer(PlayerWindowBoundsJJW player)

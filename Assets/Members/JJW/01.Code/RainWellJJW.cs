@@ -15,6 +15,19 @@ namespace Members.JJW._01.Code
         private int _connections;
         private int _stage;
         private bool _started;
+        internal int Stage => _stage;
+        internal bool Filling => _started && _stage < waterStages.Length;
+
+        internal void RestoreStage(int stage, bool filling)
+        {
+            _stage = Mathf.Clamp(stage, 0, waterStages.Length);
+            if (_stage > 0) well.sprite = waterStages[_stage - 1];
+            if (filling && !_started && _stage < waterStages.Length)
+            {
+                _started = true;
+                StartCoroutine(FillWell());
+            }
+        }
 
         internal void SetRainConnection(MapEntry other, bool connected)
         {
@@ -31,7 +44,7 @@ namespace Members.JJW._01.Code
                     main.prewarm = false;
                 }
 
-                if (!_started)
+                if (!_started && _stage < waterStages.Length)
                 {
                     _started = true;
                     StartCoroutine(FillWell());
@@ -47,15 +60,17 @@ namespace Members.JJW._01.Code
         private IEnumerator FillWell()
         {
             double start = Time.timeAsDouble;
-            for (int i = 0; i < waterStages.Length; i++)
+            int first = _stage;
+            for (int i = first; i < waterStages.Length; i++)
             {
-                while (Time.timeAsDouble - start < i + 1)
+                while (Time.timeAsDouble - start < i - first + 1)
                     yield return null;
 
                 well.sprite = waterStages[i];
                 _stage = i + 1;
             }
             StopRainIfFinished();
+            Members.KJY.Scripts.Core.Saving.GameSaveSession.RequestPuzzleSave();
         }
 
         private void StopRainIfFinished()

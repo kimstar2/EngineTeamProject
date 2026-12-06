@@ -4,11 +4,11 @@ using System.Globalization;
 using System.Linq;
 using _TevLib.CoreLib.EventSystem;
 using _TevLib.ServiceLocatorSystem;
-using Members.KJY.Scripts.Check;
 using Members.KJY.Scripts.Core.Services;
 using Members.KJY.Scripts.Program.Entry;
 using NaughtyAttributes;
 using UnityEngine;
+using Members.KJY.Scripts.Core.Saving;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
@@ -16,7 +16,7 @@ using Application = Members.KJY.Scripts.Program.ApplicationSystem.Application;
 
 namespace Members.KJY.Scripts.Program.Func.FuncFileExplorer
 {
-    public class FuncFileExplorer : ProgramFunc, IRequiredPooling
+    public class FuncFileExplorer : ProgramFunc, IWindowSaveFeature
     {
         [field: SerializeField] public FileEntry FileData { get; private set; }
         [SerializeField] private FileCell fileCellPrefab;
@@ -93,6 +93,23 @@ namespace Members.KJY.Scripts.Program.Func.FuncFileExplorer
             _path.Add(folder);
             fileGroup.MakeNew(folder.ProgramName);
             ShowFolder();
+        }
+
+        internal AbstractOpener OpenerFor(ProgramEntry entry) => _entries.FirstOrDefault(pair => pair.Value == entry).Key;
+
+        public void CaptureWindow(SavedWindow window, SaveAssetCatalog assets) =>
+            window.folderPath = _path.Select(folder => assets.Id(folder)).ToList();
+
+        public void RestoreWindow(SavedWindow window, SaveAssetCatalog assets)
+        {
+            var path = window.folderPath;
+            if (path == null) return;
+            for (int i = 1; i < path.Count; i++)
+            {
+                var child = assets.Find<FileEntry>(path[i]);
+                if (!child || child.IsLocked || !FileEntryState.Current.GetAllEntries(CurrentFolder).Contains(child)) break;
+                HandleInFile(child);
+            }
         }
 
         private void Remake(int depth)

@@ -4,10 +4,11 @@ using Members.KJY.Scripts.Program.Entry;
 using Members.KJY.Scripts.Utils.Mono;
 using NaughtyAttributes;
 using UnityEngine;
+using Members.KJY.Scripts.Core.Saving;
 
 namespace Members.KJY.Scripts.Program.Func
 {
-    public class FuncNotePad : ProgramFunc
+    public class FuncNotePad : ProgramFunc, IWindowSaveFeature
     {
         [Header("Text Setting")]
         [HorizontalLine(color: EColor.Gray)]
@@ -43,6 +44,19 @@ namespace Members.KJY.Scripts.Program.Func
             monoField.SetText(_notePadEntry.DefaultContent);
             monoField.SetWarp(_notePadEntry.TextWrapMode);
             FontSizeIndex = defaultFontSizeIndex;
+        }
+
+        public void CaptureWindow(SavedWindow window, SaveAssetCatalog assets)
+        {
+            window.noteText = monoField.InputField.text;
+            window.noteFont = FontSizeIndex;
+        }
+
+        public void RestoreWindow(SavedWindow window, SaveAssetCatalog assets)
+        {
+            if (window.noteText == null) return;
+            monoField.SetText(window.noteText);
+            FontSizeIndex = window.noteFont;
         }
 
         public void UpFontSize()

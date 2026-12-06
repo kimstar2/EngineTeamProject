@@ -2,10 +2,11 @@ using System.Collections.Generic;
 using Members.KJY.Scripts.Program.Entry;
 using Members.KJY.Scripts.Program.System;
 using UnityEngine;
+using Members.KJY.Scripts.Core.Saving;
 
 namespace Members.KJY.Scripts.Program.Func
 {
-    public class FuncSafe : ProgramFunc
+    public class FuncSafe : ProgramFunc, IWindowSaveFeature
     {
         [SerializeField] private SafeDialController dialController;
 
@@ -31,6 +32,9 @@ namespace Members.KJY.Scripts.Program.Func
                 _closeToken.OnExecute += HandleClose;
             }
         }
+
+        public void CaptureWindow(SavedWindow state, SaveAssetCatalog assets) => state.dialValues = dialController.Capture();
+        public void RestoreWindow(SavedWindow state, SaveAssetCatalog assets) => dialController.Restore(state.dialValues);
 
         private void HandleCorrect()
         {

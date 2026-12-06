@@ -42,6 +42,7 @@ public class PasswordWindow : MonoBehaviour
             _currentFile.Unlock();
             _onSuccess?.Invoke(_currentFile);
             Close();
+            Members.KJY.Scripts.Core.Saving.GameSaveSession.RequestPuzzleSave();
         }
         else
         {

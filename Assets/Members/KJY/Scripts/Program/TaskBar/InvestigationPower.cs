@@ -62,7 +62,7 @@ public sealed class InvestigationPower : MonoBehaviour
     private void ShowChoices(bool confirm)
     {
         confirmingTitle = confirm;
-        powerLabel.text = confirm ? "현재 게임의 진행 상황이 초기화됩니다." : "전원";
+        powerLabel.text = confirm ? "메인화면으로 돌아갈까요?" : "전원";
         firstChoice.gameObject.SetActive(true);
         secondChoice.gameObject.SetActive(true);
         firstChoice.GetComponentInChildren<TMP_Text>().text = confirm ? "메인화면으로 이동" : "로그아웃 (진행 유지)";
@@ -104,6 +104,7 @@ public sealed class InvestigationPower : MonoBehaviour
 
     public static void ReturnToTitle()
     {
+        Members.KJY.Scripts.Core.Saving.GameSaveSession.SaveBeforeLeaving();
         if (RenderManager.Inst) RenderManager.Inst.OnReturnToTitle();
         else SceneManager.LoadScene(RenderManager.TitleScene);
     }

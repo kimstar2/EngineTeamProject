@@ -1,9 +1,7 @@
 ﻿using System;
 using _TevLib.ServiceLocatorSystem;
-using Cysharp.Threading.Tasks;
 using Members.KJY.Scripts.Core.Services;
 using Members.KJY.Scripts.Program.Entry;
-using Unity.VisualScripting;
 using UnityEngine;
 
 namespace Members.KJY.Scripts.Program.Func.FuncFileExplorer
@@ -23,8 +21,6 @@ namespace Members.KJY.Scripts.Program.Func.FuncFileExplorer
             _prgManager =ServiceLocator.GetService<IProgramManager>();
         }
 
-        public void Init(FileEntry fileData, PasswordWindow n) { } // 지울거
-        
         public override void OpenProgram()
         {
             if (_fileData == null) return;
@@ -38,7 +34,7 @@ namespace Members.KJY.Scripts.Program.Func.FuncFileExplorer
             if (_fileData.IsLocked)
             {
                 _filePassword = ScriptableObject.CreateInstance<FilePasswordEntry>();
-                _filePassword.Init(_fileData.Password,_fileData.RenderOrder);
+                _filePassword.Init(_fileData.Password, _fileData.RenderOrder, this, _fileData);
                 
                 _filePassword.OnPasswordSuccess += HandleOpen;
                 _filePassword.OnClose += HandleClose;

@@ -1597,6 +1597,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1260047a648b4c2ca9b3e6d88505f086, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.World.WorldMap
+  savedObjects:
+  - id: object-1619098799254084931
+    target: {fileID: 1619098799254084931}
   <MapCamera>k__BackingField: {fileID: 3231306194827729420}
   <Loads>k__BackingField:
   - {fileID: 8644584847173875200}

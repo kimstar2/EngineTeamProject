@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using _TevLib.ModuleSystem;
 using DG.Tweening;
-using Members.KJY.Scripts.Check;
 using Members.KJY.Scripts.Program.Entry;
 using Members.KJY.Scripts.Program.Func;
 using Members.KJY.Scripts.Program.System;
@@ -20,8 +19,15 @@ namespace Members.KJY.Scripts.Program
         [field:SerializeField] public ProgramState ProgramState { get; private set; }
         [field:SerializeField] public SystemStateSO System { get; private set; }
         [field:SerializeField] public bool HideButton { get; private set; }
+
+        internal ProgramSystems(ProgramState state, SystemStateSO system, bool hidden)
+        {
+            ProgramState = state;
+            System = system;
+            HideButton = hidden;
+        }
     }
-    public class ProgramController : ModuleOwner , IRequiredPooling
+    public class ProgramController : ModuleOwner
     {
         [field: Header("System Setting")] 
         [field: HorizontalLine(color: EColor.Gray)]
