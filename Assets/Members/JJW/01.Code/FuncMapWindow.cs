@@ -116,7 +116,21 @@ namespace Members.JJW._01.Code
             _mapArea = new Rect(full.min, full.size);
             mapView.texture = _worldMap.FrameCamera(full);
 
+            RectTransform panel = PC.ProgramRect.Rect;
+            Vector2 originalSize = panel.sizeDelta;
+            PC.ProgramRect.SetSizeDeltaWithCurrentAnchors(Vector2.Max((Vector2)initial.size * uiUnitsPerWorldUnit, PC.LastSize));
+            Canvas.ForceUpdateCanvases();
+            Vector2 frame = panel.rect.size - _viewport.rect.size;
+            panel.sizeDelta = originalSize;
+
             Vector2 viewSize = initial.size;
+            if (_entry is MapWindowEntryJJW map && map.WindowSettings != null)
+            {
+                Vector2 min = map.GetMinSize(map.WindowSettings);
+                Vector2 max = map.GetMaxSize(map.WindowSettings);
+                Vector2 windowSize = Vector2.Min(Vector2.Max(PC.LastSize, min), max);
+                viewSize = Vector2.Min(_mapArea.size, Vector2.Max(Vector2.one, windowSize - frame) / uiUnitsPerWorldUnit);
+            }
             Vector2 viewCenter = initial.center;
             if (_playerBounds != null)
             {
@@ -127,15 +141,10 @@ namespace Members.JJW._01.Code
                 Vector2 slack = half - margin;
                 Vector2 player = _playerBounds.Center;
                 viewCenter = Vector2.Max(player - slack, Vector2.Min(viewCenter, player + slack));
-                viewCenter = Vector2.Max(_mapArea.min + half, Vector2.Min(viewCenter, _mapArea.max - half));
             }
+            Vector2 halfView = viewSize * 0.5f;
+            viewCenter = Vector2.Max(_mapArea.min + halfView, Vector2.Min(viewCenter, _mapArea.max - halfView));
             Vector2 initialView = viewSize * uiUnitsPerWorldUnit;
-            RectTransform panel = PC.ProgramRect.Rect;
-            Vector2 originalSize = panel.sizeDelta;
-            PC.ProgramRect.SetSizeDeltaWithCurrentAnchors(Vector2.Max(initialView, PC.LastSize));
-            Canvas.ForceUpdateCanvases();
-            Vector2 frame = panel.rect.size - _viewport.rect.size;
-            panel.sizeDelta = originalSize;
             PC.SetLastSize(initialView + frame);
 
             image.anchorMin = image.anchorMax = image.pivot = Vector2.one * 0.5f;
