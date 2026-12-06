@@ -259,7 +259,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ba9dd95ecde436bb297883b30884890, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Members.KJY.Scripts.Core.Services.MapManager
-  backgroundMusic: {fileID: 11400000, guid: 34d32cb848dd4184fa9313396cb927c6, type: 2}
   rainLoop: {fileID: 11400000, guid: 9a0df6cb9f494f5d82d22fadc6bb6b95, type: 2}
 --- !u!1 &1704304029210197666
 GameObject:

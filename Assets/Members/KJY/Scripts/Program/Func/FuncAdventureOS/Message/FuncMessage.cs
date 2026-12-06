@@ -148,9 +148,8 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
             if (opening.IsActive())
                 await UniTask.WaitUntil(() => !opening.IsActive() || opening.IsComplete(), cancellationToken: destroyCancellationToken);
             if (_pc.IsClosing) return;
-            for (; msgEntry.Line < msgEntry.Message.Length; msgEntry.Line++)
+            foreach (var msg in msgEntry.Message)
             {
-                var msg = msgEntry.Message[msgEntry.Line];
                 _moveNext = false;
                 _textTween?.Kill();
                 _baseSize = GetBaseSize(msg);
@@ -166,9 +165,7 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
                 LayoutRebuilder.ForceRebuildLayoutImmediate(_pc.ProgramRect.Rect);
                 messageTmp.ShowText("* " + msg.Message);
 
-                bool showEvent = !msgEntry.Presented;
-                msgEntry.Presented = true;
-                if (showEvent && msg.UseEvent) msgEntry.Raise(msg.Event, _pc);
+                if (msg.UseEvent) msgEntry.Raise(msg.Event, _pc);
                 
                 if (msg.UseAdvanceEvent)
                 {
@@ -180,7 +177,6 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
 
                 if (msg.UseEndEvent) msgEntry.Raise(msg.EndEvent, _pc);
                 
-                msgEntry.Presented = false;
                 messageTmp.TextAnimator.SetText(string.Empty);
             }
             _textTween?.Kill();

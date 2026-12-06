@@ -17,11 +17,6 @@ namespace Members.KJY.Scripts.World
         [field:SerializeField] public Renderer MaxSizeBackGround { get; private set; }
         [SerializeField] private MapSaveBinding[] savedObjects = global::System.Array.Empty<MapSaveBinding>();
 
-        internal MapSaveBinding BindingFor(Members.KJY.Scripts.Program.Entry.SafeEntry safe) =>
-            global::System.Array.Find(savedObjects, b => b.Safe == safe);
-
-        internal MapSaveBinding BindingFor(string id) => global::System.Array.Find(savedObjects, b => b.Id == id);
-
         internal void Capture(SavedMap state, SaveAssetCatalog assets)
         {
             state.objects.Clear();

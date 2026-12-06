@@ -26,30 +26,29 @@ namespace Members.KJY.Scripts.Player
 
         private void Update()
         {
+            var keyboard = Keyboard.current;
+            if (keyboard == null) return;
+
             bool on = false;
-            if (Keyboard.current.backspaceKey.wasPressedThisFrame)
+            if (keyboard.backspaceKey.wasPressedThisFrame)
             {
                 PlayerSound.KeyBackSpaceBar();
                 on = true;
             }
 
-            if (Keyboard.current.spaceKey.wasPressedThisFrame)
+            if (keyboard.spaceKey.wasPressedThisFrame)
             {
                 PlayerSound.KeySpaceBar();
                 on = true;
             }
 
-            if (Keyboard.current.enterKey.wasPressedThisFrame)
+            if (keyboard.enterKey.wasPressedThisFrame)
             {
                 PlayerSound.KeyEnter();
                 on = true;
             }
 
             if (on)
-                return;
-
-            var keyboard = Keyboard.current;
-            if (keyboard == null)
                 return;
 
             foreach (var key in keyboard.allKeys)

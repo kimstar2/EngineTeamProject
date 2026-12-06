@@ -1829,6 +1829,8 @@ MonoBehaviour:
   savedObjects:
   - id: object-2918693204382984038
     target: {fileID: 2918693204382984038}
+    rewardFolder: {fileID: 11400000, guid: 940a2269a5e4b764bb60d52a3cdf7104, type: 2}
+    pickupReward: {fileID: 11400000, guid: a77e6bb5509763c47aa8c810bb2b7583, type: 2}
   - id: object-3648308923348990946
     target: {fileID: 3648308923348990946}
   <MapCamera>k__BackingField: {fileID: 3231306194827729420}

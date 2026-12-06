@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message;
 using Members.KJY.Scripts.World;
 using Members.KJY.Scripts.Program.Entry;
@@ -12,9 +13,8 @@ namespace Members.KJY.Scripts.Core.Saving
     {
         [SerializeField] private string id;
         [SerializeField] private GameObject target;
-
-        internal string Id => id;
-        internal SafeEntry Safe => target && target.TryGetComponent(out SafeApplicationSetup setup) ? setup.Entry : null;
+        [SerializeField] private FileEntry rewardFolder;
+        [SerializeField] private ProgramEntry pickupReward;
 
         internal SavedMapObject Capture(SaveAssetCatalog assets)
         {
@@ -36,17 +36,20 @@ namespace Members.KJY.Scripts.Core.Saving
         {
             var state = map.objects?.Find(item => item.id == id);
             if (state == null || !target) return;
+            // A one-shot pickup hides before its dialogue gives the item. Let the player retry it.
+            bool pendingPickup = state.consumed && rewardFolder && pickupReward &&
+                !FileEntryState.Current.GetEntries(rewardFolder).Contains(pickupReward);
             if (target.TryGetComponent(out KeyTrigger trigger))
             {
                 trigger.enabled = state.triggerEnabled;
-                trigger.RestoreConsumed(state.consumed);
+                trigger.RestoreConsumed(state.consumed && !pendingPickup);
             }
             if (target.TryGetComponent(out MessageRaiser dialogue) &&
                 assets.Find<MessageChangeEventSO>(state.dialogue) is { } change)
                 dialogue.CheckEvent(change);
             if (state.safeOpened && target.TryGetComponent(out SafeApplicationSetup safe))
                 safe.RestoreOpened();
-            target.SetActive(state.active);
+            target.SetActive(state.active || pendingPickup);
         }
     }
 }

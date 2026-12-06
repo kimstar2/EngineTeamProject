@@ -21,7 +21,6 @@ public class SafeApplicationSetup : MonoBehaviour
     
     private ApplicationOpener _applicationOpener;
     private SafeEntry _safeEntry;
-    internal SafeEntry Entry => _safeEntry;
     internal bool Opened { get; private set; }
     
 

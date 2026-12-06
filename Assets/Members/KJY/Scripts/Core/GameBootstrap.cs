@@ -60,7 +60,7 @@ namespace Members.KJY.Scripts.Core
             Application.targetFrameRate = startFrameRate;
             
             applicationManager.Init();
-            if (_save != null) _save.Start(applicationManager);
+            if (_save != null) StartCoroutine(_save.Start(applicationManager));
             else applicationManager.MakeDefaults();
             
         }

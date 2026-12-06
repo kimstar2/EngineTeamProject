@@ -2,12 +2,11 @@ using System;
 using Members.KJY.Scripts.Program.Func;
 using TMPro;
 using UnityEngine;
-using Members.KJY.Scripts.Core.Saving;
 using UnityEngine.UI;
 
 namespace Members.JJW._01.Code
 {
-    public class FuncMail : ProgramFunc, IWindowSaveFeature
+    public class FuncMail : ProgramFunc
     {
         private enum Folder { Inbox, Sent, Drafts }
 
@@ -33,25 +32,7 @@ namespace Members.JJW._01.Code
         [SerializeField] private TMP_Text detailSubject;
         [SerializeField] private TMP_Text detailBody;
 
-        [Serializable] private class MailView { public Folder folder; public string subject; public float scroll; }
-        private readonly MailView _view = new();
         private MailRowJJW[] _rows;
-
-        public void CaptureWindow(SavedWindow window, SaveAssetCatalog assets)
-        {
-            _view.scroll = (detailView.gameObject.activeSelf ? detailView : listView).verticalNormalizedPosition;
-            window.WriteSection("mail.view", _view);
-        }
-
-        public void RestoreWindow(SavedWindow window, SaveAssetCatalog assets)
-        {
-            var saved = window.ReadSection<MailView>("mail.view");
-            if (saved == null) return;
-            ShowFolder(saved.folder);
-            foreach (var letter in letters)
-                if (letter.folder == saved.folder && letter.subject == saved.subject) { ShowLetter(letter); break; }
-            (detailView.gameObject.activeSelf ? detailView : listView).verticalNormalizedPosition = saved.scroll;
-        }
 
         public override void Init()
         {
@@ -73,8 +54,6 @@ namespace Members.JJW._01.Code
 
         private void ShowFolder(Folder folder)
         {
-            _view.folder = folder;
-            _view.subject = null;
             inboxButton.image.color = folder == Folder.Inbox ? selectedColor : Color.white;
             sentButton.image.color = folder == Folder.Sent ? selectedColor : Color.white;
             draftsButton.image.color = folder == Folder.Drafts ? selectedColor : Color.white;
@@ -87,7 +66,6 @@ namespace Members.JJW._01.Code
 
         private void ShowLetter(Letter letter)
         {
-            _view.subject = letter.subject;
             listView.gameObject.SetActive(false);
             detailView.gameObject.SetActive(true);
             detailContact.text = letter.contact;

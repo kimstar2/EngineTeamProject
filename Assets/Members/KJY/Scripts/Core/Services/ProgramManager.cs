@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using _TevLib.CoreLib;
 using _TevLib.CoreLib.EventSystem;
+using DG.Tweening;
 using Members.KJY.Scripts.Program;
 using Members.KJY.Scripts.Program.Entry;
 using Members.KJY.Scripts.Program.Error;
@@ -48,6 +49,32 @@ namespace Members.KJY.Scripts.Core.Services
         internal ProgramController FocusedWindow => _crtPCon.Value;
         internal IEnumerable<ProgramController> OpenWindows => _programChain.Keys;
         private bool _dontSetNext;
+
+        internal Tween PlayRestoredWindowOpen(ProgramController window, float delay)
+        {
+            var rect = window.ProgramRect.Rect;
+            var group = window.CanvasGroup;
+            Vector2 targetSize = rect.sizeDelta;
+            float targetAlpha = group.alpha;
+            bool blocksRaycasts = group.blocksRaycasts;
+            window.ProgramRect.SetSizeDeltaWithCurrentAnchors(Vector2.zero);
+            group.alpha = 0f;
+            group.blocksRaycasts = false;
+
+            var opening = DOTween.Sequence().SetLink(window.gameObject);
+            window.ProgramTween = opening;
+            opening.AppendInterval(delay);
+            opening.Append(rect.DOSizeDelta(targetSize, 0.3f).SetEase(Ease.OutCubic));
+            opening.Join(group.DOFade(targetAlpha, 0.2f));
+            opening.OnComplete(() => rect.sizeDelta = targetSize);
+            opening.OnKill(() =>
+            {
+                if (!group) return;
+                group.alpha = targetAlpha;
+                group.blocksRaycasts = blocksRaycasts;
+            });
+            return opening;
+        }
 
         private void Awake()
         {

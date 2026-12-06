@@ -13,6 +13,7 @@ namespace Members.KJY.Scripts.Program.TaskBar
         [field:SerializeField] public MonoRect ClosePos {get; private set;}
         [field:SerializeField] public ProgramInfoSO StartInfo {get; private set;}
         [field:SerializeField] public ProgramEntry StartBarEntry {get; private set;}
+        [SerializeField] private CanvasGroup menuItems;
         
         [field:Header("Event Setting")]
         [field:HorizontalLine(color:EColor.Gray)]
@@ -35,10 +36,15 @@ namespace Members.KJY.Scripts.Program.TaskBar
         public void WindowToggle()
         {
             IsToggled = !IsToggled;
+            if (menuItems)
+                menuItems.interactable = menuItems.blocksRaycasts = IsToggled;
 
             if (IsToggled)
             {
-                ApplicationStart.Open(StartBarEntry != null ? StartBarEntry.GetStartSize(StartInfo) : StartInfo.StartSize);
+                var size = ApplicationStart.defaultSize;
+                if (size == Vector2.zero)
+                    size = StartBarEntry != null ? StartBarEntry.GetStartSize(StartInfo) : StartInfo.StartSize;
+                ApplicationStart.Open(size);
                 OnEnter?.Invoke();
             }
             else

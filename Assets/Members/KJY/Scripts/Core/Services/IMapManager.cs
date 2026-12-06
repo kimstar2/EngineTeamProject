@@ -10,7 +10,5 @@ namespace Members.KJY.Scripts.Core.Services
         PlayerWindowBoundsJJW ActivePlayer { get;  }
         public void SetPlayer(PlayerWindowBoundsJJW player);
         public void SetRainWindowVisible(bool visible);
-        public void BeginMapMusic();
-        public void EndMapMusic();
     }
 }

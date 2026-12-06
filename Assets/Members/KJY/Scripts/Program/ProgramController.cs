@@ -19,13 +19,6 @@ namespace Members.KJY.Scripts.Program
         [field:SerializeField] public ProgramState ProgramState { get; private set; }
         [field:SerializeField] public SystemStateSO System { get; private set; }
         [field:SerializeField] public bool HideButton { get; private set; }
-
-        internal ProgramSystems(ProgramState state, SystemStateSO system, bool hidden)
-        {
-            ProgramState = state;
-            System = system;
-            HideButton = hidden;
-        }
     }
     public class ProgramController : ModuleOwner
     {

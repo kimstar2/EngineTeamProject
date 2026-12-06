@@ -1,17 +1,14 @@
 ﻿using System.Collections.Generic;
 using _TevLib.ServiceLocatorSystem;
 using Members.JJW._01.Code;
-using Members.KJY.Scripts.Core.Services;
 using Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message;
 using Members.KJY.Scripts.Program.System;
 using NaughtyAttributes;
 using UnityEngine;
-using Members.KJY.Scripts.Core.Saving;
-using NotImplementedException = System.NotImplementedException;
 
 namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS
 {
-    public class FuncAdventureOS : ProgramFunc, IWindowSaveFeature
+    public class FuncAdventureOS : ProgramFunc
     {
         [Header("AdventureOS Life Cycle")]
         [HorizontalLine(color:EColor.Gray)]
@@ -23,19 +20,8 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS
         [SerializeField] private MessageListSO startMessage;
         [SerializeField] private List<ProgramSystems> overrideSystems;
         private IMessageRaiser _messageRaiser;
-        private IMapManager _mapManager;
         private ProgramSystemBase _closeToken;
         private bool _gameStarted;
-        public void CaptureWindow(SavedWindow state, SaveAssetCatalog assets) => state.adventureStarted = _gameStarted;
-
-        public void RestoreWindow(SavedWindow state, SaveAssetCatalog assets)
-        {
-            if (!state.adventureStarted || _messageRaiser.TutorialCompleted) return;
-            intro.StopIntro();
-            intro.gameObject.SetActive(false);
-            start.EnterImmediately();
-            _gameStarted = true;
-        }
 
         public override bool CanClose => _messageRaiser.TutorialCompleted || !_gameStarted;
 
@@ -43,7 +29,6 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS
         {
             base.Init();
             _messageRaiser = ServiceLocator.GetService<IMessageRaiser>();
-            _mapManager = ServiceLocator.GetService<IMapManager>();
             if (_messageRaiser.TutorialCompleted)
             {
                 intro.gameObject.SetActive(false);
@@ -67,12 +52,9 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS
             _closeToken.ExecuteSystem();
         }
         
-        public void BeginMapMusic() => _mapManager?.BeginMapMusic();
-
         private void OnDestroy()
         {
             start.OnEndFade -= HandleEndFade;
-            _mapManager?.EndMapMusic();
         }
 
         private void HandleEndFade()

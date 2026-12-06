@@ -43,8 +43,7 @@ namespace Members.KJY.Scripts.Core.Saving
 
         // A missing core collection means an incomplete document. New optional fields use defaults.
         internal bool IsComplete => format == GameSaveFile.Format && windows != null && unlocked != null &&
-            additions != null && maps != null && !windows.Exists(w => w == null ||
-                (w.kind == WindowKind.Dialogue && (w.dialogue == null || string.IsNullOrEmpty(w.dialogue.list)))) &&
+            additions != null && maps != null && !windows.Exists(w => w == null) &&
             !additions.Exists(a => a == null || string.IsNullOrEmpty(a.folder) || string.IsNullOrEmpty(a.item)) &&
             !maps.Exists(m => m == null || string.IsNullOrEmpty(m.entry));
     }
@@ -68,41 +67,12 @@ namespace Members.KJY.Scripts.Core.Saving
     public sealed class SavedWindow : SaveSections
     {
         public string entry, info;
-        public WindowKind kind;
-        public DialogueSave dialogue;
-        public string context, target;
-        public Program.Entry.ProgramRenderOrder layer;
-        public int ownerWindow;
-        public bool adventureStarted;
-        public int[] dialValues;
         public Vector2 position, size, desktopSize;
         public bool minimized, focused, clonedInfo;
         public int order;
         public List<SavedRoadLink> links = new();
         public Vector2 mapAnchor, mapOffset;
-        public List<string> folderPath;
         public string noteText;
-        public int noteFont;
-    }
-
-    public enum WindowKind { Application, Dialogue, Password, Safe, Error, Properties }
-
-    [Serializable]
-    public sealed class DialogueSave
-    {
-        public string list, animator;
-        public string[] voices;
-        public List<SavedSystem> systems = new();
-        public int line;
-        public bool presented, advanceReady, player;
-    }
-
-    [Serializable]
-    public sealed class SavedSystem
-    {
-        public string definition;
-        public Program.ProgramState state;
-        public bool hideButton;
     }
 
     [Serializable]

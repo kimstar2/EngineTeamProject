@@ -2153,6 +2153,8 @@ MonoBehaviour:
     target: {fileID: 5358221720900366479}
   - id: object-6814000000000000000
     target: {fileID: 6814000000000000000}
+    rewardFolder: {fileID: 11400000, guid: 940a2269a5e4b764bb60d52a3cdf7104, type: 2}
+    pickupReward: {fileID: 11400000, guid: c5e61fe44c4d6484fa628ddf979f5daf, type: 2}
   - id: object-6814000000000000007
     target: {fileID: 6814000000000000007}
   - id: object-8026916628248784003

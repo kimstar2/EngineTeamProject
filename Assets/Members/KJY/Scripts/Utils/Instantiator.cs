@@ -17,12 +17,12 @@ namespace Members.KJY.Scripts.Utils
         public void Restore(GameSaveData save)
         {
             var state = save.ReadSection<State>(saveKey);
-            if (state == null) return;
-            while (count < state.count) Instantiate();
+            if (state?.count > 0) Instantiate();
         }
 
         public void Instantiate()
         {
+            if (count > 0) return;
             Instantiate(prefab, parent);
             count++;
         }

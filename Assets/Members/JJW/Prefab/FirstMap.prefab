@@ -4418,10 +4418,14 @@ MonoBehaviour:
     target: {fileID: 4924620240233734996}
   - id: object-8100424899300456300
     target: {fileID: 8100424899300456300}
+    rewardFolder: {fileID: 11400000, guid: 940a2269a5e4b764bb60d52a3cdf7104, type: 2}
+    pickupReward: {fileID: 11400000, guid: 22572ea27723e6644bb2ba680c6928ad, type: 2}
   - id: object-9135859862712330427
     target: {fileID: 9135859862712330427}
   - id: object-985338639260496309
     target: {fileID: 985338639260496309}
+    rewardFolder: {fileID: 11400000, guid: 940a2269a5e4b764bb60d52a3cdf7104, type: 2}
+    pickupReward: {fileID: 11400000, guid: da953d37b8af25944905cb36fc1c9696, type: 2}
   <MapCamera>k__BackingField: {fileID: 3231306194827729420}
   <Loads>k__BackingField:
   - {fileID: 8386494047540241366}

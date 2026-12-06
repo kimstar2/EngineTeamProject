@@ -16,6 +16,7 @@ namespace Members.KJY.Scripts.Program.Entry
     {
         [field: SerializeField] public ProgramType BaseProgram { get; protected set; }
         [field: SerializeField] public string ProgramName { get; protected set; }
+        [field: SerializeField] public bool ExcludeFromSave { get; private set; }
         [field: SerializeField] public bool AwakeOpen { get; protected set; }
         [field: SerializeField, FormerlySerializedAs("<IsLocked>k__BackingField")]
         internal bool InitiallyLocked { get; private set; }

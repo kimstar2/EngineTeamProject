@@ -24,6 +24,7 @@ namespace Members.KJY.Scripts.MainTitle
         private bool _returning;
 
         public static RenderManager Inst;
+        internal bool IsCoveringDesktop => _fadeTexture != null;
         
         private void Awake()
         {

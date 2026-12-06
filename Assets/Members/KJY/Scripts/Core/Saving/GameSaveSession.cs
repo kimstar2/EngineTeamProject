@@ -1,6 +1,9 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using Members.KJY.Scripts.Core.Services;
+using Members.KJY.Scripts.Login;
+using Members.KJY.Scripts.MainTitle;
 using Members.KJY.Scripts.Program.Entry;
 using Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message;
 using Members.KJY.Scripts.Utils;
@@ -18,7 +21,12 @@ namespace Members.KJY.Scripts.Core.Saving
         }
 
         internal static void SaveBeforeLeaving() => active?.Save();
-        internal void End() { if (active == this) active = null; }
+        internal void End()
+        {
+            if (active != this) return;
+            active = null;
+            RestoringWindows = false;
+        }
         private static bool newGame;
         private static GameSaveFile selectedFile;
         private static GameSaveData selectedData;
@@ -73,7 +81,7 @@ namespace Members.KJY.Scripts.Core.Saving
             this.assets = assets;
             this.maps = maps;
             this.tutorial = tutorial;
-            desktop = new DesktopSave(apps, programs, assets, maps, tutorial);
+            desktop = new DesktopSave(apps, programs, assets);
             foreach (var provider in providers)
             {
                 if (provider is IGameSaveFeature feature) features.Add(feature);
@@ -84,7 +92,7 @@ namespace Members.KJY.Scripts.Core.Saving
             // Opening the game scene directly in the editor uses the same resume path as the title.
             continuing = loaded != null || (!newGame && file.TryLoad(out loaded));
             writable = continuing || newGame || !file.Exists;
-              data = loaded ?? new GameSaveData { version = GameSaveFile.Version };
+            data = loaded ?? new GameSaveData { version = GameSaveFile.Version };
             ResetSelection();
             RestoringWindows = continuing;
             FileEntryState.StartSession();
@@ -92,7 +100,7 @@ namespace Members.KJY.Scripts.Core.Saving
             tutorial.RestoreCompletion(continuing && data.tutorialCompleted);
         }
 
-        internal void Start(ApplicationManager apps)
+        internal IEnumerator Start(ApplicationManager apps)
         {
             try
             {
@@ -101,11 +109,19 @@ namespace Members.KJY.Scripts.Core.Saving
                 {
                     foreach (var feature in features) feature.Restore(data);
                     maps.Restore(data, assets);
-                    desktop.Restore(data);
+                    if (data.windows.Count > 0)
+                    {
+                        var login = UnityEngine.Object.FindAnyObjectByType<LoginUI>(FindObjectsInactive.Include);
+                        yield return null;
+                        while ((RenderManager.Inst && RenderManager.Inst.IsCoveringDesktop) ||
+                               (login && login.isActiveAndEnabled))
+                            yield return null;
+                    }
+                    foreach (var frame in desktop.Restore(data)) yield return frame;
                 }
                 ready = true;
             }
-            finally { RestoringWindows = false; }
+            finally { if (active == this) RestoringWindows = false; }
         }
 
         internal void FlushPuzzleSave()

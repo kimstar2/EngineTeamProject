@@ -34,7 +34,7 @@ namespace Members.KJY.Scripts.Program.Func.FuncFileExplorer
             if (_fileData.IsLocked)
             {
                 _filePassword = ScriptableObject.CreateInstance<FilePasswordEntry>();
-                _filePassword.Init(_fileData.Password, _fileData.RenderOrder, this, _fileData);
+                _filePassword.Init(_fileData.Password, _fileData.RenderOrder);
                 
                 _filePassword.OnPasswordSuccess += HandleOpen;
                 _filePassword.OnClose += HandleClose;

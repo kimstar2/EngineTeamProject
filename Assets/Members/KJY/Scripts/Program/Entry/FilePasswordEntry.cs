@@ -9,14 +9,9 @@ namespace Members.KJY.Scripts.Program.Entry
         public event Action OnClose;
         public event Action OnEnable;
 
-        internal AbstractOpener Source { get; private set; }
-        internal ProgramEntry Target { get; private set; }
-
-        public void Init(string pw, ProgramRenderOrder renderOrder, AbstractOpener source = null, ProgramEntry target = null)
+        public void Init(string pw, ProgramRenderOrder renderOrder)
         {
             RenderOrder = renderOrder;
-            Source = source;
-            Target = target;
             Password = pw;
             BaseProgram = ProgramType.FilePassword;
         }

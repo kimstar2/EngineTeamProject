@@ -37,7 +37,7 @@ namespace Members.KJY.Scripts.Program.ApplicationSystem
             if (_programEntry.IsLocked)
             {
                 _passwordPrompt = ScriptableObject.CreateInstance<FilePasswordEntry>();
-                _passwordPrompt.Init(_programEntry.Password, _programEntry.RenderOrder, this, _programEntry);
+                _passwordPrompt.Init(_programEntry.Password, _programEntry.RenderOrder);
                 _passwordPrompt.OnPasswordSuccess += OpenVerifiedProgram;
                 _passwordPrompt.OnClose += ReleasePrompt;
                 if (_programManager.MakeChain(checkPassword, _passwordPrompt) == null)

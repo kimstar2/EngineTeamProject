@@ -54,9 +54,6 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message
             eventChannel.Raise(new OnMessage(playerData, message, pos, _messageDict, systems, playerSoundClips.voiceClips, true));
         }
 
-        internal MessageEntry RestoreDialogue(Core.Saving.DialogueSave state, Core.Saving.SaveAssetCatalog assets) =>
-            MessageEntry.Restore(state, assets, _messageDict);
-
         public void RegisterEvent(MessageEventSO eventID, Action<ProgramController> action)
         {
             if (_messageDict.TryGetValue(eventID,out List<Action<ProgramController>> list))

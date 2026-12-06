@@ -12,13 +12,11 @@ namespace Members.KJY.Scripts.Core.Services
 {
     public class MapManager : MonoBehaviour , IMapManager
     {
-        [SerializeField] private SoundClipSO backgroundMusic;
         [SerializeField] private SoundClipSO rainLoop;
 
         private readonly Dictionary<MapEntry, WorldMap> _mapDict = new();
         private const int RainChannel = 10;
         private int _visibleRainWindows;
-        internal IReadOnlyDictionary<MapEntry, WorldMap> MapDict => _mapDict;
         public PlayerWindowBoundsJJW ActivePlayer { get; private set; }
 
         private int _nextMapIndex;
@@ -76,17 +74,6 @@ namespace Members.KJY.Scripts.Core.Services
         public void SetPlayer(PlayerWindowBoundsJJW player)
         {
             ActivePlayer = player;
-        }
-
-        public void BeginMapMusic()
-        {
-            if (backgroundMusic != null)
-                ServiceLocator.GetService<IAudioService>()?.TransitionBgm(backgroundMusic);
-        }
-
-        public void EndMapMusic()
-        {
-            ServiceLocator.GetService<IAudioService>()?.StopBgm();
         }
 
         public void SetRainWindowVisible(bool visible)

@@ -8,7 +8,6 @@ using Members.KJY.Scripts.Program.Entry;
 using Members.KJY.Scripts.Program.ApplicationSystem;
 using Members.KJY.Scripts.Program.Func.FuncAdventureOS;
 using Members.KJY.Scripts.Program.Func.FuncFileExplorer;
-using Members.KJY.Scripts.Program.Func.FuncAdventureOS.Message;
 using Members.KJY.Scripts.Utils;
 using UnityEngine;
 
@@ -20,14 +19,11 @@ namespace Members.KJY.Scripts.Core.Saving
         private readonly ProgramManager programs;
         private readonly SaveAssetCatalog assets;
 
-        private readonly RuntimeWindowSave runtime;
-        public DesktopSave(ApplicationManager apps, ProgramManager programs, SaveAssetCatalog assets,
-            MapManager maps, AdvOS_MessageRaiser messages)
+        public DesktopSave(ApplicationManager apps, ProgramManager programs, SaveAssetCatalog assets)
         {
             this.apps = apps;
             this.programs = programs;
             this.assets = assets;
-            runtime = new RuntimeWindowSave(assets, maps, messages);
         }
 
         private static FuncMapWindow Map(ProgramController window)
@@ -43,26 +39,18 @@ namespace Members.KJY.Scripts.Core.Saving
         public void Capture(GameSaveData data)
         {
             var open = programs.OpenWindows.Where(w => w && !w.IsClosing)
-                .OrderBy(w => w.ProgramBar.GameObject.transform.GetSiblingIndex()).ToList();
-            var windows = new List<SavedWindow>(open.Count);
+                .OrderBy(w => w.ProgramBar.GameObject.transform.GetSiblingIndex());
+            var windows = new List<SavedWindow>();
             var maps = new List<MapWindowSnapJJW>();
-            var savedIndices = new int[open.Count];
-            for (int i = 0; i < open.Count; i++)
+            foreach (var window in open)
             {
-                var window = open[i];
                 string entry = assets.Id(window.MyEntry);
+                if (entry == null) continue;
                 var info = window.SystemStateMachine.ProgramData.ProgramInfo;
                 var state = new SavedWindow { entry = entry, info = assets.Id(info.Definition ? info.Definition : info),
                     clonedInfo = info.Definition,
                     minimized = window.SystemStateMachine.CurrentProgramState == ProgramState.Minimized,
                     order = window.ProgramParent.GetSiblingIndex(), focused = programs.FocusedWindow == window };
-                if (entry == null && !runtime.Capture(window.MyEntry, state, open))
-                {
-                    // An unregistered transient window has no restore index.
-                    savedIndices[i] = open.Count;
-                    continue;
-                }
-                savedIndices[i] = windows.Count;
                 state.desktopSize = window.SystemStateMachine.ProgramData.ParentRect.Rect.rect.size;
                 var rect = window.ProgramRect.Rect;
                 bool useTarget = state.minimized || window.IsStateChanging;
@@ -77,17 +65,13 @@ namespace Members.KJY.Scripts.Core.Saving
             }
             for (int i = 0; i < maps.Count; i++)
                 if (maps[i]) maps[i].CaptureLinks(i, maps, windows[i].links);
-            foreach (var state in windows)
-                if (state.kind == WindowKind.Password && state.ownerWindow >= 0)
-                    state.ownerWindow = savedIndices[state.ownerWindow];
             data.windows = windows;
             data.desktopFolders = apps.DesktopFolders.Select(folder => assets.Id(folder)).Where(id => id != null).ToList();
         }
 
         private ProgramController OpenWindow(SavedWindow state, ProgramController[] restored)
         {
-            if (state.kind == WindowKind.Password) return runtime.OpenPassword(state, restored, apps, programs);
-            var entry = runtime.Resolve(state);
+            var entry = assets.Find<ProgramEntry>(state.entry);
             if (!entry) return null;
             var info = assets.Find<ProgramInfoSO>(state.info);
             if (entry is FileEntry folder)
@@ -107,14 +91,13 @@ namespace Members.KJY.Scripts.Core.Saving
             return programs.MakeChain(info, entry);
         }
 
-        public void Restore(GameSaveData data)
+        public IEnumerable<object> Restore(GameSaveData data)
         {
             foreach (var id in data.desktopFolders ?? new List<string>())
                 if (assets.Find<FileEntry>(id) is FileEntry folder) apps.MakeFile(folder);
 
             var restored = new ProgramController[data.windows.Count];
-            // A password window needs its explorer and its current folder to exist first.
-            foreach (int i in Enumerable.Range(0, restored.Length).OrderBy(i => data.windows[i].kind == WindowKind.Password))
+            for (int i = 0; i < restored.Length; i++)
             {
                 var state = data.windows[i];
                 var window = OpenWindow(state, restored);
@@ -148,6 +131,19 @@ namespace Members.KJY.Scripts.Core.Saving
             }
             for (int i = 0; i < restored.Length; i++)
                 if (restored[i]) restored[i].ProgramBar.GameObject.transform.SetAsLastSibling();
+
+            // Use the final stacking order so the front window appears last.
+            var visible = restored.Where((w, i) => w && !data.windows[i].minimized)
+                .OrderBy(w => w.ProgramParent.parent.GetSiblingIndex())
+                .ThenBy(w => w.ProgramParent.GetSiblingIndex()).ToArray();
+            float stagger = Mathf.Min(0.12f, 0.9f / Mathf.Max(1, visible.Length - 1));
+            var openings = new List<Tween>(visible.Length);
+            for (int i = 0; i < visible.Length; i++)
+                openings.Add(programs.PlayRestoredWindowOpen(visible[i], i * stagger));
+            while (openings.Exists(tween => tween.IsActive() && !tween.IsComplete()))
+                yield return null;
+
+            // Road endpoints depend on the final window bounds.
             Canvas.ForceUpdateCanvases();
             for (int i = 0; i < restored.Length; i++)
             {

@@ -12,7 +12,7 @@ using NotImplementedException = System.NotImplementedException;
 
 namespace Members.KJY.Scripts.Program.Func
 {
-    public class FuncFilePassword : ProgramFunc, IWindowSaveFeature
+    public class FuncFilePassword : ProgramFunc
     {
         [SerializeField] private ErrorSender errorSender;
         [SerializeField] private MonoInputField inputField;
@@ -22,9 +22,6 @@ namespace Members.KJY.Scripts.Program.Func
         private ProgramSystemBase _closeToken;
         private ProgramSystemBase _enableToken;
         
-        public void CaptureWindow(SavedWindow state, SaveAssetCatalog assets) => state.context = inputField.InputField.text;
-        public void RestoreWindow(SavedWindow state, SaveAssetCatalog assets) => inputField.InputField.SetTextWithoutNotify(state.context ?? "");
-
         public void SetPasswordEntry(FilePasswordEntry entry, IReadOnlyDictionary<ProgramState, ProgramSystemBase> systemDict)
         {
             _filePasswordEntry = entry;

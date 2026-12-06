@@ -47,7 +47,7 @@ namespace Members.KJY.Scripts.Core.Saving
                         throw new InvalidDataException("저장 데이터가 불완전합니다.");
                     data = loaded;
                     usingBackup = candidate != path;
-                    previousJson = usingBackup ? null : JsonUtility.ToJson(data, true);
+                    previousJson = usingBackup ? null : json;
                     return true;
                 }
                 catch (Exception e) when (e is IOException || e is InvalidDataException || e is UnauthorizedAccessException || e is ArgumentException)

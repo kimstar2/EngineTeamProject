@@ -49,14 +49,12 @@ namespace Members.KJY.Scripts.Program.Func
         public void CaptureWindow(SavedWindow window, SaveAssetCatalog assets)
         {
             window.noteText = monoField.InputField.text;
-            window.noteFont = FontSizeIndex;
         }
 
         public void RestoreWindow(SavedWindow window, SaveAssetCatalog assets)
         {
             if (window.noteText == null) return;
             monoField.SetText(window.noteText);
-            FontSizeIndex = window.noteFont;
         }
 
         public void UpFontSize()

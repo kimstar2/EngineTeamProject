@@ -16,16 +16,12 @@ namespace _TevLib.ServiceLocatorSystem.AudioService
         
         private const string BgmFadeParam = "FadeDB";
         private const string SfxFadeParam = "FadeSfxDB";
-        private const float TransitionFloor = -40f;
             
         private Tween _sfxFadeTween, _bgmFadeTween;
         
         private Dictionary<int, SoundPlayer> _playerDict = new();
 
         private SoundPlayer _bgmPlayer;
-        private SoundClipSO _currentBgm, _pendingBgm;
-        private Sequence _bgmTransition;
-        private float? _bgmFadeTarget;
 
         private void Awake()
         {
@@ -40,7 +36,6 @@ namespace _TevLib.ServiceLocatorSystem.AudioService
 
         private void OnDestroy()
         {
-            CancelBgmTransition();
             _bgmFadeTween?.Kill();
             _sfxFadeTween?.Kill();
             
@@ -78,69 +73,13 @@ namespace _TevLib.ServiceLocatorSystem.AudioService
 
         public void PlayBgm(SoundClipSO bgmSound)
         {
-            CancelBgmTransition();
-            if (_currentBgm == bgmSound) return;
-            ReplaceBgm(bgmSound);
-        }
-
-        private void ReplaceBgm(SoundClipSO bgmSound)
-        {
             _bgmPlayer.ForceSoundStop();
             _bgmPlayer.PlaySound(bgmSound);
-            _currentBgm = bgmSound;
-        }
-
-        public void TransitionBgm(SoundClipSO bgmSound)
-        {
-            if (bgmSound == null || bgmSound == _pendingBgm ||
-                (_pendingBgm == null && bgmSound == _currentBgm)) return;
-
-            if (_currentBgm == null || bgmFade == null ||
-                !bgmFade.audioMixer.GetFloat(BgmFadeParam, out float currentDb))
-            {
-                PlayBgm(bgmSound);
-                return;
-            }
-
-            _bgmFadeTarget ??= currentDb;
-            _bgmFadeTween?.Kill();
-            _bgmTransition?.Kill();
-            _pendingBgm = null;
-            AudioMixer mixer = bgmFade.audioMixer;
-            Sequence transition = DOTween.Sequence().SetUpdate(true);
-            _bgmTransition = transition;
-            if (bgmSound != _currentBgm)
-            {
-                _pendingBgm = bgmSound;
-                float quietDb = Mathf.Min(TransitionFloor, currentDb);
-                transition.Append(Fade(mixer, BgmFadeParam, currentDb, quietDb, 0.35f));
-                transition.AppendCallback(() =>
-                {
-                    ReplaceBgm(bgmSound);
-                    _pendingBgm = null;
-                });
-                currentDb = quietDb;
-            }
-
-            transition.Append(Fade(mixer, BgmFadeParam, currentDb, _bgmFadeTarget.Value, 0.6f));
-            transition.OnComplete(() => _bgmTransition = null);
-        }
-
-        private void CancelBgmTransition(bool restoreFade = true)
-        {
-            if (_bgmTransition == null) return;
-            _bgmTransition.Kill();
-            _bgmTransition = null;
-            _pendingBgm = null;
-            if (restoreFade)
-                bgmFade.audioMixer.SetFloat(BgmFadeParam, _bgmFadeTarget.Value);
         }
 
         public void StopBgm()
         {
-            CancelBgmTransition();
             _bgmPlayer.ForceSoundStop();
-            _currentBgm = null;
         }
 
         private static Tween Fade(AudioMixer mixer, string parameter, float start, float end, float duration)
@@ -159,18 +98,14 @@ namespace _TevLib.ServiceLocatorSystem.AudioService
                     if (sfxFade.audioMixer.GetFloat(SfxFadeParam, out float currentSfxDb))
                         _sfxFadeTween = Fade(sfxFade.audioMixer, SfxFadeParam, currentSfxDb, db, duration);
                     break;
-                case AudioType.Bgm when bgmFade != null:
-                    SoundClipSO pending = _pendingBgm;
-                    CancelBgmTransition(restoreFade: false);
-                    _bgmFadeTarget = db;
+                case AudioType.Bgm:
                     _bgmFadeTween?.Kill();
-                    if (pending != null)
+                    bgmFade.audioMixer.GetFloat(BgmFadeParam, out float currentBgmDb);
+                    _bgmFadeTween = DOTween.To(() => currentBgmDb, value =>
                     {
-                        TransitionBgm(pending);
-                        break;
-                    }
-                    if (bgmFade.audioMixer.GetFloat(BgmFadeParam, out float currentBgmDb))
-                        _bgmFadeTween = Fade(bgmFade.audioMixer, BgmFadeParam, currentBgmDb, db, duration);
+                        currentBgmDb = value;
+                        bgmFade.audioMixer.SetFloat(BgmFadeParam, value);
+                    }, db, duration);
                     break;
             }
         }

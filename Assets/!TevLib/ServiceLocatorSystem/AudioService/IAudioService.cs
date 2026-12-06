@@ -9,7 +9,6 @@ namespace _TevLib.ServiceLocatorSystem.AudioService
         void StopSfx(int channel = 0);
         
         void PlayBgm(SoundClipSO bgmSound);
-        void TransitionBgm(SoundClipSO bgmSound);
         void StopBgm();
         public void SetFadeDecibel(AudioType type, float db, float duration);
     }

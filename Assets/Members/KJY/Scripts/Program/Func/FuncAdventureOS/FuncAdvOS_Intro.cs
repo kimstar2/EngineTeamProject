@@ -51,8 +51,6 @@ namespace Members.KJY.Scripts.Program.Func.FuncAdventureOS
             });
         }
 
-        internal void StopIntro() => _introSeq?.Kill();
-
         private void OnDestroy()
         {
             _introSeq?.Kill();
