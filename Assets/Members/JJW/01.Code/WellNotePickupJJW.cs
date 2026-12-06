@@ -16,6 +16,7 @@ namespace Members.JJW._01.Code
         [SerializeField] private NotepadEntry note;
         [SerializeField] private FileEntry inventory;
         [SerializeField] private EventChannelSO eventChannel;
+        [SerializeField] private WellEndingJJW endingPrefab;
         [SerializeField] private Sprite pickupIcon;
         [SerializeField] private SpriteRenderer keyHint;
         [SerializeField, Min(0f)] private float reach = 1.1f;
@@ -53,6 +54,7 @@ namespace Members.JJW._01.Code
 
             gameObject.SetActive(false);
             GameSaveSession.RequestPuzzleSave();
+            Instantiate(endingPrefab);
             ServiceLocator.GetService<IProgramAddedManager>()?.ProgramRaise(pickupIcon, note.ProgramName);
         }
     }

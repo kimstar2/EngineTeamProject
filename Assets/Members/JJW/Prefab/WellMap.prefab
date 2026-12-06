@@ -6939,6 +6939,7 @@ MonoBehaviour:
   note: {fileID: 11400000, guid: 832a9a93a7a54ce2b67eea92225415cf, type: 2}
   inventory: {fileID: 11400000, guid: 940a2269a5e4b764bb60d52a3cdf7104, type: 2}
   eventChannel: {fileID: 11400000, guid: c4432efd6894104428ddf234aa4d80e8, type: 2}
+  endingPrefab: {fileID: 7397800875113354867, guid: faf968f77094db94da6c06f95b4198dd, type: 3}
   pickupIcon: {fileID: 549980192199113116, guid: 3a35cafc00a42b94cbe1cdaa0b307aed, type: 3}
   keyHint: {fileID: 6541223432100010007}
   reach: 1.1
